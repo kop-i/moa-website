@@ -1,6 +1,12 @@
 .byline { font-size: .875rem; font-weight: 600; color: var(--mint); }
 .intro .byline { margin: 0 0 12px; }
 .intro p:not(.byline) { max-width: 42em; }
+#app { scroll-margin-top: 16px; }
+#app p span { display: inline-block; }
+#app label { display: block; margin-top: 16px; }
+#players { display: block; padding: 8px 12px; line-height: 1.5; }
+#copy { width: 100%; margin-top: 8px; }
+#feedback:empty { margin: 0; }
 .guide { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
 .guide p { margin-top: 8px; }
 .guide a { font-weight: 600; margin-top: 12px; }

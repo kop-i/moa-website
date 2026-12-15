@@ -23,6 +23,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="rotation.css">
   <link rel="stylesheet" href="futsal-10.css">
+  <script type="module" src="example-roster.mjs"></script>
 </head>
 <body>
   <a class="skip" href="#order">교체표로 건너뛰기</a>
@@ -70,11 +71,17 @@
         </section>
       </div>
     </div>
-    <section id="app" class="panel" aria-labelledby="app-title">
+    <section id="app" tabindex="-1" class="panel" aria-labelledby="app-title">
       <div>
-        <h2 id="app-title">포지션까지 정할 땐 moa에서</h2>
-        <p>팀당 인원을 6명, 경기 방식을 5쿼터로 맞추고 선수 위치를 정하세요. 배치 요약에서 출전 횟수를 볼 수 있어요.</p>
-        <p class="hint">이 표는 한 가지 예시예요. 앱에 명단이나 교체 순서가 자동으로 옮겨지지는 않아요.</p>
+        <h2 id="app-title">이름만 넣고 5쿼터 짜 보기</h2>
+        <p>팀당 6명, 5쿼터로 연습용 팀을 만드세요. <span>‘선수 → 여러 명 추가’</span>에 이름을 붙여넣어요.</p>
+        <label for="players">가상 선수 10명</label>
+        <textarea id="players" readonly rows="2" spellcheck="false">하늘, 바다, 노을, 별이, 새봄, 겨울, 가람, 여름, 한결, 새벽</textarea>
+        <button type="button" class="primary" id="copy" hidden>10명 명단 복사</button>
+        <p id="feedback" role="status"></p>
+        <p><span>‘경기 → 전체 배정 → 출전 균형’</span>을 적용하고 ‘배치 요약’에서 한 명당 3쿼터인지 확인하세요.</p>
+        <p>임시 라인업을 남기려면 앱을 닫기 전에 화면 위 ‘일정 등록’을 눌러 저장하세요.</p>
+        <p class="hint">전원 참석, 포지션 미입력 예시예요. 쉬는 순서는 위 표와 다를 수 있어요.</p>
       </div>
       <div class="stores">
         <a href="https://apps.apple.com/kr/app/id6758687299">App Store</a>

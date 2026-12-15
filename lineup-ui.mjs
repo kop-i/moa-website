@@ -100,6 +100,8 @@ function changeFormat(id) {
   shape.replaceChildren(...Object.keys(shapes).map(value => new Option(value,value)))
   shape.value = board.shape
   byId('compare').href = 'formation.html#' + id
+  const practice = byId('practice')
+  if (practice) practice.hidden = id !== 'f6'
   byId('example').href = byId('rotate').href = 'rotation.html?team=' + example + '&src=lineup'
   byId('example').textContent = total + '명이 온 날 교대표 보기 →'
   updateRoster()
