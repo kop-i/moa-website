@@ -16,7 +16,7 @@ function choices(id, values, suffix, selected) {
 const range = (first, last) => Array.from({ length: last - first + 1 }, (_, i) => first + i)
 const query = new URLSearchParams(location.search)
 const source = query.get('src')
-if (['facebook', 'instagram', 'threads', 'home', 'community', 'directory', 'social', 'team'].includes(source)) {
+if (['facebook', 'instagram', 'threads', 'home', 'community', 'directory', 'social', 'team', 'video'].includes(source)) {
   const play = new URL(byId('play').href)
   play.searchParams.set('referrer', 'utm_source=moa_' + source + '&utm_medium=referral&utm_campaign=rotation')
   byId('play').href = play.href
