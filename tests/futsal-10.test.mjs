@@ -51,3 +51,22 @@ test('홈과 교대표에서 접근하고, 앱 또는 한 장짜리 자료를 �
   }
   assert.doesNotMatch(html, /<iframe|<script src=|<input|src="https:/)
 })
+
+test('선발 연습판에서 10명의 가상 이름으로 6인제 5쿼터 전체 배정을 연습할 수 있다', () => {
+  const app = page().match(/<section id="app"[^>]*>([\s\S]*?)<\/section>/)[1]
+  const players = app.match(/<textarea id="players"[^>]*readonly[^>]*>([^<]+)<\/textarea>/)?.[1]
+  assert.ok(players, '인쇄물이 아닌 체험 영역에 직접 선택할 명단이 필요합니다')
+  const names = players.split(',').map(x => x.trim())
+  assert.equal(names.length, 10)
+  assert.equal(new Set(names).size, 10)
+  names.forEach(name => assert.match(name, /^[가-힣]{2}$/))
+  for (const word of ['6명', '5쿼터', '전체 배정', '출전 균형', '3쿼터', '여러 명 추가', '연습용 팀']) assert.ok(app.includes(word))
+  assert.match(app, /<label for="players">/)
+  assert.match(app, /id="copy" hidden>10명 명단 복사<\/button>/)
+  assert.match(app, /id="feedback" role="status"/)
+  const board = read('lineup.html')
+  assert.match(board, /href="futsal-10\.html#app" hidden>/)
+  assert.ok(board.includes('골키퍼') && board.includes('비워'))
+  assert.match(page(), /<script type="module" src="example-roster\.mjs"/)
+  assert.match(read('lineup-video.mjs'), /import '\.\/example-roster\.mjs'/)
+})
