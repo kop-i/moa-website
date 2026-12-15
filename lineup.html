@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-itunes-app" content="app-id=6758687299">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>축구 라인업 짜기 | 11인제 축구·5인제·6인제 풋살 선발 이미지 만들기 · moa</title>
+  <meta name="description" content="선수 두 명을 차례로 누르면 위치가 바뀝니다. 4-4-2와 4-3-3, 풋살 포메이션을 고르고 이름 또는 번호로 선발 한 장을 만드세요. 가입 없이 PNG로 저장할 수 있어요.">
+  <link rel="canonical" href="https://www.moaplay.co.kr/lineup.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+  <link rel="apple-touch-icon" href="images/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="moa">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://www.moaplay.co.kr/lineup.html">
+  <meta property="og:title" content="축구·풋살 선발 라인업 짜기">
+  <meta property="og:description" content="선수 두 명의 자리를 바꿔 보세요. 11인제 축구, 5인제와 6인제 풋살 라인업을 한 장으로 만들 수 있어요.">
+  <meta property="og:image" content="https://www.moaplay.co.kr/images/lineup-board.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="4-4-2 포메이션에 놓인 11명의 유니폼과 축구 라인업 짜기 안내">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="rotation.css">
+  <link rel="stylesheet" href="lineup.css">
+  <script type="module" src="lineup-ui.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#playground">선발 배치로 건너뛰기</a>
+  <header class="wrap">
+    <a class="brand" href="/" aria-label="moa 홈"><img src="images/logo.svg" alt="" width="32" height="32">moa</a>
+    <nav aria-label="바로가기"><a id="rotate" href="rotation.html?team=soccer16&amp;src=lineup">교대표</a><a href="#app">앱 받기</a></nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>축구·풋살 라인업 짜기</h1>
+      <p>두 선수를 차례로 눌러 자리를 바꿔 보세요.</p>
+    </div>
+    <div id="playground" tabindex="-1">
+      <div id="available" class="panel">
+        <h2>11인제 축구 선발 예시</h2>
+        <p>4-4-2는 골키퍼 한 명 앞에 수비 네 명, 미드필더 네 명, 공격수 두 명을 세워요. 4-3-3은 가운데 한 명을 앞으로 옮겨 공격수 세 명으로 시작해요.</p>
+        <a href="formation.html#s11">선수 번호로 두 포메이션 비교하기</a>
+        <noscript><p>직접 자리를 바꾸고 저장하려면 자바스크립트를 켜 주세요.</p></noscript>
+      </div>
+      <div id="editor" hidden>
+        <div class="options">
+          <label>경기 인원
+            <select id="format" autocomplete="off">
+              <option value="s11">11인제 축구</option>
+              <option value="f5">5인제 풋살</option>
+              <option value="f6">6인제 풋살</option>
+            </select>
+          </label>
+          <label>포메이션<select id="shape" autocomplete="off"></select></label>
+        </div>
+        <section class="board" aria-labelledby="board-title">
+          <h2 class="sr" id="board-title">선발 배치</h2>
+          <div class="pitch" id="pitch"></div>
+          <div class="section-title">
+            <p role="status" id="moves"></p>
+            <p id="instruction"><span>노란 유니폼이 골키퍼예요.</span><span>두 명을 눌러 자리를 바꾸세요.</span></p>
+            <button type="button" class="link" id="undo" disabled>되돌리기</button>
+          </div>
+        </section>
+        <div class="actions">
+          <button type="button" id="name-jump">명단 입력</button>
+          <button type="button" class="primary" id="make">이미지 만들기</button>
+        </div>
+        <p id="image-status" class="hint" role="status"></p>
+        <section class="panel" id="roster">
+          <div class="section-title">
+            <label for="names">선발 명단 <span>선택</span></label>
+            <span id="count"></span>
+          </div>
+          <textarea rows="4" id="names" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="예) 하늘, 바다, 새벽" aria-describedby="format-help problem"></textarea>
+          <p class="hint" id="format-help">한 줄에 한 명씩 또는 쉼표로 구분해 주세요. 이름은 6자까지, 첫 번째가 1번이에요. 비워 두면 번호만 써요.</p>
+          <p id="problem" role="status"></p>
+          <div class="section-title">
+            <button class="link" id="field-jump" type="button">배치로 이동</button>
+            <button class="link" id="copy" type="button" disabled>이름 목록 복사</button>
+          </div>
+          <p id="copy-status" role="status"></p>
+          <label id="manual" hidden>복사할 이름 목록<textarea readonly rows="4" spellcheck="false"></textarea></label>
+          <p class="hint">이름은 그림에만 들어가고 서버에 보내지 않아요. 새로고침하면 명단과 배치가 지워져요.</p>
+        </section>
+      </div>
+    </div>
+
+    <section id="app" tabindex="-1" class="panel" aria-labelledby="app-title">
+      <div>
+        <h2 id="app-title">다음 쿼터에는 누가 쉴까요?</h2>
+        <p>moa 앱에서 참석 명단으로 여러 쿼터를 한 번에 배정하고 선수별 출전 횟수를 확인하세요.</p>
+        <p class="hint">이름을 복사해 앱의 ‘선수 → 여러 명 추가’에 붙여넣고 미리보기로 확인하세요. 배치는 자동으로 옮겨지지 않아요.</p>
+      </div>
+      <div class="stores">
+        <a href="https://apps.apple.com/kr/app/id6758687299">App Store</a>
+        <a id="play" href="https://play.google.com/store/apps/details?id=com.moasoccer.lineup&amp;referrer=utm_source%3Dmoa_lineup%26utm_medium%3Dreferral%26utm_campaign%3Dstarters">Google Play</a>
+        <a class="web" href="https://app.moaplay.co.kr/">웹에서 moa 열기</a>
+      </div>
+    </section>
+
+    <section class="examples" aria-labelledby="examples-title">
+      <h2 id="examples-title">선발 한 장에서 경기 전체로</h2>
+      <div>
+        <article>
+          <h3>1번 말고 다른 선수가 골키퍼라면</h3>
+          <p>아래쪽 노란 유니폼을 누르고 골키퍼를 맡을 선수를 누르세요. 두 사람의 이름과 번호가 함께 이동해요. 포메이션을 바꾸면 같은 번호가 어디에 서는지도 볼 수 있어요.</p>
+          <a id="compare" href="formation.html#s11">두 포메이션 비교하기 →</a>
+        </article>
+        <article>
+          <h3>선발보다 많은 인원이 왔다면</h3>
+          <p>첫 쿼터의 선발을 정한 뒤에는 교대 순서를 정하세요. 출전 시간 계산기에서 팀 인원과 쿼터 수를 바꿔 가며 번호별로 쉴 때를 확인할 수 있어요.</p>
+          <a id="example" href="rotation.html?team=soccer16&amp;src=lineup">16명이 온 날 교대표 보기 →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <dialog id="card" aria-labelledby="card-title">
+    <div class="section-title"><h2 id="card-title">선발 이미지</h2><button id="close" type="button" autofocus>닫기</button></div>
+    <p class="hint" id="save-guide">그림을 길게 눌러 저장할 수도 있어요.</p>
+    <img id="preview" width="1080" height="1350" alt="만든 선발 이미지">
+    <div class="actions">
+      <a class="primary" id="save" download="moa-lineup.png">PNG 저장</a>
+      <button type="button" id="share" hidden>공유하기</button>
+      <a href="#app" id="go-app">여러 쿼터 짜기</a>
+    </div>
+    <p role="status" id="share-status"></p>
+  </dialog>
+  <footer class="wrap">
+    <a href="lineup-video.html">16명 배정 영상</a>
+    <a href="futsal-10.html">풋살 10명 교체표</a>
+    <a href="https://app.moaplay.co.kr/use-cases/soccer-lineup.html">축구 라인업 사용법</a>
+    <a href="privacy.html">개인정보처리방침</a>
+  </footer>
+</body>
+</html>
