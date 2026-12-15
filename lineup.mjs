@@ -75,3 +75,25 @@ export function parseRoster(text, size) {
   }
   return { names, duplicate, error }
 }
+
+// ‘선수 → 여러 명 추가’에서 숫자와 포지션 코드는 이름과 별도로 읽힌다.
+// 화면에 표시한 번호는 이름을 찾는 데만 사용하고 실제 등번호로 만들지 않는다.
+const positionCode = { 골키퍼: 'GK', 수비: 'DF', 중앙: 'MF', 공격: 'FW' }
+const appToken = /^(?:\d{1,3}|GK|DF|MF|FW|ST|LW|RW|CAM|CM|CDM|LM|RM|CB|LB|RB)$/i
+
+export function importList(board, { names, error, duplicate }) {
+  if (error || duplicate || names.length !== board.order.length) return { text: '', warning: '' }
+  const normalized = names.map(name => name.replace(/\s+/g,' '))
+  const conflict = normalized.findIndex(name => name.split(' ').some(part => appToken.test(part)))
+  if (conflict !== -1) {
+    return { text: '', warning: (conflict+1) + '번 이름에 앱이 등번호나 포지션으로 읽는 부분이 있어요. 별명을 쓰면 포지션까지 복사할 수 있어요.' }
+  }
+  if (new Set(normalized).size < normalized.length) {
+    return { text: '', warning: '앱에서 공백을 정리하면 같은 이름이 돼요. 서로 다른 별명을 써 주세요.' }
+  }
+  const codes = []
+  for (const { role, number } of lineupRows(board).flat()) {
+    codes[number-1] = positionCode[role]
+  }
+  return { text: normalized.map((name,i) => name + ' ' + codes[i]).join('\n'), warning: '' }
+}

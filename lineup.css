@@ -21,7 +21,14 @@
 #names { display: block; }
 #names:focus-visible { outline-color: var(--focus); }
 #names[aria-invalid="true"] { border-color: #fbbf24; }
-#copy-status, #share-status { color: var(--mint); }
+#copy-status, #share-status, #import-status { color: var(--mint); }
+#import-tools { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; }
+#import-tools h3 { font-size: 1.0625rem; }
+#import-tools label { display: block; margin-top: 12px; }
+#role-list { display: block; line-height: 1.5; }
+#copy-roles { width: 100%; margin-top: 12px; }
+#import-warning { color: #fde68a; }
+#import-warning:not(:empty), #import-status:not(:empty) { margin-top: 8px; font-size: .9375rem; }
 #problem, #image-status { color: #fde68a; }
 #copy-status:not(:empty), #problem:not(:empty) { margin-top: 8px; font-size: .9375rem; }
 #image-status { grid-area: status; }
