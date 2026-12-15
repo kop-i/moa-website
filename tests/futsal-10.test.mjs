@@ -70,3 +70,11 @@ test('선발 연습판에서 10명의 가상 이름으로 6인제 5쿼터 전체
   assert.match(page(), /<script type="module" src="example-roster\.mjs"/)
   assert.match(read('lineup-video.mjs'), /import '\.\/example-roster\.mjs'/)
 })
+
+test('연습 명단에는 배정 적용과 임시 라인업을 보관하는 절차를 구분해 둔다', () => {
+  for (const file of ['futsal-10.html', 'lineup-video.html']) {
+    const html = read(file)
+    assert.match(html, /임시 라인업/)
+    assert.match(html, /닫기 전.{0,50}‘일정 등록’/)
+  }
+})
