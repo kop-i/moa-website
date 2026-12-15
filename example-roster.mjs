@@ -1,3 +1,5 @@
+import { starterLinks } from './starter-links.mjs'
+
 const copy = document.getElementById('copy')
 const players = document.getElementById('players')
 const status = document.getElementById('feedback')
@@ -14,3 +16,6 @@ copy.addEventListener('click', async () => {
   }
 })
 copy.hidden = false
+
+const play = document.getElementById('futsal-play')
+if (play) play.href = starterLinks(location.search, play.href).play

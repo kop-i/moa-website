@@ -1,5 +1,6 @@
 import { formats, newBoard, lineupRows, parseRoster, selectSlot, undo, importList } from './lineup.mjs'
 import { createCard } from './lineup-card.mjs'
+import { starterLinks } from './starter-links.mjs'
 
 const byId = id => document.getElementById(id)
 const format = byId('format')
@@ -15,14 +16,9 @@ let revision = 0
 let imageFile
 const roleList = byId('role-list')
 
-// 알려진 출처 하나만 전달한다. 명단과 다른 쿼리 값은 포함하지 않는다.
-const sources = new URLSearchParams(location.search).getAll('src')
-const source = sources.length === 1 && ['card', 'facebook', 'instagram'].includes(sources[0]) ? sources[0] : ''
-if (source) {
-  const play = new URL(byId('play').href)
-  play.searchParams.set('referrer', 'utm_source=moa_' + source + '&utm_medium=referral&utm_campaign=starters')
-  byId('play').href = play.href
-}
+const { source, play, practice: practiceHref } = starterLinks(location.search, byId('play').href)
+byId('play').href = play
+if (byId('practice')) byId('practice').href = practiceHref
 
 function updateRoster() {
   const { size } = formats[board.id]
