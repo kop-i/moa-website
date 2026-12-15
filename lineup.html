@@ -80,11 +80,21 @@
           <p id="problem" role="status"></p>
           <div class="section-title">
             <button class="link" id="field-jump" type="button">배치로 이동</button>
-            <button class="link" id="copy" type="button" disabled>이름 목록 복사</button>
+            <button class="link" id="copy" type="button" disabled>이름만 복사</button>
           </div>
           <p id="copy-status" role="status"></p>
           <label id="manual" hidden>복사할 이름 목록<textarea readonly rows="4" spellcheck="false"></textarea></label>
-          <p class="hint">이름은 그림에만 들어가고 서버에 보내지 않아요. 새로고침하면 명단과 배치가 지워져요.</p>
+          <p class="hint">이름은 저장한 그림과 복사한 글에 들어가요. 서버에 보내지 않으며 새로고침하면 이 화면의 명단과 배치가 지워져요.</p>
+          <p id="import-warning" role="status"></p>
+          <section id="import-tools" aria-labelledby="import-heading" hidden>
+            <h3 id="import-heading">앱에서 여러 쿼터를 짜려면</h3>
+            <p class="hint" id="position-help">지금 서 있는 자리를 포지션으로 함께 복사할 수 있어요. 선수마다 뛸 수 있는 자리인지 확인하세요.</p>
+            <label for="role-list">이름과 포지션 <span>미리보기</span></label>
+            <textarea id="role-list" readonly rows="5" spellcheck="false" autocomplete="off" aria-describedby="position-help role-legend"></textarea>
+            <p id="role-legend" class="hint">GK 골키퍼 · DF 수비 · MF 중앙 · FW 공격</p>
+            <button id="copy-roles" type="button" class="primary">이름과 포지션 복사</button>
+            <p id="import-status" role="status"></p>
+          </section>
         </section>
       </div>
     </div>
@@ -93,7 +103,7 @@
       <div>
         <h2 id="app-title">다음 쿼터에는 누가 쉴까요?</h2>
         <p>moa 앱에서 참석 명단으로 여러 쿼터를 한 번에 배정하고 선수별 출전 횟수를 확인하세요.</p>
-        <p class="hint">이름을 복사해 앱의 ‘선수 → 여러 명 추가’에 붙여넣고 미리보기로 확인하세요. 배치는 자동으로 옮겨지지 않아요.</p>
+        <p class="hint">‘선수 → 여러 명 추가’에 명단을 붙여넣고 미리보기로 확인하세요. 포지션을 함께 넣으면 자동 배정할 때 참고해요. 선발 배치는 옮겨지지 않아요.</p>
       </div>
       <div class="stores">
         <a href="https://apps.apple.com/kr/app/id6758687299">App Store</a>

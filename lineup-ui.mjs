@@ -1,4 +1,4 @@
-import { formats, newBoard, lineupRows, parseRoster, selectSlot, undo } from './lineup.mjs'
+import { formats, newBoard, lineupRows, parseRoster, selectSlot, undo, importList } from './lineup.mjs'
 import { createCard } from './lineup-card.mjs'
 
 const byId = id => document.getElementById(id)
@@ -13,11 +13,14 @@ let board
 let roster
 let revision = 0
 let imageFile
+const roleList = byId('role-list')
 
-// 쿼리에서 확인하는 것은 공유된 그림의 QR로 들어왔는지뿐이다.
-if (new URLSearchParams(location.search).get('src') === 'card') {
+// 알려진 출처 하나만 전달한다. 명단과 다른 쿼리 값은 포함하지 않는다.
+const sources = new URLSearchParams(location.search).getAll('src')
+const source = sources.length === 1 && ['card', 'facebook', 'instagram'].includes(sources[0]) ? sources[0] : ''
+if (source) {
   const play = new URL(byId('play').href)
-  play.searchParams.set('referrer', 'utm_source=moa_card&utm_medium=referral&utm_campaign=starters')
+  play.searchParams.set('referrer', 'utm_source=moa_' + source + '&utm_medium=referral&utm_campaign=starters')
   byId('play').href = play.href
 }
 
@@ -29,15 +32,27 @@ function updateRoster() {
   names.setAttribute('aria-invalid', String(Boolean(error)))
   byId('problem').textContent = error || (duplicate ? '이름이 같은 선수는 번호로 구별해 주세요. 앱에 옮길 때는 다른 별명을 쓰세요.' : '')
   byId('copy').disabled = !list.length || !!error || duplicate
+}
+
+let copyRevision = 0
+function resetCopy() {
   byId('manual').hidden = true
   byId('manual').querySelector('textarea').value = ''
   byId('copy-status').textContent = ''
+  byId('import-status').textContent = ''
+  return ++copyRevision
 }
 
 function draw(message = '', rebuild = false) {
   revision++
   byId('image-status').textContent = ''
   const rows = lineupRows(board, roster.error ? [] : roster.names)
+  const transfer = importList(board, roster)
+  byId('import-warning').textContent = transfer.warning
+  resetCopy()
+  byId('import-tools').hidden = !transfer.text
+  roleList.value = transfer.text
+  roleList.rows = formats[board.id].size
   if (rebuild) {
     const boxes = [document.createElement('span'), document.createElement('span')]
     for (const box of boxes) box.className = 'box'
@@ -93,9 +108,7 @@ function changeFormat(id) {
 
 format.addEventListener('change', () => {
   changeFormat(format.value)
-  // 경기 인원만 주소에 남긴다. 공유 카드 출처 외의 매개변수는 전달하지 않는다.
-  const source = new URLSearchParams(location.search).get('src') === 'card' ? '?src=card' : ''
-  history.replaceState(null, '', location.pathname + source + '#' + board.id)
+  history.replaceState(null, '', location.pathname + (source ? '?src=' + source : '') + '#' + board.id)
 })
 shape.addEventListener('change', () => {
   board = { ...board, shape: shape.value, picked: null }
@@ -134,13 +147,12 @@ byId('field-jump').addEventListener('click', () => {
 
 byId('copy').addEventListener('click', async () => {
   const text = roster.names.join('\n')
-  const attempt = revision
-  byId('manual').hidden = true
+  const attempt = resetCopy()
   try {
     await navigator.clipboard.writeText(text)
-    if (attempt === revision) byId('copy-status').textContent = '이름만 복사했어요. 앱에서 ‘선수 → 여러 명 추가’를 여세요.'
+    if (attempt === copyRevision) byId('copy-status').textContent = '이름만 복사했어요.'
   } catch {
-    if (attempt !== revision) return
+    if (attempt !== copyRevision) return
     const box = byId('manual')
     const field = box.querySelector('textarea')
     field.value = text
@@ -148,6 +160,22 @@ byId('copy').addEventListener('click', async () => {
     field.focus()
     field.select()
     byId('copy-status').textContent = '아래 이름을 직접 복사해 주세요.'
+  }
+})
+
+byId('copy-roles').addEventListener('click', async () => {
+  const text = roleList.value
+  if (!text) return
+  const attempt = resetCopy()
+  const status = byId('import-status')
+  try {
+    await navigator.clipboard.writeText(text)
+    if (attempt === copyRevision) status.textContent = '복사했어요. 앱의 ‘선수 → 여러 명 추가’에 붙여넣고 포지션을 확인하세요.'
+  } catch {
+    if (attempt !== copyRevision) return
+    roleList.focus()
+    roleList.select()
+    status.textContent = '위 명단을 선택했어요. 직접 복사해 주세요.'
   }
 })
 
