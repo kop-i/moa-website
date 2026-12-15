@@ -46,7 +46,11 @@
   <main class="wrap">
     <div class="intro">
       <h1>풋살·축구 <span>교대표</span> 만들기</h1>
-      <p>우리 팀 인원을 고르면 쿼터마다 누가 쉴지 바로 보여요.</p>
+      <p id="intro-help">우리 팀 인원을 고르면 쿼터마다 누가 쉴지 바로 보여요.</p>
+      <div id="first-round" hidden>
+        <p><strong id="first-rest"></strong><span id="first-keeper"></span></p>
+        <button type="button" id="show-result" aria-controls="result">교대표 보기 <span aria-hidden="true">↓</span></button>
+      </div>
     </div>
     <noscript>직접 계산하려면 자바스크립트를 켜 주세요. <a href="moa-8-10-16.pdf">풋살 8명·10명과 축구 16명 예시 PDF 열기</a></noscript>
     <div class="planner" id="planner" hidden>
@@ -135,23 +139,27 @@
     </section>
     <section class="examples" aria-labelledby="examples-title">
       <h2 id="examples-title">교체 순서는 어떻게 나눌까요?</h2>
-      <div class="formats">
-        <article>
-          <h3>5인제 풋살에 8명이 오면</h3>
-          <p>골키퍼 한 명을 고정하면 필드 선수 7명이 네 쿼터에 걸쳐 16자리를 나눠요. 두 명이 세 쿼터씩, 다섯 명이 두 쿼터씩 뛰면 됩니다.</p>
-          <a href="https://app.moaplay.co.kr/use-cases/futsal-formation.html">풋살 포메이션 짜는 법 →</a>
-        </article>
-        <article>
-          <h3>6인제 풋살에 10명이 오면</h3>
-          <p>경기 시간 60분을 12분씩 다섯 쿼터로 나눠 보세요. 골키퍼도 교대하면 열 명 모두 세 번씩, 36분을 뛸 수 있어요.</p>
-          <a href="futsal-10.html">10명 교체표와 인쇄용 명단 보기 →</a>
-        </article>
-        <article>
-          <h3>11인제 축구에 16명이 오면</h3>
-          <p>골키퍼 두 명이 번갈아 뛰면 필드 선수는 14명이에요. 네 쿼터에 열두 명은 세 번씩, 두 명은 두 번씩 출전할 수 있어요.</p>
-          <a href="https://app.moaplay.co.kr/use-cases/soccer-lineup.html">축구 라인업 짜는 법 →</a>
-        </article>
-      </div>
+      <p id="distribution" hidden></p>
+      <details id="standard-examples" open>
+        <summary>기본 예시 3개 보기</summary>
+        <div class="formats">
+          <article>
+            <h3>5인제 풋살에 8명이 오면</h3>
+            <p>골키퍼 한 명을 고정하면 필드 선수 7명이 네 쿼터에 걸쳐 16자리를 나눠요. 두 명이 세 쿼터씩, 다섯 명이 두 쿼터씩 뛰면 됩니다.</p>
+            <a href="https://app.moaplay.co.kr/use-cases/futsal-formation.html">풋살 포메이션 짜는 법 →</a>
+          </article>
+          <article>
+            <h3>6인제 풋살에 10명이 오면</h3>
+            <p>경기 시간 60분을 12분씩 다섯 쿼터로 나눠 보세요. 골키퍼도 교대하면 열 명 모두 세 번씩, 36분을 뛸 수 있어요.</p>
+            <a href="futsal-10.html">10명 교체표와 인쇄용 명단 보기 →</a>
+          </article>
+          <article>
+            <h3>11인제 축구에 16명이 오면</h3>
+            <p>골키퍼 두 명이 번갈아 뛰면 필드 선수는 14명이에요. 네 쿼터에 열두 명은 세 번씩, 두 명은 두 번씩 출전할 수 있어요.</p>
+            <a href="https://app.moaplay.co.kr/use-cases/soccer-lineup.html">축구 라인업 짜는 법 →</a>
+          </article>
+        </div>
+      </details>
     </section>
   </main>
   <footer class="wrap">

@@ -81,3 +81,34 @@ export function rotation({ size, total, keepers, periods, offset = 0 }) {
   }
   return { rounds, counts, consecutive }
 }
+
+// 표에 표시한 실제 배정에서 읽는다. 이름이 들어간 문자열은 요약에 쓰지 않는다.
+export function rotationSummary({ size, total, periods, minutes, keepers }, { rounds, counts }) {
+  const { rest, keeper } = rounds[0]
+  const first = !rest.length ? '1Q 전원 출전'
+    : '1Q 휴식 ' + (rest.length <= 5 ? rest.join('·') + '번' : rest.length + '명')
+  const bench = total === size ? '매 쿼터 전원이 뛰어요.' : '매 쿼터 ' + (total - size) + '명이 쉬어요.'
+  const goal = [
+    '출전 선수끼리 골키퍼를 맡아요.',
+    '1번이 골키퍼로 ' + counts[0] * minutes + '분을 뛰어요.',
+    '골키퍼 1번은 ' + counts[0] * minutes + '분, 2번은 ' + counts[1] * minutes + '분을 뛰어요.',
+  ][keepers]
+
+  const pool = counts.slice(keepers)
+  const low = Math.min(...pool)
+  const high = Math.max(...pool)
+  const higher = pool.filter(n => n === high).length
+  const duration = n => n + '쿼터(' + n * minutes + '분)'
+  let play = (keepers ? '필드 선수 ' : '') + pool.length + '명'
+  if (low === high) {
+    play += ' 모두 ' + duration(high) + '씩 뛰어요.'
+  } else {
+    play += ' 중 ' + higher + '명은 ' + duration(high) + (low ? ', ' : ' 뛰고, ') +
+      (pool.length - higher) + '명은 ' + (low ? duration(low) + ' 뛰어요.' : '출전하지 못해요.')
+  }
+  return {
+    first, keeper: '골키퍼 ' + keeper + '번',
+    title: size + '인제 · ' + total + '명이 ' + periods + '쿼터를 나누면',
+    detail: [bench, goal, play].join(' '),
+  }
+}

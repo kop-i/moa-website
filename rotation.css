@@ -72,6 +72,14 @@ nav a:first-child { color: var(--muted); }
 .intro { padding-block: 32px 24px; }
 .intro span, .section-title > span, #feedback { color: var(--mint); }
 .intro p, #app p, article p { margin-top: 8px; }
+#first-round { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 12px; }
+#first-round p { display: flex; flex-wrap: wrap; gap: 0 12px; margin: 0; }
+#first-round strong { color: #f8fafc; }
+#first-round button { flex-shrink: 0; min-height: 44px; gap: 4px; padding: 8px 12px; color: var(--mint); }
+#result { scroll-margin-top: 12px; }
+#distribution { margin-top: 12px; }
+#standard-examples { margin-top: 16px; }
+#standard-examples .formats { display: grid; gap: 20px; margin-block: 12px; }
 .planner { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; align-items: start; }
 .panel { background: #ffffff0b; border: 1px solid var(--line); border-radius: 16px; padding: 24px; min-width: 0; }
 .presets, .fields, .actions, .examples > div, .stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -120,7 +128,7 @@ summary span { font-size: .8125rem; color: var(--muted); font-weight: 400; }
 .stores .web { grid-column: 1/-1; }
 .examples { padding-block: 40px; }
 .examples > div { gap: 32px; margin-top: 20px; }
-@media (min-width: 721px) { .examples > .formats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 721px) { #standard-examples .formats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 article a { margin-top: 4px; }
 footer { padding-block: 16px calc(24px + env(safe-area-inset-bottom)); font-size: .875rem; color: var(--muted); border-top: 1px solid var(--line); }
 footer a { color: var(--muted); }
@@ -160,6 +168,8 @@ footer a { color: var(--muted); }
 }
 @media (max-width: 370px) {
   .panel { padding-inline: 12px; }
+  #first-round button { font-size: .875rem; padding-inline: 8px; }
+  #first-round p { font-size: .875rem; }
   .actions button { font-size: .9375rem; gap: 4px; padding-inline: 4px; }
   .marks > span:not(.sr) { width: 14px; }
   .stores a { font-size: .9375rem; }
@@ -169,7 +179,7 @@ footer a { color: var(--muted); }
   :root { color-scheme: light; }
   body, .panel { background: #fff; color: #111; font-size: 10pt; }
   .wrap { width: 100%; }
-  .skip, header, .intro p, .settings, .actions, .link, #app, .examples, footer, #copy-hint, #feedback, #fallback, noscript { display: none; }
+  .skip, header, .intro p, #first-round, .settings, .actions, .link, #app, .examples, footer, #copy-hint, #feedback, #fallback, noscript { display: none; }
   .intro { padding: 0 0 8px; }
   h1, h2 { font-size: 14pt; }
   .intro h1::after { content: "  ·  moa"; }

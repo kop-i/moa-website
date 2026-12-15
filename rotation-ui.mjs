@@ -1,4 +1,4 @@
-import { parseNames, presetSettings, readSettings, rotation, settingsLink, sizes } from './rotation.mjs'
+import { parseNames, presetSettings, readSettings, rotation, rotationSummary, settingsLink, sizes } from './rotation.mjs'
 
 const byId = id => document.getElementById(id)
 const label = (id, message) => { byId(id).textContent = message }
@@ -61,7 +61,8 @@ function show() {
   label('feedback', '')
   byId('fallback').hidden = true
   byId('plain').value = ''
-  const { size, total, periods, minutes, keepers } = matchSettings()
+  const settings = matchSettings()
+  const { size, total, periods, minutes, keepers } = settings
   const names = parseNames(byId('names').value)
   const validNames = names.length === 0 || names.length === total
   const canMatch = names.length >= size && names.length <= 30 && !validNames
@@ -87,7 +88,13 @@ function show() {
     '두 골키퍼는 서로 교대하고, 골문을 맡지 않는 쿼터에는 쉬어요.',
   ][keepers])
 
-  const { rounds, counts, consecutive } = rotation({ size, total, keepers, periods, offset })
+  const result = rotation(settings)
+  const { rounds, counts, consecutive } = result
+  const overview = rotationSummary(settings, result)
+  label('first-rest', overview.first)
+  label('first-keeper', overview.keeper)
+  label('examples-title', overview.title)
+  label('distribution', overview.detail)
   const participant = id => validNames && names[id - 1] ? id + '번 ' + names[id - 1] : id + '번'
   const config = size + '인제 · 우리 팀 ' + total + '명 · ' + periods + '쿼터'
   label('total-time', '총 ' + periods * minutes + '분')
@@ -220,4 +227,13 @@ function loadShared(initial) {
 }
 loadShared(true)
 window.addEventListener('hashchange', () => loadShared(false))
+byId('show-result').addEventListener('click', () => {
+  const target = byId('result')
+  target.focus({ preventScroll: true })
+  target.scrollIntoView({ block: 'start' })
+})
+byId('standard-examples').open = false
+byId('distribution').hidden = false
+byId('intro-help').hidden = true
+byId('first-round').hidden = false
 byId('planner').hidden = false
