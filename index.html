@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- ── Primary SEO ──────────────────────────────────────── -->
-  <title>moa — 아마추어 축구·풋살 라인업 자동 관리 앱</title>
-  <meta name="title"       content="moa — 아마추어 축구·풋살 라인업 자동 관리 앱" />
+  <title>moa 모아 | 축구 라인업·풋살 팀 관리 앱</title>
+  <meta name="title"       content="moa 모아 | 축구 라인업·풋살 팀 관리 앱" />
   <meta name="description" content="매주 경기 전 라인업 짜느라 고생하시나요? moa가 자동 배정부터 출전 시간 관리, 라인업 이미지 공유까지 한 번에 해결합니다. 아마추어 축구·풋살 팀 운영진을 위한 무료 앱." />
   <meta name="keywords"    content="축구 라인업, 풋살 라인업, 아마추어 축구, 팀 운영, 라인업 관리, 출전 시간 관리, 포메이션, 자동 배정, 축구 앱, 풋살 앱, 선수 관리" />
   <meta name="author"      content="moa" />
@@ -16,7 +16,7 @@
   <!-- <meta name="google-site-verification" content="여기에_구글_인증코드" /> -->
   <meta name="naver-site-verification" content="3aaa8a87caffa4afe79999e3cc20e9ea15a84b2d" />
 
-  <link rel="canonical"    href="https://moaplay.co.kr/" />
+  <link rel="canonical"    href="https://www.moaplay.co.kr/" />
 
   <!-- ── Favicon ──────────────────────────────────────────── -->
   <link rel="icon"             type="image/svg+xml" href="images/logo.svg" />
@@ -25,19 +25,19 @@
 
   <!-- ── Open Graph (카카오·페이스북 등 SNS 미리보기) ──────── -->
   <meta property="og:type"        content="website" />
-  <meta property="og:url"         content="https://moaplay.co.kr/" />
+  <meta property="og:url"         content="https://www.moaplay.co.kr/" />
   <meta property="og:site_name"   content="moa" />
   <meta property="og:locale"      content="ko_KR" />
-  <meta property="og:title"       content="moa — 아마추어 축구·풋살 라인업 자동 관리 앱" />
+  <meta property="og:title"       content="moa 모아 | 축구 라인업·풋살 팀 관리 앱" />
   <meta property="og:description" content="매주 경기 전 라인업 짜느라 고생하시나요? moa가 자동 배정부터 출전 시간 관리까지 한 번에 해결합니다. 무료로 시작하세요." />
-  <meta property="og:image"       content="https://moaplay.co.kr/images/og-image.png" />
+  <meta property="og:image"       content="https://www.moaplay.co.kr/images/og-image.png" />
 
   <!-- ── Twitter Card ─────────────────────────────────────── -->
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:url"         content="https://moaplay.co.kr/" />
-  <meta name="twitter:title"       content="moa — 아마추어 축구·풋살 라인업 자동 관리 앱" />
+  <meta name="twitter:url"         content="https://www.moaplay.co.kr/" />
+  <meta name="twitter:title"       content="moa 모아 | 축구 라인업·풋살 팀 관리 앱" />
   <meta name="twitter:description" content="매주 경기 전 라인업 짜느라 고생하시나요? moa가 자동 배정부터 출전 시간 관리까지 한 번에 해결합니다." />
-  <meta name="twitter:image"       content="https://moaplay.co.kr/images/og-image.png" />
+  <meta name="twitter:image"       content="https://www.moaplay.co.kr/images/og-image.png" />
 
   <!-- ── Google Fonts ──────────────────────────────────────── -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -59,13 +59,13 @@
       "price": "0",
       "priceCurrency": "KRW"
     },
-    "url": "https://moaplay.co.kr/",
-    "downloadUrl": "https://apps.apple.com/kr/app/moa/id6758687299",
+    "url": "https://www.moaplay.co.kr/",
+    "downloadUrl": "https://apps.apple.com/kr/app/id6758687299",
     "installUrl": "https://play.google.com/store/apps/details?id=com.moasoccer.lineup",
     "publisher": {
       "@type": "Organization",
       "name": "moa",
-      "url": "https://moaplay.co.kr/"
+      "url": "https://www.moaplay.co.kr/"
     }
   }
   </script>
@@ -88,7 +88,7 @@
 
       --text-primary:   #f1f5f9;
       --text-secondary: #94a3b8;
-      --text-muted:     #64748b;
+      --text-muted:     #94a3b8;
 
       --radius-sm:  8px;
       --radius-md:  14px;
@@ -96,7 +96,9 @@
       --radius-xl:  28px;
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-block-start: 72px; color-scheme: dark; }
+    .skip-link { position: fixed; top: 8px; left: 8px; z-index: 105; padding: 12px; color: #0f172a; background: white; border-radius: 12px; transform: translateY(-160%); }
+    .skip-link:focus-visible { transform: none; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -211,7 +213,7 @@
       padding: 8px 18px;
       border-radius: 100px;
       background: var(--green-500);
-      color: #fff !important;
+      color: #022c22 !important;
       font-weight: 600;
       font-size: 0.875rem;
       transition: background 0.2s, transform 0.2s !important;
@@ -220,6 +222,8 @@
 
     .nav-mobile-btn {
       display: none;
+      min-width: 44px;
+      min-height: 44px;
       background: none;
       border: none;
       cursor: pointer;
@@ -262,6 +266,7 @@
     }
 
     .hero-content {
+      position: relative;
       max-width: 720px;
       width: 100%;
     }
@@ -311,7 +316,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      margin-bottom: 48px;
+      margin-bottom: 16px;
     }
 
     /* ─── 다운로드 버튼 ────────────────────────────────────── */
@@ -356,6 +361,40 @@
     .btn-store-text .sub { font-size: 0.65rem; font-weight: 400; opacity: 0.7; display: block; line-height: 1.2; }
     .btn-store-text .main { font-size: 0.95rem; font-weight: 700; display: block; }
 
+    .nav-logo, .nav-links a, .footer-logo, .footer-store-btn, .footer-bottom a, #mobileMenu a, #mobileMenu button {
+      display: inline-flex;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+    .hero-sub { word-break: keep-all; text-wrap: pretty; }
+    #mobileMenu { overflow-y: auto; padding: 64px 16px 16px; }
+    @media (max-height: 460px) { #mobileMenu { gap: 12px !important; justify-content: start !important; } }
+    .footer-bottom a { color: var(--text-secondary) !important; }
+    .footer-bottom a:hover { color: var(--text-primary) !important; }
+    .hero-guide {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px 24px;
+      margin-bottom: 32px;
+    }
+    .hero-guide a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: #6ee7b7;
+      text-underline-offset: 4px;
+      font-weight: 600;
+      gap: 8px;
+    }
+    .hero-guide a:last-child { color: #cbd5e1; }
+    .hero-guide a:hover { color: #fff; }
+    .nav-mobile-btn:hover, #mobileMenu button:hover { background-color: #334155 !important; border-radius: 12px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #34d399; outline-offset: 4px; }
     .hero-stats {
       display: flex;
       gap: 32px;
@@ -1009,22 +1048,46 @@
 
     @media (max-width: 480px) {
       .hero-title { font-size: 2rem; }
-      .btn-store { padding: 11px 16px; }
+      .hero-sub { font-size: 1rem; margin-bottom: 24px; }
+      .hero-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .btn-store { padding: 12px 4px; gap: 8px; justify-content: center; min-height: 56px; }
+      .btn-webver { grid-column: 1/-1; }
+      .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .stat-value { font-size: clamp(1rem, 4vw, 1.25rem); }
+      .stat-label { word-break: keep-all; }
+      .stat-divider { display: none; }
+    }
+    @media (max-width: 360px) {
+      .hero-title { font-size: 1.875rem; }
+      .hero-sub { font-size: .9375rem; }
+      .btn-store-icon { display: none; }
+      .btn-store-text { text-align: center; }
+      .stat-value { font-size: .9375rem; }
     }
 
     /* ─── FADE-IN ANIMATION ─────────────────────────────────── */
-    .fade-in {
+    .motion-ready .fade-in {
       opacity: 0;
       transform: translateY(24px);
       transition: opacity 0.6s ease, transform 0.6s ease;
     }
-    .fade-in.visible {
+    .motion-ready .fade-in.visible {
       opacity: 1;
       transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .float-badge, .motion-ready .fade-in, .hero-badge, .hero-title, .hero-sub, .hero-buttons, .hero-glow, .btn-store, .nav-cta {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: none;
+      }
     }
   </style>
 </head>
 <body>
+  <a href="#content" class="skip-link">본문으로 건너뛰기</a>
 
   <!-- ── NAV ─────────────────────────────────────── -->
   <nav>
@@ -1032,7 +1095,7 @@
       <a href="#hero" class="nav-logo">
         <img
           src="images/logo.svg"
-          alt="moa 로고"
+          alt="" width="36" height="36"
           style="width:36px;height:36px;border-radius:10px;object-fit:cover;"
         />
         <span class="nav-logo-text">moa</span>
@@ -1041,11 +1104,12 @@
       <ul class="nav-links">
         <li><a href="#problem">불편함</a></li>
         <li><a href="#features">기능</a></li>
+        <li><a href="rotation.html?src=home">무료 교대표</a></li>
         <li><a href="#join" class="nav-cta">팀 합류 / 협업 문의</a></li>
       </ul>
 
-      <button class="nav-mobile-btn" onclick="toggleMobileMenu()" aria-label="메뉴 열기">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <button class="nav-mobile-btn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="3" y1="6" x2="21" y2="6"/>
           <line x1="3" y1="12" x2="21" y2="12"/>
           <line x1="3" y1="18" x2="21" y2="18"/>
@@ -1055,22 +1119,24 @@
   </nav>
 
   <!-- 모바일 메뉴 드로워 -->
-  <div id="mobileMenu" style="
-    display:none; position:fixed; inset:0; z-index:99;
+  <div id="mobileMenu" role="dialog" aria-modal="true" aria-label="메뉴" style="
+    display:none; position:fixed; inset:0; z-index:101;
     background:rgba(11,17,32,0.98); backdrop-filter:blur(16px);
     flex-direction:column; align-items:center; justify-content:center; gap:32px;
   ">
-    <button onclick="toggleMobileMenu()" style="position:absolute;top:20px;right:24px;background:none;border:none;cursor:pointer;color:#94a3b8;">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <button aria-label="메뉴 닫기" onclick="toggleMobileMenu()" style="position:absolute;top:10px;right:24px;background:none;border:none;cursor:pointer;color:#94a3b8;">
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
       </svg>
     </button>
+    <a href="rotation.html?src=home" style="font-size:1.4rem;font-weight:700;color:#6ee7b7;text-decoration:none;">무료 교대표</a>
     <a href="#problem" onclick="toggleMobileMenu()" style="font-size:1.4rem;font-weight:700;color:#f1f5f9;text-decoration:none;">불편함</a>
     <a href="#features" onclick="toggleMobileMenu()" style="font-size:1.4rem;font-weight:700;color:#f1f5f9;text-decoration:none;">기능</a>
     <a href="#join" onclick="toggleMobileMenu()" style="font-size:1.2rem;font-weight:700;color:#10b981;text-decoration:none;padding:12px 28px;border:2px solid #10b981;border-radius:12px;">팀 합류 / 협업 문의</a>
   </div>
 
   <!-- ── HERO ─────────────────────────────────────── -->
+  <main id="content" tabindex="-1">
   <section id="hero">
     <div class="hero-glow hero-glow-1"></div>
     <div class="hero-glow hero-glow-2"></div>
@@ -1078,19 +1144,19 @@
       <div class="hero-inner">
 
         <div class="hero-content">
-          <div class="hero-badge">⚽ 아마추어 팀 운영진을 위한</div>
+          <div class="hero-badge">⚽ 축구·풋살 팀 운영 앱</div>
           <h1 class="hero-title">
-            라인업 구성,<br>
-            이제 <span class="accent">1초</span>면 충분해요
+            오늘 <span class="accent">누가 뛰고</span><br>
+            누가 쉴까요?
           </h1>
           <p class="hero-sub">
-            매주 경기 전, 팀원들이 마음껏 뛸 수 있도록<br>
-            혼자 다 챙겨온 운영진분들을 위해 만들었어요.
+            명단을 붙여넣고 라인업을 짜세요.<br>
+            출전 횟수와 연속 휴식이 한눈에 보여요.
           </p>
 
           <!-- 다운로드 버튼 -->
           <div class="hero-buttons">
-            <a href="https://apps.apple.com/kr/app/moa/id6758687299"
+            <a href="https://apps.apple.com/kr/app/id6758687299"
                class="btn-store btn-appstore"
                target="_blank" rel="noopener"
                aria-label="App Store에서 moa 다운로드">
@@ -1100,7 +1166,7 @@
                 <span class="main">App Store</span>
               </span>
             </a>
-            <a href="https://play.google.com/store/apps/details?id=com.moasoccer.lineup"
+            <a href="https://play.google.com/store/apps/details?id=com.moasoccer.lineup&amp;referrer=utm_source%3Dmoa_home%26utm_medium%3Dreferral%26utm_campaign%3Dlanding"
                class="btn-store btn-playstore"
                target="_blank" rel="noopener"
                aria-label="Google Play에서 moa 다운로드">
@@ -1122,20 +1188,25 @@
             </a>
           </div>
 
+          <div class="hero-guide">
+            <a href="rotation.html?src=home">설치 없이 우리 팀 교대표 만들기 <span aria-hidden="true">→</span></a>
+            <a href="https://app.moaplay.co.kr/faq.html">moa 사용법</a>
+          </div>
+
           <div class="hero-stats">
             <div class="stat">
               <span class="stat-value">무료</span>
-              <span class="stat-label">기본 기능 전체 무료</span>
+              <span class="stat-label">기본 기능</span>
             </div>
             <div class="stat-divider"></div>
             <div class="stat">
-              <span class="stat-value">iOS · Android</span>
-              <span class="stat-label">두 플랫폼 모두 지원</span>
+              <span class="stat-value">모바일</span>
+              <span class="stat-label">iOS · Android</span>
             </div>
             <div class="stat-divider"></div>
             <div class="stat">
-              <span class="stat-value">11가지</span>
-              <span class="stat-label">포메이션 포지션 지원</span>
+              <span class="stat-value">로그인 없이</span>
+              <span class="stat-label">라인업 작성</span>
             </div>
           </div>
         </div>
@@ -1183,9 +1254,9 @@
     <div class="container">
       <div class="features-header">
         <div class="tag">✅ moa의 해결책</div>
-        <h2 class="section-title">필요한 건 전부 여기 있어요</h2>
+        <h2 class="section-title">명단부터 라인업 공유까지</h2>
         <p class="section-sub" style="margin: 12px auto 0;">
-          복잡하고 귀찮은 팀 운영의 모든 과정을 moa가 해결합니다.
+          매주 경기 전에 반복하는 일을 줄여 보세요.
         </p>
       </div>
 
@@ -1193,20 +1264,20 @@
 
         <div class="feature-card fade-in">
           <div class="feature-icon">⚡</div>
-          <h3>1초 자동 라인업 배정</h3>
+          <h3>라인업 자동 배정</h3>
           <p>
-            버튼 하나로 끝. 누적 출전 횟수가 적은 선수와 선호 포지션을 자동으로 계산해
-            11명 전원을 최적으로 배치해 드립니다.
+            참석 선수의 출전 횟수와 포지션을 고려해 선발을 배치해요.
+            초안을 보고 필요한 자리는 직접 조정하세요.
           </p>
           <span class="feature-label">↳ 매 쿼터마다 적용 가능</span>
         </div>
 
         <div class="feature-card fade-in">
           <div class="feature-icon">⚖️</div>
-          <h3>공정한 출전 시간 관리</h3>
+          <h3>선수별 출전 횟수 확인</h3>
           <p>
-            선수별 누적 쿼터 수를 항상 추적합니다. 대기 명단에서 출전이 적은 선수를
-            한눈에 파악해 "나만 못 뛰었어"라는 말을 영원히 없애세요.
+            ‘배치 요약’에서 선수별로 몇 쿼터를 뛰는지 확인하세요.
+            연속해서 쉬는 선수가 보이면 경기 전에 순서를 바꿀 수 있어요.
           </p>
           <span class="feature-label">↳ 쿼터·전후반 모두 지원</span>
         </div>
@@ -1215,20 +1286,20 @@
           <div class="feature-icon">🏟️</div>
           <h3>인터랙티브 전술판</h3>
           <p>
-            유니폼 아이콘을 드래그 앤 드롭으로 자유롭게 배치. 5:5 풋살부터 11:11 정식
-            축구까지, 11가지 포지션을 지원하는 정교한 포메이션 에디터.
+            풋살 코트와 축구장에서 선수의 위치를 옮겨 보세요.
+            전술판에서 동선을 그리며 경기 전 작전을 설명할 수 있어요.
           </p>
-          <span class="feature-label">↳ 60FPS 부드러운 조작</span>
+          <span class="feature-label">↳ 선수 위치와 이동 경로 표시</span>
         </div>
 
         <div class="feature-card fade-in">
           <div class="feature-icon">📸</div>
           <h3>고화질 라인업 이미지 공유</h3>
           <p>
-            완성된 라인업을 탭 한 번에 고화질 PNG로 저장. 카카오톡 단체방에 바로
-            공유하면 팀원들이 경기 전부터 설레기 시작합니다.
+            완성한 라인업을 이미지로 저장해 팀 대화방에 공유하세요.
+            선수들이 경기 전에 자기 자리를 확인할 수 있어요.
           </p>
-          <span class="feature-label">↳ 3배 해상도 고화질 출력</span>
+          <span class="feature-label">↳ 라인업 이미지 저장</span>
         </div>
 
       </div>
@@ -1281,6 +1352,7 @@
   </section>
 
   <!-- ── FOOTER ────────────────────────────────────── -->
+  </main>
   <footer>
     <div class="container">
       <div class="footer-inner">
@@ -1289,23 +1361,23 @@
           <a href="#hero" class="footer-logo">
             <img
               src="images/logo.svg"
-              alt="moa 로고"
+              alt="" width="30" height="30"
               style="width:30px;height:30px;border-radius:8px;object-fit:cover;"
             />
             <span class="footer-brand">moa</span>
           </a>
-          <p style="font-size:0.8rem;color:#64748b;margin-top:8px;max-width:260px;line-height:1.6;">
+          <p style="font-size:0.8rem;color:#94a3b8;margin-top:8px;max-width:260px;line-height:1.6;">
             아마추어 축구/풋살 팀 운영진을 위한<br>스마트 스쿼드 매니저
           </p>
         </div>
 
         <div class="footer-store-btns">
-          <a href="https://apps.apple.com/kr/app/moa/id6758687299"
+          <a href="https://apps.apple.com/kr/app/id6758687299"
              class="footer-store-btn"
              target="_blank" rel="noopener">
             &#63743; App Store
           </a>
-          <a href="https://play.google.com/store/apps/details?id=com.moasoccer.lineup"
+          <a href="https://play.google.com/store/apps/details?id=com.moasoccer.lineup&amp;referrer=utm_source%3Dmoa_home%26utm_medium%3Dreferral%26utm_campaign%3Dlanding"
              class="footer-store-btn"
              target="_blank" rel="noopener">
             &#9654; Google Play
@@ -1356,7 +1428,26 @@
       const menu = document.getElementById('mobileMenu');
       const isOpen = menu.style.display === 'flex';
       menu.style.display = isOpen ? 'none' : 'flex';
+      const trigger = document.querySelector('.nav-mobile-btn');
+      trigger.setAttribute('aria-expanded', String(!isOpen));
+      trigger.setAttribute('aria-label', isOpen ? '메뉴 열기' : '메뉴 닫기');
+      document.querySelector('.skip-link').toggleAttribute('inert', !isOpen);
+      document.querySelector('nav').toggleAttribute('inert', !isOpen);
+      document.querySelector('main').toggleAttribute('inert', !isOpen);
+      document.querySelector('footer')?.toggleAttribute('inert', !isOpen);
+      if (isOpen) trigger.focus();
+      else menu.querySelector('button').focus();
     }
+
+    window.matchMedia('(min-width: 769px)').addEventListener('change', event => {
+      if (event.matches && document.getElementById('mobileMenu').style.display === 'flex') toggleMobileMenu();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && document.getElementById('mobileMenu').style.display === 'flex') {
+        toggleMobileMenu();
+      }
+    });
+
 
     // ── IntersectionObserver : 스크롤 시 fade-in 애니메이션
     const observer = new IntersectionObserver(
@@ -1371,6 +1462,7 @@
       { threshold: 0.15 }
     );
 
+    document.body.classList.add('motion-ready');
     document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
   </script>
 

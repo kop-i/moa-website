@@ -1,0 +1,177 @@
+import { parseNames, rotation, sizes } from './rotation.mjs'
+
+const byId = id => document.getElementById(id)
+const label = (id, message) => { byId(id).textContent = message }
+const el = (tag, text, style) => {
+  const node = document.createElement(tag)
+  if (text !== undefined) node.textContent = text
+  if (style) node.className = style
+  return node
+}
+const number = id => Number(byId(id).value)
+function choices(id, values, suffix, selected) {
+  byId(id).replaceChildren(...values.map(n => new Option(n + suffix, String(n))))
+  byId(id).value = String(selected)
+}
+const range = (first, last) => Array.from({ length: last - first + 1 }, (_, i) => first + i)
+const query = new URLSearchParams(location.search)
+const source = query.get('src')
+if (['facebook', 'instagram', 'threads', 'home', 'community', 'directory', 'social'].includes(source)) {
+  const play = new URL(byId('play').href)
+  play.searchParams.set('referrer', 'utm_source=moa_' + source + '&utm_medium=referral&utm_campaign=rotation')
+  byId('play').href = play.href
+}
+
+let offset = 0
+let copyText = ''
+let revision = 0
+choices('size', sizes, '인제', 5)
+choices('periods', range(2, 8), '쿼터', 4)
+choices('minutes', range(1, 45), '분', 15)
+
+function updateTotal(total) {
+  const size = number('size')
+  choices('total', range(size, 30), '명', Math.max(size, total))
+  const two = byId('keepers').querySelector('option[value="2"]')
+  two.disabled = number('total') === size
+  if (two.disabled && number('keepers') === 2) byId('keepers').value = '1'
+}
+
+function preset(soccer) {
+  byId('size').value = soccer ? '11' : '5'
+  updateTotal(soccer ? 16 : 8)
+  byId('periods').value = '4'
+  byId('keepers').value = soccer ? '2' : '1'
+  offset = 0
+  show()
+}
+
+function show() {
+  revision++
+  label('feedback', '')
+  byId('fallback').hidden = true
+  byId('plain').value = ''
+  const size = number('size')
+  const total = number('total')
+  const periods = number('periods')
+  const minutes = number('minutes')
+  const keepers = number('keepers')
+  const names = parseNames(byId('names').value)
+  const validNames = names.length === 0 || names.length === total
+  const canMatch = names.length >= size && names.length <= 30 && !validNames
+  byId('match').disabled = !canMatch
+  byId('clear').disabled = !byId('names').value
+  label('name-status', validNames ? '' : '명단은 ' + names.length + '명, 설정은 ' + total + '명이에요. ' +
+    (canMatch ? '명단에 맞추기를 누르거나 이름 수를 바꿔 주세요.' : '우리 팀 명단을 ' + size + '명부터 30명까지 입력해 주세요.') +
+    ' 지금은 번호로만 보여요.')
+  byId('copy').disabled = !validNames
+  byId('print').disabled = !validNames
+  byId('rotate').disabled = total === size && keepers !== 0
+  byId('futsal').setAttribute('aria-pressed', String(size === 5 && total === 8 && periods === 4 && keepers === 1 && !offset))
+  byId('soccer').setAttribute('aria-pressed', String(size === 11 && total === 16 && periods === 4 && keepers === 2 && !offset))
+  label('format', periods + '쿼터 · ' + minutes + '분 · ' + ['골키퍼 교대', '1번 골키퍼', '1·2번 골키퍼'][keepers])
+  label('rules', [
+    '출전 선수 중 골키퍼를 맡은 횟수가 적은 사람부터 골라요.',
+    '1번은 매 쿼터 골키퍼로 뛰어요. 나머지 선수가 필드 자리를 나눠요.',
+    '두 골키퍼는 서로 교대하고, 골문을 맡지 않는 쿼터에는 쉬어요.',
+  ][keepers])
+
+  const { rounds, counts, consecutive } = rotation({ size, total, keepers, periods, offset })
+  const participant = id => validNames && names[id - 1] ? id + '번 ' + names[id - 1] : id + '번'
+  const config = size + '인제 · 우리 팀 ' + total + '명 · ' + periods + '쿼터'
+  label('total-time', '총 ' + periods * minutes + '분')
+  label('summary', size + '인제 · ' + total + '명 · ' + periods + '쿼터 × ' + minutes + '분')
+  const warnings = []
+  if (consecutive) warnings.push('인원이 많아 두 쿼터 연속 쉬는 선수가 있어요.')
+  const absent = counts.filter(n => !n).length
+  if (absent) warnings.push(absent + '명이 한 번도 뛰지 못해요. 쿼터를 늘리거나 경기 중에 교체해 주세요.')
+  label('warning', warnings.join(' '))
+
+  const lines = [config + ' · 쿼터당 ' + minutes + '분', ...warnings]
+  byId('rounds').replaceChildren(...rounds.map(({ keeper, rest }, i) => {
+    const row = el('li')
+    const q = el('strong', i + 1 + 'Q')
+    const group = el('div', undefined, 'bench')
+    for (const id of rest) group.append(el('span', participant(id)))
+    if (!rest.length) group.append(el('span', '전원 출전'))
+    const gk = el('span', '골키퍼 ' + participant(keeper), 'keeper')
+    row.append(q, group, gk)
+    lines.push((i + 1) + 'Q　' + gk.textContent + ' / ' +
+      (rest.length ? '휴식 ' + rest.map(participant).join(', ') : '전원 출전'))
+    return row
+  }))
+  copyText = lines.join('\n')
+  label('copy-hint', validNames ?
+    (names.length ? '입력한 이름이 함께 복사돼요. 공유할 대화방을 확인해 주세요.' : '골키퍼와 쉬는 선수 번호만 복사돼요.') :
+    '명단 인원을 맞추면 복사하거나 인쇄할 수 있어요.')
+
+  const pool = counts.slice(keepers)
+  const low = Math.min(...pool)
+  const high = Math.max(...pool)
+  const span = low === high ? low + '쿼터씩' : low + '~' + high + '쿼터씩'
+  label('range', (keepers ? '필드 선수 ' : '선수 ') + pool.length + '명이 ' + span + ' 뛰어요.' +
+    (consecutive || total === size ? '' : ' 연속으로 쉬는 선수는 없어요.'))
+  byId('counts').replaceChildren(...counts.map((count, i) => {
+    const row = el('div', undefined, 'player')
+    const id = i + 1
+    const dots = el('span', undefined, 'marks')
+    const roles = []
+    for (const [index, round] of rounds.entries()) {
+      const role = round.keeper === id ? '골키퍼' : round.rest.includes(id) ? '휴식' : '출전'
+      const dot = el('span', role === '골키퍼' ? 'G' : role === '휴식' ? '–' : index + 1,
+        role === '골키퍼' ? 'goal' : role === '휴식' ? 'off' : 'on')
+      dot.setAttribute('aria-hidden', 'true')
+      dots.append(dot)
+      roles.push(index + 1 + '쿼터 ' + role)
+    }
+    dots.append(el('span', roles.join(', '), 'sr'))
+    row.append(el('span', participant(id)), dots, el('strong', count * minutes + '분'))
+    return row
+  }))
+  byId('counts').prepend(el('p', '왼쪽부터 1쿼터 순서예요. 숫자는 필드 출전, G는 골키퍼, –는 휴식이에요.', 'hint'))
+}
+
+byId('futsal').addEventListener('click', () => preset(false))
+byId('soccer').addEventListener('click', () => preset(true))
+for (const id of ['size', 'total', 'keepers', 'periods', 'minutes']) {
+  byId(id).addEventListener('change', () => {
+    if (id === 'size' || id === 'total') updateTotal(number('total'))
+    if (id !== 'minutes') offset = 0
+    show()
+  })
+}
+byId('rotate').addEventListener('click', () => {
+  offset = (offset + 1) % (number('total') - number('keepers'))
+  show()
+  label('feedback', '순서를 한 칸 바꿨어요. ' + (number('keepers') ? '전담 골키퍼는 그대로예요.' : '골키퍼도 함께 바뀌어요.'))
+})
+byId('names').addEventListener('input', show)
+byId('match').addEventListener('click', () => {
+  updateTotal(parseNames(byId('names').value).length)
+  offset = 0
+  show()
+  byId('result').focus()
+})
+byId('clear').addEventListener('click', () => {
+  byId('names').value = ''
+  show()
+  byId('names').focus()
+})
+byId('copy').addEventListener('click', async () => {
+  const before = revision
+  try {
+    await navigator.clipboard.writeText(copyText)
+    if (revision === before) label('feedback', '교대표를 복사했어요. 팀 대화방에 붙여넣으세요.')
+  } catch {
+    if (revision !== before) return
+    byId('fallback').hidden = false
+    byId('plain').value = copyText
+    byId('plain').focus()
+    byId('plain').select()
+    label('feedback', '자동 복사가 막혀 있어요. 아래에서 직접 복사해 주세요.')
+  }
+})
+byId('print').addEventListener('click', () => window.print())
+byId('more').open = matchMedia('(min-width: 721px)').matches
+preset(query.get('team') === 'soccer16')
+byId('planner').hidden = false
