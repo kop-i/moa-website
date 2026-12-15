@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>풋살·축구 교대표 만들기 | 쿼터별 출전 시간 계산기 · moa</title>
+  <meta name="description" content="5인제 풋살부터 11인제 축구까지, 우리 팀 인원과 쿼터 수에 맞춰 누가 뛰고 쉴지 정해 보세요. 로그인 없이 교대표를 복사하거나 인쇄할 수 있어요.">
+  <link rel="canonical" href="https://www.moaplay.co.kr/rotation.html">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="moa">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://www.moaplay.co.kr/rotation.html">
+  <meta property="og:title" content="오늘 몇 명 와요? 우리 팀 교대표 만들기">
+  <meta property="og:description" content="풋살 8명, 축구 16명 예시부터 우리 팀 출전표까지. 인원과 쿼터 수를 고르고 단톡방에 공유하세요.">
+  <meta property="og:image" content="https://www.moaplay.co.kr/images/rotation.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="5인제 풋살에 8명이 올 때 쿼터별로 쉬는 선수 번호를 표시한 moa 교대표">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="rotation.css">
+  <script type="module" src="rotation-ui.mjs"></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"moa 풋살·축구 교대표 만들기",
+    "applicationCategory":"SportsApplication",
+    "url":"https://www.moaplay.co.kr/rotation.html",
+    "inLanguage":"ko",
+    "operatingSystem":"웹 브라우저",
+    "description":"참석 인원, 쿼터 수와 골키퍼 운영 방식으로 교대표와 선수별 출전 횟수를 계산합니다.",
+    "offers":{"@type":"Offer","price":0,"priceCurrency":"KRW"}
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#result">교대표로 건너뛰기</a>
+  <header class="wrap">
+    <a class="brand" href="/" aria-label="moa 홈"><img src="images/logo.svg" alt="" width="32" height="32">moa</a>
+    <nav aria-label="바로가기"><a href="moa-rotation.pdf">인쇄용 예시 PDF</a><a href="#app">앱 받기</a></nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>풋살·축구 <span>교대표</span> 만들기</h1>
+      <p>우리 팀 인원을 고르면 쿼터마다 누가 쉴지 바로 보여요.</p>
+    </div>
+    <noscript>직접 계산하려면 자바스크립트를 켜 주세요. <a href="moa-rotation.pdf">8명 풋살과 16명 축구 예시 PDF 열기</a></noscript>
+    <div class="planner" id="planner" hidden>
+      <section class="panel settings" aria-labelledby="options">
+        <h2 id="options">경기 설정</h2>
+        <div class="presets">
+          <button type="button" id="futsal" aria-pressed="true">풋살 8명</button>
+          <button type="button" id="soccer" aria-pressed="false">축구 16명</button>
+        </div>
+        <div class="fields">
+          <label>경기 방식<select name="size" id="size"></select></label>
+          <label>우리 팀 인원<select name="total" id="total"></select></label>
+        </div>
+        <details id="more">
+          <summary id="format">시간과 골키퍼 설정</summary>
+          <div class="fields">
+            <label>쿼터 수<select name="periods" id="periods"></select></label>
+            <label>쿼터당 시간<select name="minutes" id="minutes"></select></label>
+          </div>
+          <label>골키퍼<select name="keepers" id="keepers">
+          <option value="1">1번이 전담</option>
+          <option value="2">1번과 2번이 번갈아 전담</option>
+          <option value="0">출전 선수끼리 교대</option>
+        </select></label>
+          <p class="hint" id="rules"></p>
+        </details>
+        <details id="roster">
+          <summary>선수 이름 붙여넣기 <span>선택</span></summary>
+          <label for="names">명단 순서대로 1번부터 배정해요</label>
+          <textarea id="names" name="names" autocomplete="off" autocapitalize="off" spellcheck="false" rows="4" maxlength="960" placeholder="예시&#10;지훈, 민재, 수현, 태윤, 지우, 준호, 시우, 하준" aria-describedby="name-hint name-status"></textarea>
+          <p id="name-hint" class="hint">한 줄에 한 명씩 또는 쉼표로 구분해 주세요. 명단은 이 탭에서만 계산하고 서버에 보내지 않아요.</p>
+          <div class="actions"><button type="button" id="clear">이름 지우기</button><button type="button" id="match">명단에 맞추기</button></div>
+        </details>
+        <p role="status" id="name-status"></p>
+      </section>
+      <section class="panel result" id="result" tabindex="-1" aria-labelledby="result-title">
+        <div class="section-title">
+          <h2 id="result-title">쿼터별로 쉬는 선수</h2>
+          <span id="total-time"></span>
+        </div>
+        <p id="summary" role="status"></p>
+        <p id="warning" role="status"></p>
+        <ol id="rounds"></ol>
+        <div class="actions">
+          <button type="button" id="rotate">순서 바꾸기</button>
+          <button type="button" id="copy" class="primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M16 4v-1a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h1"/></svg>
+            교대표 복사
+          </button>
+        </div>
+        <p class="hint" id="copy-hint">골키퍼와 쉬는 선수, 입력한 이름이 함께 복사돼요.</p>
+        <p role="status" id="feedback"></p>
+        <div id="fallback" hidden>
+          <label for="plain">아래 내용을 선택해 직접 복사하세요.</label>
+          <textarea name="plain" id="plain" readonly rows="7"></textarea>
+        </div>
+      </section>
+      <section class="panel totals" aria-labelledby="counts-title">
+        <div class="section-title">
+          <h2 id="counts-title">선수별 출전 시간</h2>
+          <button type="button" class="link" id="print">인쇄하기</button>
+        </div>
+        <p id="range"></p>
+        <div id="counts"></div>
+        <p class="hint">모두 처음부터 참석하고 한 쿼터를 온전히 뛴다고 계산해요. 지각이나 경기 중 교체가 있다면 현장에서 조정해 주세요.</p>
+      </section>
+    </div>
+    <section id="app" class="panel" aria-labelledby="app-title">
+      <div>
+        <h2 id="app-title">포지션까지 정할 땐 moa에서</h2>
+        <p>명단을 붙여넣고 선호 포지션을 반영해 라인업을 짜 보세요. 완성한 배치는 이미지로 공유할 수 있어요.</p>
+        <p class="hint">이 교대표와 명단은 앱으로 자동 전송되지 않아요.</p>
+      </div>
+      <div class="stores">
+        <a id="ios" href="https://apps.apple.com/kr/app/id6758687299">App Store</a>
+        <a id="play" href="https://play.google.com/store/apps/details?id=com.moasoccer.lineup&amp;referrer=utm_source%3Dmoa_rotation%26utm_medium%3Dreferral%26utm_campaign%3Drotation">Google Play</a>
+        <a class="web" href="https://app.moaplay.co.kr/">웹에서 moa 열기</a>
+      </div>
+    </section>
+    <section class="examples" aria-labelledby="examples-title">
+      <h2 id="examples-title">교체 순서는 어떻게 나눌까요?</h2>
+      <div>
+        <article>
+          <h3>5인제 풋살에 8명이 오면</h3>
+          <p>골키퍼 한 명을 고정하면 필드 선수 7명이 네 쿼터에 걸쳐 16자리를 나눠요. 두 명이 세 쿼터씩, 다섯 명이 두 쿼터씩 뛰면 됩니다.</p>
+          <a href="https://app.moaplay.co.kr/use-cases/futsal-formation.html">풋살 포메이션 짜는 법 →</a>
+        </article>
+        <article>
+          <h3>11인제 축구에 16명이 오면</h3>
+          <p>골키퍼 두 명이 번갈아 뛰면 필드 선수는 14명이에요. 네 쿼터에 열두 명은 세 번씩, 두 명은 두 번씩 출전할 수 있어요.</p>
+          <a href="https://app.moaplay.co.kr/use-cases/soccer-lineup.html">축구 라인업 짜는 법 →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>moa 팀 운영 노트</span>
+    <a href="moa-rotation.pdf" download>교대표 예시 PDF 받기</a>
+    <a href="privacy.html">개인정보처리방침</a>
+  </footer>
+</body>
+</html>
