@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.moaplay.co.kr/</loc>
     <lastmod>2026-12-15</lastmod>
@@ -13,9 +14,20 @@
   <url>
     <loc>https://www.moaplay.co.kr/lineup-video.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.moaplay.co.kr/images/lineup-16.jpg</video:thumbnail_loc>
+      <video:title>16명이 모인 날, 축구 라인업 짜는 법</video:title>
+      <video:description>moa에 예시 선수 16명을 등록해 11인제 네 쿼터를 배정하고 선수별 출전 횟수를 확인한 뒤 라인업 이미지를 만드는 방법입니다.</video:description>
+      <video:content_loc>https://www.moaplay.co.kr/media/lineup-16.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+    </video:video>
   </url>
   <url>
     <loc>https://www.moaplay.co.kr/futsal-10.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://www.moaplay.co.kr/formation.html</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
 </urlset>
