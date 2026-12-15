@@ -15,6 +15,9 @@
 #order td:last-of-type { color: var(--mint); background: #10b98112; }
 #order .actions a { min-height: 48px; border-radius: 12px; background: #ffffff0a; padding-inline: 8px; text-align: center; text-decoration: none; }
 #order .actions a:first-child { background: #34d399; color: #022c22; }
+.handouts { margin-bottom: 32px; }
+.handouts p { margin-top: 8px; }
+.handouts > div { display: flex; gap: 0 24px; flex-wrap: wrap; margin-top: 8px; }
 @media (hover: hover) {
   #order .actions a:first-child:hover { background: var(--mint); }
 }
@@ -39,6 +42,7 @@
 }
 @media print {
   @page { size: A4; margin: 14mm; }
+  .handouts { display: none; }
   .intro p:not(.byline), .examples { display: block; }
   .guide, .lengths { display: block; }
   .lengths a, .examples a { display: none; }

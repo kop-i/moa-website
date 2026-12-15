@@ -1,5 +1,16 @@
 export const sizes = [5, 6, 7, 8, 9, 10, 11]
 
+const gameExamples = {
+  futsal8: { size: 5, total: 8, periods: 4, minutes: 15, keepers: 1 },
+  futsal10: { size: 6, total: 10, periods: 5, minutes: 12, keepers: 0 },
+  soccer16: { size: 11, total: 16, periods: 4, minutes: 15, keepers: 2 },
+}
+
+export function presetSettings(team, minutes) {
+  const example = Object.hasOwn(gameExamples, team) ? gameExamples[team] : gameExamples.futsal8
+  return { ...example, minutes: minutes ?? example.minutes, offset: 0 }
+}
+
 // 인쇄본과 같은 순서로 시작한다. 숫자는 전담 골키퍼를 제외한 선수의 휴식 번호다.
 const examples = {
   '5/8/1/4': [[6,7,8], [2,3,4], [5,7,8], [3,4,6]],

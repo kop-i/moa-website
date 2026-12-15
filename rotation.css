@@ -75,6 +75,7 @@ nav a:first-child { color: var(--muted); }
 .planner { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; align-items: start; }
 .panel { background: #ffffff0b; border: 1px solid var(--line); border-radius: 16px; padding: 24px; min-width: 0; }
 .presets, .fields, .actions, .examples > div, .stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.presets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .presets, .fields { margin-block: 16px; }
 .hint { font-size: .875rem; color: var(--muted); margin-top: 8px; }
 #received { margin-bottom: 12px; }
@@ -95,6 +96,10 @@ summary span { font-size: .8125rem; color: var(--muted); font-weight: 400; }
 .keeper { font-size: .9375rem; color: var(--muted); text-align: right; }
 .actions { margin-top: 16px; }
 .actions button, .presets button { padding-inline: 8px; height: 100%; }
+.presets button { font-size: .9375rem; padding-inline: 4px; }
+@media (max-width: 390px), (min-width: 721px) and (max-width: 900px) {
+  .presets button { font-size: .8125rem; padding-inline: 2px; }
+}
 .totals { grid-column: 1 / -1; }
 .link { padding: 0 4px; min-height: 44px; color: var(--mint); background: none; border: 0; }
 #share-settings { margin-top: 8px; font-size: .9375rem; }
