@@ -12,15 +12,37 @@ export function parseNames(text) {
     .map(name => name.trim()).filter(Boolean)
 }
 
+function validRotation({ size, total, keepers, periods, offset }) {
+  return [size, total, keepers, periods, offset].every(Number.isInteger) &&
+    sizes.includes(size) && total >= size && total <= 30 && [0,1,2].includes(keepers) &&
+    total - keepers >= (keepers ? size - 1 : size) && periods >= 2 && periods <= 8 &&
+    offset >= 0 && offset < total - keepers
+}
+
+function validSettings(options) {
+  return validRotation(options) && Number.isInteger(options.minutes) && options.minutes >= 1 && options.minutes <= 45
+}
+
+// 명단이나 기존 주소의 매개변수는 복사하지 않는다. 경기 설정은 서버에 전달되지 않는 조각에만 담는다.
+export function settingsLink(options) {
+  if (!validSettings(options)) throw new RangeError('경기 설정을 확인해 주세요.')
+  const { size, total, periods, minutes, keepers, offset } = options
+  return 'https://www.moaplay.co.kr/rotation.html?src=team#r1=' +
+    [size, total, periods, minutes, keepers, offset].join('-')
+}
+
+export function readSettings(hash) {
+  if (!/^#r1=\d{1,2}(-\d{1,2}){5}$/.test(hash)) return null
+  const [size, total, periods, minutes, keepers, offset] = hash.slice(4).split('-').map(Number)
+  const options = { size, total, periods, minutes, keepers, offset }
+  return validSettings(options) ? options : null
+}
+
 // 선수 번호는 1부터 시작한다. keepers가 0이면 전원이 돌아가며 골키퍼를 맡는다.
 export function rotation({ size, total, keepers, periods, offset = 0 }) {
+  if (!validRotation({ size, total, keepers, periods, offset })) throw new RangeError('경기 설정을 확인해 주세요.')
   const poolSize = total - keepers
   const slots = keepers ? size - 1 : size
-  if (![size, total, keepers, periods, offset].every(Number.isInteger) ||
-      !sizes.includes(size) || total < size || total > 30 || ![0,1,2].includes(keepers) ||
-      poolSize < slots || periods < 2 || periods > 8 || offset < 0 || offset >= poolSize) {
-    throw new RangeError('경기 설정을 확인해 주세요.')
-  }
 
   const squad = Array.from({ length: total }, (_, i) => i + 1)
   const pool = squad.slice(keepers)

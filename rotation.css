@@ -77,6 +77,8 @@ nav a:first-child { color: var(--muted); }
 .presets, .fields, .actions, .examples > div, .stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .presets, .fields { margin-block: 16px; }
 .hint { font-size: .875rem; color: var(--muted); margin-top: 8px; }
+#received { margin-bottom: 12px; }
+#received.missing { color: #fde68a; }
 details { margin-top: 12px; border-top: 1px solid var(--line); }
 summary { min-height: 44px; padding-block: 12px; color: var(--mint); font-weight: 600; }
 #more .fields { margin-top: 0; }
@@ -95,6 +97,8 @@ summary span { font-size: .8125rem; color: var(--muted); font-weight: 400; }
 .actions button, .presets button { padding-inline: 8px; height: 100%; }
 .totals { grid-column: 1 / -1; }
 .link { padding: 0 4px; min-height: 44px; color: var(--mint); background: none; border: 0; }
+#share-settings { margin-top: 8px; font-size: .9375rem; }
+#share-settings:disabled { color: var(--muted); }
 #counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
 #counts .hint { grid-column: 1/-1; margin: 0 0 12px; }
 .player { display: grid; grid-template-columns: minmax(48px, 1fr) auto minmax(52px, 16%); align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-block: 12px; }
