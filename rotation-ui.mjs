@@ -1,4 +1,4 @@
-import { parseNames, rotation, sizes } from './rotation.mjs'
+import { parseNames, readSettings, rotation, settingsLink, sizes } from './rotation.mjs'
 
 const byId = id => document.getElementById(id)
 const label = (id, message) => { byId(id).textContent = message }
@@ -16,7 +16,7 @@ function choices(id, values, suffix, selected) {
 const range = (first, last) => Array.from({ length: last - first + 1 }, (_, i) => first + i)
 const query = new URLSearchParams(location.search)
 const source = query.get('src')
-if (['facebook', 'instagram', 'threads', 'home', 'community', 'directory', 'social'].includes(source)) {
+if (['facebook', 'instagram', 'threads', 'home', 'community', 'directory', 'social', 'team'].includes(source)) {
   const play = new URL(byId('play').href)
   play.searchParams.set('referrer', 'utm_source=moa_' + source + '&utm_medium=referral&utm_campaign=rotation')
   byId('play').href = play.href
@@ -46,16 +46,20 @@ function preset(soccer) {
   show()
 }
 
+function matchSettings() {
+  return {
+    size: number('size'), total: number('total'), periods: number('periods'),
+    minutes: number('minutes'), keepers: number('keepers'), offset,
+  }
+}
+
 function show() {
   revision++
+  byId('received').hidden = true
   label('feedback', '')
   byId('fallback').hidden = true
   byId('plain').value = ''
-  const size = number('size')
-  const total = number('total')
-  const periods = number('periods')
-  const minutes = number('minutes')
-  const keepers = number('keepers')
+  const { size, total, periods, minutes, keepers } = matchSettings()
   const names = parseNames(byId('names').value)
   const validNames = names.length === 0 || names.length === total
   const canMatch = names.length >= size && names.length <= 30 && !validNames
@@ -65,6 +69,7 @@ function show() {
     (canMatch ? '명단에 맞추기를 누르거나 이름 수를 바꿔 주세요.' : '우리 팀 명단을 ' + size + '명부터 30명까지 입력해 주세요.') +
     ' 지금은 번호로만 보여요.')
   byId('copy').disabled = !validNames
+  byId('share-settings').disabled = !validNames
   byId('print').disabled = !validNames
   byId('rotate').disabled = total === size && keepers !== 0
   byId('futsal').setAttribute('aria-pressed', String(size === 5 && total === 8 && periods === 4 && keepers === 1 && !offset))
@@ -157,21 +162,57 @@ byId('clear').addEventListener('click', () => {
   show()
   byId('names').focus()
 })
-byId('copy').addEventListener('click', async () => {
-  const before = revision
+async function copy(text, message) {
+  const before = ++revision
+  label('feedback', '')
+  byId('fallback').hidden = true
+  byId('plain').value = ''
   try {
-    await navigator.clipboard.writeText(copyText)
-    if (revision === before) label('feedback', '교대표를 복사했어요. 팀 대화방에 붙여넣으세요.')
+    await navigator.clipboard.writeText(text)
+    if (revision === before) label('feedback', message)
   } catch {
     if (revision !== before) return
     byId('fallback').hidden = false
-    byId('plain').value = copyText
+    byId('plain').value = text
     byId('plain').focus()
     byId('plain').select()
     label('feedback', '자동 복사가 막혀 있어요. 아래에서 직접 복사해 주세요.')
   }
-})
+}
+byId('copy').addEventListener('click', () =>
+  copy(copyText, '교대표를 복사했어요. 팀 대화방에 붙여넣으세요.'))
+byId('share-settings').addEventListener('click', () =>
+  copy(settingsLink(matchSettings()), '이름을 뺀 링크를 복사했어요. 같은 교대 순서를 선수 번호로 볼 수 있어요.'))
 byId('print').addEventListener('click', () => window.print())
 byId('more').open = matchMedia('(min-width: 721px)').matches
-preset(query.get('team') === 'soccer16')
+
+function loadShared(initial) {
+  const settings = readSettings(location.hash)
+  let notice
+  if (!settings) {
+    if (initial) preset(query.get('team') === 'soccer16')
+    if (!location.hash.startsWith('#r1=') && !(initial && source === 'team')) return
+    notice = initial
+      ? '받은 설정을 읽지 못해 예시를 보여 드려요. 공유하기 전에 경기 설정을 다시 선택해 주세요.'
+      : '받은 설정을 읽지 못해 지금 보던 교대표를 유지했어요.'
+    if (initial) {
+      for (const id of ['copy', 'share-settings', 'print']) byId(id).disabled = true
+      label('copy-hint', '받은 교대표가 아닌 예시예요. 경기 설정부터 선택해 주세요.')
+    }
+  } else if (byId('names').value) {
+    notice = '입력한 명단을 보호하려고 현재 설정을 유지했어요. 받은 링크는 새 탭에서 열어 주세요.'
+  } else {
+    byId('size').value = String(settings.size)
+    updateTotal(settings.total)
+    for (const key of ['periods', 'minutes', 'keepers']) byId(key).value = String(settings[key])
+    offset = settings.offset
+    show()
+    notice = '공유받은 교대표예요. 선수 이름은 빼고 번호만 가져왔어요.'
+  }
+  byId('received').classList.toggle('missing', !settings)
+  label('received', notice)
+  byId('received').hidden = false
+}
+loadShared(true)
+window.addEventListener('hashchange', () => loadShared(false))
 byId('planner').hidden = false
