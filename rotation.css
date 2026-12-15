@@ -115,6 +115,7 @@ summary span { font-size: .8125rem; color: var(--muted); font-weight: 400; }
 .stores .web { grid-column: 1/-1; }
 .examples { padding-block: 40px; }
 .examples > div { gap: 32px; margin-top: 20px; }
+@media (min-width: 721px) { .examples > .formats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 article a { margin-top: 4px; }
 footer { padding-block: 16px calc(24px + env(safe-area-inset-bottom)); font-size: .875rem; color: var(--muted); border-top: 1px solid var(--line); }
 footer a { color: var(--muted); }

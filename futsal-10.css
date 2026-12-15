@@ -1,0 +1,50 @@
+.byline { font-size: .875rem; font-weight: 600; color: var(--mint); }
+.intro .byline { margin: 0 0 12px; }
+.intro p:not(.byline) { max-width: 42em; }
+.guide { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
+.guide p { margin-top: 8px; }
+.guide a { font-weight: 600; margin-top: 12px; }
+.lengths { display: grid; align-content: start; gap: 16px; min-width: 0; }
+.lengths a { text-align: left; }
+#order table { border-collapse: collapse; width: 100%; text-align: center; margin-block: 16px; }
+#order th, #order td { border-bottom: 1px solid var(--line); }
+#order thead th { padding: 8px 0; color: var(--muted); font-size: .875rem; }
+#order tbody th, #order td { padding: 12px 0; font-weight: 600; }
+#order td { word-spacing: .36em; }
+#order td:first-of-type { color: #fde68a; }
+#order td:last-of-type { color: var(--mint); background: #10b98112; }
+#order .actions a { min-height: 48px; border-radius: 12px; background: #ffffff0a; padding-inline: 8px; text-align: center; text-decoration: none; }
+#order .actions a:first-child { background: #34d399; color: #022c22; }
+@media (hover: hover) {
+  #order .actions a:first-child:hover { background: var(--mint); }
+}
+@media (min-width: 721px) {
+  .lengths { grid-template-rows: 1fr 1fr; }
+  .lengths section { display: flex; flex-direction: column; align-items: start; }
+  .lengths p { flex: 1; }
+}
+@media (max-width: 720px) {
+  .guide { grid-template-columns: minmax(0, 1fr); }
+  .lengths { gap: 12px; }
+}
+@media (max-width: 440px) {
+  #order td { word-spacing: .15em; }
+  #order tbody th, #order td { padding: 10px 0; }
+  #order .actions { gap: 8px; }
+  #order .actions a { padding-inline: 4px; font-size: .875rem; }
+}
+@media (max-width: 360px) {
+  #order td { word-spacing: .08em; font-size: .9375rem; }
+  #order thead th { font-size: .8125rem; }
+}
+@media print {
+  @page { size: A4; margin: 14mm; }
+  .intro p:not(.byline), .examples { display: block; }
+  .guide, .lengths { display: block; }
+  .lengths a, .examples a { display: none; }
+  #order td, #order th { border: 1px solid #888; }
+  #order table { margin-block: 8px; }
+  .examples { padding-block: 16px; }
+  .examples > div { display: block; margin-top: 8px; }
+  .examples article + article { margin-top: 12px; }
+}
