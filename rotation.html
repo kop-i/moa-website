@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0f172a">
+  <meta name="apple-itunes-app" content="app-id=6758687299">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>풋살·축구 교대표 만들기 | 쿼터별 출전 시간 계산기 · moa</title>
   <meta name="description" content="5인제 풋살부터 11인제 축구까지, 우리 팀 인원과 쿼터 수에 맞춰 누가 뛰고 쉴지 정해 보세요. 로그인 없이 교대표를 복사하거나 인쇄할 수 있어요.">
@@ -14,7 +15,7 @@
   <meta property="og:locale" content="ko_KR">
   <meta property="og:url" content="https://www.moaplay.co.kr/rotation.html">
   <meta property="og:title" content="오늘 몇 명 와요? 우리 팀 교대표 만들기">
-  <meta property="og:description" content="풋살 8명, 축구 16명 예시부터 우리 팀 출전표까지. 인원과 쿼터 수를 고르고 단톡방에 공유하세요.">
+  <meta property="og:description" content="풋살 8명·10명, 축구 16명 예시부터 우리 팀 출전표까지. 인원과 쿼터 수를 고르고 단톡방에 공유하세요.">
   <meta property="og:image" content="https://www.moaplay.co.kr/images/rotation.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -40,21 +41,22 @@
   <a class="skip" href="#result">교대표로 건너뛰기</a>
   <header class="wrap">
     <a class="brand" href="/" aria-label="moa 홈"><img src="images/logo.svg" alt="" width="32" height="32">moa</a>
-    <nav aria-label="바로가기"><a href="moa-rotation.pdf">인쇄용 예시 PDF</a><a href="#app">앱 받기</a></nav>
+    <nav aria-label="바로가기"><a href="moa-8-10-16.pdf">인쇄용 예시 PDF</a><a href="#app">앱 받기</a></nav>
   </header>
   <main class="wrap">
     <div class="intro">
       <h1>풋살·축구 <span>교대표</span> 만들기</h1>
       <p>우리 팀 인원을 고르면 쿼터마다 누가 쉴지 바로 보여요.</p>
     </div>
-    <noscript>직접 계산하려면 자바스크립트를 켜 주세요. <a href="moa-rotation.pdf">8명 풋살과 16명 축구 예시 PDF 열기</a></noscript>
+    <noscript>직접 계산하려면 자바스크립트를 켜 주세요. <a href="moa-8-10-16.pdf">풋살 8명·10명과 축구 16명 예시 PDF 열기</a></noscript>
     <div class="planner" id="planner" hidden>
       <section class="panel settings" aria-labelledby="options">
         <h2 id="options">경기 설정</h2>
         <p id="received" class="hint" role="status" hidden></p>
         <div class="presets">
-          <button type="button" id="futsal" aria-pressed="true">풋살 8명</button>
-          <button type="button" id="soccer" aria-pressed="false">축구 16명</button>
+          <button type="button" id="futsal" data-preset="futsal8" aria-pressed="true">풋살 8명</button>
+          <button type="button" id="ten" data-preset="futsal10" aria-pressed="false">풋살 10명</button>
+          <button type="button" id="soccer" data-preset="soccer16" aria-pressed="false">축구 16명</button>
         </div>
         <div class="fields">
           <label>경기 방식<select name="size" id="size"></select></label>
@@ -154,7 +156,7 @@
   </main>
   <footer class="wrap">
     <span>moa 팀 운영 노트</span>
-    <a href="moa-rotation.pdf" download>교대표 예시 PDF 받기</a>
+    <a href="moa-8-10-16.pdf" download>8명·10명·16명 예시 PDF 받기</a>
     <a href="privacy.html">개인정보처리방침</a>
   </footer>
 </body>

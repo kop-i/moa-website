@@ -1,4 +1,4 @@
-import { parseNames, readSettings, rotation, settingsLink, sizes } from './rotation.mjs'
+import { parseNames, presetSettings, readSettings, rotation, settingsLink, sizes } from './rotation.mjs'
 
 const byId = id => document.getElementById(id)
 const label = (id, message) => { byId(id).textContent = message }
@@ -37,12 +37,14 @@ function updateTotal(total) {
   if (two.disabled && number('keepers') === 2) byId('keepers').value = '1'
 }
 
-function preset(soccer) {
-  byId('size').value = soccer ? '11' : '5'
-  updateTotal(soccer ? 16 : 8)
-  byId('periods').value = '4'
-  byId('keepers').value = soccer ? '2' : '1'
-  offset = 0
+const presets = document.querySelectorAll('button[data-preset]')
+// 시간은 직접 선택하거나 링크에서 받은 뒤에만 예시를 바꿔도 유지한다.
+let selectedMinutes
+function applySettings(settings) {
+  byId('size').value = String(settings.size)
+  updateTotal(settings.total)
+  for (const key of ['periods', 'minutes', 'keepers']) byId(key).value = String(settings[key])
+  offset = settings.offset
   show()
 }
 
@@ -72,8 +74,12 @@ function show() {
   byId('share-settings').disabled = !validNames
   byId('print').disabled = !validNames
   byId('rotate').disabled = total === size && keepers !== 0
-  byId('futsal').setAttribute('aria-pressed', String(size === 5 && total === 8 && periods === 4 && keepers === 1 && !offset))
-  byId('soccer').setAttribute('aria-pressed', String(size === 11 && total === 16 && periods === 4 && keepers === 2 && !offset))
+  for (const button of presets) {
+    const choice = presetSettings(button.dataset.preset, selectedMinutes)
+    const active = size === choice.size && total === choice.total && periods === choice.periods &&
+      keepers === choice.keepers && minutes === choice.minutes && !offset
+    button.setAttribute('aria-pressed', String(active))
+  }
   label('format', periods + '쿼터 · ' + minutes + '분 · ' + ['골키퍼 교대', '1번 골키퍼', '1·2번 골키퍼'][keepers])
   label('rules', [
     '출전 선수 중 골키퍼를 맡은 횟수가 적은 사람부터 골라요.',
@@ -136,12 +142,14 @@ function show() {
   byId('counts').prepend(el('p', '왼쪽부터 1쿼터 순서예요. 숫자는 필드 출전, G는 골키퍼, –는 휴식이에요.', 'hint'))
 }
 
-byId('futsal').addEventListener('click', () => preset(false))
-byId('soccer').addEventListener('click', () => preset(true))
+for (const button of presets) {
+  button.addEventListener('click', () => applySettings(presetSettings(button.dataset.preset, selectedMinutes)))
+}
 for (const id of ['size', 'total', 'keepers', 'periods', 'minutes']) {
   byId(id).addEventListener('change', () => {
     if (id === 'size' || id === 'total') updateTotal(number('total'))
-    if (id !== 'minutes') offset = 0
+    if (id === 'minutes') selectedMinutes = number('minutes')
+    else offset = 0
     show()
   })
 }
@@ -190,7 +198,7 @@ function loadShared(initial) {
   const settings = readSettings(location.hash)
   let notice
   if (!settings) {
-    if (initial) preset(query.get('team') === 'soccer16')
+    if (initial) applySettings(presetSettings(query.get('team')))
     if (!location.hash.startsWith('#r1=') && !(initial && source === 'team')) return
     notice = initial
       ? '받은 설정을 읽지 못해 예시를 보여 드려요. 공유하기 전에 경기 설정을 다시 선택해 주세요.'
@@ -202,11 +210,8 @@ function loadShared(initial) {
   } else if (byId('names').value) {
     notice = '입력한 명단을 보호하려고 현재 설정을 유지했어요. 받은 링크는 새 탭에서 열어 주세요.'
   } else {
-    byId('size').value = String(settings.size)
-    updateTotal(settings.total)
-    for (const key of ['periods', 'minutes', 'keepers']) byId(key).value = String(settings[key])
-    offset = settings.offset
-    show()
+    selectedMinutes = settings.minutes
+    applySettings(settings)
     notice = '공유받은 교대표예요. 선수 이름은 빼고 번호만 가져왔어요.'
   }
   byId('received').classList.toggle('missing', !settings)
