@@ -12,6 +12,7 @@ test('팀원은 초대 링크와 6자리 코드의 차이, 설치 뒤 할 일과
     assert.ok(text.includes(word), word)
   }
   assert.ok(text.indexOf('원래 초대 링크') < text.indexOf('마이 → 팀원 초대'))
+  assert.match(text, /‘감독 확인 대기’.*경기 관리.*승인하면 반영돼요/)
   assert.doesNotMatch(text, /자동으로 참여|모두 설치해야|즉시 반영/)
 })
 
