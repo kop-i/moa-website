@@ -1,0 +1,41 @@
+#settings .hint { margin-top: 8px; }
+#settings #range { margin-top: 0; }
+#count:disabled { color: var(--muted); opacity: 1; }
+#settings input::placeholder { color: #94a3b8; }
+#groups button:has(small) { border-color: var(--mint); }
+#groups button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--mint); }
+#mode { margin-bottom: 8px; }
+#jerseys { margin-bottom: 16px; }
+#draw, #notice { width: 100%; margin-top: 12px; }
+#settings { padding-bottom: 16px; }
+#preview, #schedule, #selection:not(:empty) { margin-top: 12px; }
+#sizes { color: var(--mint); font-size: 1.125rem; font-weight: 600; }
+#sizes:empty + p { display: none; }
+#groups section { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+#groups h3 { margin-bottom: 8px; }
+#groups section > div { display: flex; flex-wrap: wrap; gap: 8px; }
+#groups button {
+  flex-direction: column;
+  gap: 0;
+  min-width: 44px;
+  min-height: 52px;
+  line-height: 1.25;
+  padding: 4px 2px;
+  font-size: 1.125rem;
+}
+#groups button small { color: var(--mint); font-size: .75rem; white-space: nowrap; }
+#groups button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 2px; }
+#selection { color: var(--mint); }
+#credit { margin-bottom: 16px; }
+@media (max-width: 720px) {
+  #settings .fields { margin-top: 0; }
+  .examples > div { row-gap: 24px; }
+  #preview p { text-wrap: pretty; }
+}
+@media print {
+  #example:not([hidden]) { display: block; }
+  #schedule, #notice, #selection, #instruction, #credit { display: none; }
+  #groups section { break-inside: avoid; }
+  #groups section > div { gap: 4px; }
+  #groups button { min-width: 48px; border: 1px solid #555; background: #fff; text-decoration: none !important; }
+}
