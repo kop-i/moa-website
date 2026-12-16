@@ -1,6 +1,6 @@
 import { formats, newBoard, lineupRows, parseRoster, selectSlot, undo, importList } from './lineup.mjs'
 import { createCard } from './lineup-card.mjs'
-import { starterLinks } from './starter-links.mjs'
+import { boardVideo, starterLinks } from './starter-links.mjs'
 
 const byId = id => document.getElementById(id)
 const format = byId('format')
@@ -19,6 +19,8 @@ const roleList = byId('role-list')
 const { source, play, practice: practiceHref } = starterLinks(location.search, byId('play').href)
 byId('play').href = play
 if (byId('practice')) byId('practice').href = practiceHref
+const lesson = boardVideo(location.search)
+for (const link of document.querySelectorAll('[data-board-video]')) link.href = lesson
 
 function updateRoster() {
   const { size } = formats[board.id]
@@ -96,8 +98,9 @@ function changeFormat(id) {
   shape.replaceChildren(...Object.keys(shapes).map(value => new Option(value,value)))
   shape.value = board.shape
   byId('compare').href = 'formation.html#' + id
-  const practice = byId('practice')
-  if (practice) practice.hidden = id !== 'f6'
+  for (const link of document.querySelectorAll('[data-practice]')) {
+    link.hidden = link.dataset.practice !== id
+  }
   byId('example').href = byId('rotate').href = 'rotation.html?team=' + example + '&src=lineup'
   byId('example').textContent = total + '명이 온 날 교대표 보기 →'
   updateRoster()

@@ -1,14 +1,8 @@
 import './example-roster.mjs'
+import { videoPlay } from './starter-links.mjs'
 
-const campaign = new URLSearchParams(location.search)
-if (campaign.get('utm_source') === 'facebook' &&
-    campaign.get('utm_medium') === 'organic_social' &&
-    campaign.get('utm_campaign') === 'lineup16') {
-  const play = document.getElementById('play')
-  const url = new URL(play.href)
-  url.searchParams.set('referrer', 'utm_source=moa_facebook&utm_medium=referral&utm_campaign=lineup16')
-  play.href = url.href
-}
+const play = document.getElementById('play')
+play.href = videoPlay(location.search, play.href)
 
 const video = document.getElementById('watch')
 const chapters = document.getElementById('chapters')
