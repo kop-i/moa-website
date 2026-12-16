@@ -52,3 +52,48 @@ test('인쇄본의 다섯 경기 시작·종료 시각과 선수 번호를 시�
     ['20:48~20:58', 5, [6,7,8,9,10], [1,2,3,4]],
   ])
 })
+
+test('3시간 고정 예시의 내려받기와 교대표가 60분 예시 및 사용자 입력과 분리된다', () => {
+  const html = page('timetable.html')
+  const six = html.match(/<article id="six">([\s\S]*?)<\/article>/)?.[1]
+  assert.ok(six, '3시간 대관 예시가 필요합니다.')
+  assert.match(html, /href="#tips"[^>]*>[^<]*60분[^<]*3시간/)
+  assert.match(six, /3시간[^<]+6쿼터/)
+  assert.match(six, /11인제[^<]+16명/)
+  assert.match(six, /8시[^<]+예시/)
+  assert.match(six, /25분씩[^<]+5분씩[^<]+정리 5분/)
+  assert.match(six, /125분[^<]+100분/)
+  assert.deepEqual(downloads(six), [['images/soccer-180.png', '25분×6 이미지'], ['moa-180.pdf', '25분×6 PDF']])
+  const png = asset('images/soccer-180.png')
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1080, 1350])
+  assert.equal(asset('moa-180.pdf').subarray(0, 5).toString(), '%PDF-')
+  const plan = timetable({ start: '08:00', booking: 180, periods: 6, rest: 5, prep: 0, cleanup: 5 })
+  const {href} = teamRotation(plan, 11, 16)
+  assert.ok(six.includes('href="' + href.slice(1) + '"'))
+  assert.equal(downloads(html).length, 4)
+  assert.match(html, /경기 관리 권한[^<]+/)
+  assert.match(html, /쿼터 수[^<]+6[^<]+6Q/)
+  assert.match(six, /긴급 골키퍼[^<]+출전량/)
+  assert.match(html, /같은 쿼터[^<]+다시[^<]+교체/)
+  assert.match(html, /결과 기록 권한[^<]+심판 배정/)
+})
+
+test('16명이 6쿼터를 뛸 때 인쇄물의 선수 번호와 시간, 연속 휴식 여부가 맞는다', () => {
+  const plan = timetable({ start: '08:00', booking: 180, periods: 6, rest: 5, prep: 0, cleanup: 5 })
+  assert.deepEqual([plan.play, plan.breaks, plan.finish], [150, 25, 5])
+  const {href} = teamRotation(plan, 11, 16)
+  assert.equal(href, '/rotation.html?src=team#r1=11-16-6-25-0-0')
+  const settings = readSettings(new URL(href, 'https://www.moaplay.co.kr').hash)
+  const {counts, rounds, consecutive} = rotation(settings)
+  assert.equal(consecutive, false)
+  assert.deepEqual(counts.map(n => n * settings.minutes), [125, 125, ...Array(14).fill(100)])
+  assert.deepEqual(rounds.map(({keeper, rest}, i) => [plan.rounds[i], keeper, rest]), [
+    ['08:00~08:25', 1, [12,13,14,15,16]],
+    ['08:30~08:55', 12, [7,8,9,10,11]],
+    ['09:00~09:25', 7, [2,3,4,5,6]],
+    ['09:30~09:55', 2, [1,13,14,15,16]],
+    ['10:00~10:25', 13, [8,9,10,11,12]],
+    ['10:30~10:55', 8, [3,4,5,6,7]],
+  ])
+})

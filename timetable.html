@@ -8,7 +8,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>풋살·축구 경기 시간표 만들기 | 대관 시간과 쿼터별 휴식 계산 · moa</title>
-  <meta name="description" content="대관 시작 시각과 쿼터 수를 고르면 준비와 휴식 시간을 뺀 경기 시간표가 나와요. 단톡방 공지를 복사하고 참석 인원에 맞춰 교대표를 열어 보세요.">
+  <meta name="description" content="대관 시간에서 준비와 휴식을 빼고 쿼터별 경기 시간을 계산해요. 단톡방 공지를 복사하거나 60분 풋살 10명, 3시간 축구 16명 교대표를 받아 보세요.">
   <link rel="canonical" href="https://www.moaplay.co.kr/timetable.html">
   <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
   <link rel="apple-touch-icon" href="images/icon-192.png">
@@ -36,7 +36,7 @@
   <main class="wrap">
     <div class="intro">
       <h1>풋살·축구 <span>경기 시간표</span> 만들기</h1>
-      <p>쉬는 시간을 빼면 몇 분씩 뛸 수 있을까요?</p>
+      <p><a href="#tips">60분 풋살과 3시간 축구 예시 보기 ↓</a></p>
     </div>
     <section id="schedule" tabindex="-1" aria-label="경기 준비">
       <div id="example" class="panel">
@@ -125,6 +125,23 @@
             <a href="moa-60.pdf" download>10분×5 PDF</a>
           </div>
           <a href="futsal-10.html">6인제 10명 교체표 보기 →</a>
+        </article>
+        <article id="six">
+          <h3>3시간에 6쿼터를 뛰려면?</h3>
+          <p>25분씩 뛰고 중간에 5분씩 다섯 번 쉬면 정리 5분이 남아요. 오전 8시 시작, 11인제 한 팀 16명 예시예요.</p>
+          <p>이 표에서 골키퍼 시간까지 더하면 두 명은 125분, 나머지는 100분씩 뛰어요. 앱에서 ‘긴급 골키퍼’로 배정된 시간은 출전량에서 빠져요.</p>
+          <div class="actions" role="group" aria-label="오전 8시 시작, 3시간 대관 예시 내려받기">
+            <a href="images/soccer-180.png" download>25분×6 이미지</a>
+            <a href="moa-180.pdf" download>25분×6 PDF</a>
+          </div>
+          <a href="rotation.html?src=team#r1=11-16-6-25-0-0">11인제 16명 교대표 보기 →</a>
+        </article>
+        <article>
+          <h3>moa 앱에서 5·6쿼터는 어디서 고르나요?</h3>
+          <p>경기 관리 권한이 있다면 새 경기 화면 오른쪽 위 메뉴를 열어 보세요. 전후반제라면 쿼터제로 바꿔 주세요.</p>
+          <p>‘쿼터 수’에 5나 6을 입력하고 칸 밖을 한 번 누르세요. 메뉴를 닫으면 5Q 또는 6Q를 볼 수 있어요.</p>
+          <p>같은 쿼터를 다시 누르면 ‘선발’과 ‘교체’를 고를 수 있어요. 결과 기록 권한이 있으면 오른쪽 위 메뉴에서 ‘심판 배정’을 여세요.</p>
+          <a href="#app">앱 받기와 웹에서 열기 ↑</a>
         </article>
         <article>
           <h3>늦게 오는 선수가 있다면?</h3>
