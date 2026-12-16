@@ -1,0 +1,55 @@
+.intro .byline, #send .byline { margin: 0 0 8px; color: var(--mint); font-size: .875rem; font-weight: 700; }
+.intro p:last-child { max-width: 620px; }
+#app { margin-top: 0; }
+#ways, #send { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+#ways { margin-top: 16px; }
+#send { gap: 32px; }
+#ways, #send, #roles { scroll-margin-top: 16px; }
+ol { padding: 0; margin-top: 16px; list-style: none; counter-reset: step; }
+li { display: grid; grid-template-columns: 24px 1fr; align-items: start; gap: 12px; counter-increment: step; }
+li + li { margin-top: 12px; }
+li::before {
+  content: counter(step); display: grid; place-items: center; border-radius: 50%;
+  width: 24px; height: 24px; background: #10b98126; color: var(--mint); font-size: .875rem; font-weight: 700;
+}
+li, dd { color: var(--muted); }
+strong { color: var(--text); }
+.after, #roles { padding-block: 32px; max-width: 800px; }
+.after p, #send p, #roles p, .hint { margin-top: 8px; }
+#notice {
+  line-height: 1.65; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px;
+  background: #0f172acc; white-space: pre-line; user-select: text; -webkit-user-select: text;
+}
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; }
+.tools a { min-height: 48px; font-weight: 600; }
+#feedback:empty { margin: 0; }
+#roles dl { margin: 16px 0; }
+#roles dl > div { border-top: 1px solid var(--line); display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding-block: 12px; }
+#roles dt { font-weight: 700; }
+#roles dd { margin: 0; }
+@media (max-width: 720px) {
+  #ways, #send { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .intro { padding-block: 24px 16px; }
+  #send { gap: 24px; }
+  .after, #roles { padding-block: 24px; }
+  #roles dl > div { grid-template-columns: 56px 1fr; }
+}
+@media (max-width: 370px) {
+  .tools > * { width: 100%; }
+  header nav { gap: 12px; }
+}
+@media print {
+  :root { background: white; }
+  #app, .tools, .intro p.byline, #feedback { display: none; }
+  #ways, #send { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  #ways, #send, #roles dl > div { break-inside: avoid; }
+  .intro h1::after { content: "  ·  스토어에서 ‘모아 축구’ 검색"; font-size: 10pt; }
+  #notice { padding: 4px 0; }
+  #roles dl, ol { margin-block: 8px; }
+  #roles dl > div { border-color: #ddd; }
+  li + li { margin-top: 8px; }
+  .intro, .after, #roles { padding-block: 12px; }
+  #roles dl > div { padding-block: 4px; }
+  #notice, li::before { background: none; }
+  li::before { color: #111; }
+}
