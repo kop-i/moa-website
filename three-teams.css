@@ -22,12 +22,6 @@
 #credit { margin: 0 0 16px; }
 #example ol { padding-inline-start: 24px; }
 #example li { padding-block: 4px; }
-@media (min-width: 721px) {
-  .planner { grid-template-columns: minmax(310px, 2fr) minmax(0, 3fr); }
-}
-@media (max-width: 880px) {
-  #start { padding-inline: 8px; }
-}
 @media (max-width: 720px) {
   .examples > div { row-gap: 24px; }
   #fixtures li { padding-block: 8px; gap: 8px; }

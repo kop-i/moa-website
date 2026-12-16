@@ -45,8 +45,13 @@ input::-webkit-date-and-time-value { text-align: left; }
 #crew .fields { margin-bottom: 0; }
 #share { color: var(--text); }
 #open-rotation { font-weight: 600; }
+/* 두 열로 바뀌는 폭에서도 시간 선택기의 오전·오후 표시를 남겨 둔다. */
+@media (min-width: 721px) {
+  .planner { grid-template-columns: minmax(310px, 2fr) minmax(0, 3fr); }
+}
 @media (max-width: 880px) {
   input { padding-inline: 12px; }
+  #start { padding-inline: 8px; }
 }
 @media (max-width: 720px) {
   #crew { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 12px; }
