@@ -35,10 +35,22 @@ export function boardVideo(search) {
   return 'lineup-video.html?src=lineup' + (source ? '-' + source : '')
 }
 
+function hasCampaign(query) {
+  return ['utm_source', 'utm_medium', 'utm_campaign'].some(key => query.has(key))
+}
+
+export function timetablePlay(search, playHref) {
+  const query = new URLSearchParams(search)
+  if (hasCampaign(query)) return playHref
+  const key = single(query, 'src')
+  const source = ['instagram', 'facebook'].find(s => key === s + '-story5')
+  return source ? playFor(playHref, source, 'quarters5_story') : playHref
+}
+
 export function videoPlay(search, playHref) {
   const query = new URLSearchParams(search)
   if (query.has('src')) {
-    if (['utm_source', 'utm_medium', 'utm_campaign'].some(key => query.has(key))) return playHref
+    if (hasCampaign(query)) return playHref
     const key = single(query, 'src')
     const source = key === 'lineup' ? 'lineup' : sources.find(s => key === 'lineup-' + s)
     return source ? playFor(playHref, source, 'starters16') : playHref

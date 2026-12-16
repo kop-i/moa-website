@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { starterLinks, boardVideo, videoPlay } from '../starter-links.mjs'
+import { starterLinks, boardVideo, videoPlay, timetablePlay } from '../starter-links.mjs'
 
 const playOn = page => {
   const html = readFileSync(new URL('../' + page + '.html', import.meta.url), 'utf8')
@@ -77,4 +77,35 @@ test('공식 영상 원래 주소와 기존 페이스북 릴스, 잘못 섞인 �
     previous + '&src=lineup', previous + '&utm_medium=organic_social', '?utm_source=facebook']) {
     assert.equal(videoPlay(search,original),original)
   }
+})
+
+test('시간표의 5쿼터 스토리에서 온 경우에만 채널을 구분하고 다른 값은 버린다', () => {
+  const direct = playOn('timetable')
+  for (const source of ['instagram','facebook']) {
+    const sample = '?src=' + source + '-story5&name=비공개&team=private&fbclid=device123&referrer=abc'
+    const url = new URL(timetablePlay(sample,direct))
+    assert.equal(url.origin + url.pathname, 'https://play.google.com/store/apps/details')
+    assert.deepEqual([...url.searchParams.keys()], ['id','referrer'])
+    assert.equal(url.searchParams.get('id'), 'com.moasoccer.lineup')
+    assert.equal(url.searchParams.get('referrer'), 'utm_source=moa_' + source + '&utm_medium=referral&utm_campaign=quarters5_story')
+    assert.equal(starterLinks(sample,playOn('lineup')).source, '')
+    assert.equal(videoPlay(sample,playOn('lineup-video')), playOn('lineup-video'))
+  }
+  for (const search of ['', '?src=facebook', '?src=instagram', '?src=card-story5', '?src=team',
+    '?src=abc-story5','?src=instagram-story5&src=instagram-story5','?src=facebook-story5&src=instagram-story5',
+    '?src=facebook-story5%26extra%3D1','?src=instagram-story5&utm_campaign=rotation',
+    '?src=facebook-story5&utm_medium=other','?utm_source=facebook&src=facebook-story5']) {
+    assert.equal(timetablePlay(search, direct),direct,search)
+  }
+})
+
+test('앱 받기 위치에 5·6쿼터 입력 방법, 권한과 자동 등록 제한을 함께 보여 준다', () => {
+  const page = readFileSync(new URL('../timetable.html',import.meta.url),'utf8')
+  const section = page.split('id="app"')[1].split('</section>')[0]
+  for (const text of ['경기 관리 권한','새 경기','오른쪽 위 메뉴','쿼터제','‘쿼터 수’에 5나 6','칸 밖','자동 등록되지 않아요','App Store','Google Play','웹에서 moa 열기']) {
+    assert.ok(section.includes(text),text)
+  }
+  assert.equal(page.match(/https:\/\/apps.apple.com\/kr\/app\/id6758687299"/g).length,1)
+  assert.ok(page.includes('rel="canonical" href="https://www.moaplay.co.kr/timetable.html"'))
+  assert.ok(page.includes('name="referrer" content="no-referrer"'))
 })
