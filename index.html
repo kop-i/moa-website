@@ -44,6 +44,32 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "moa",
+    "alternateName": "모아",
+    "url": "https://www.moaplay.co.kr/",
+    "inLanguage": "ko",
+    "publisher": { "@id": "https://www.moaplay.co.kr/#organization" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.moaplay.co.kr/#organization",
+    "name": "moa",
+    "alternateName": "모아",
+    "url": "https://www.moaplay.co.kr/",
+    "logo": "https://www.moaplay.co.kr/images/icon-192.png",
+    "sameAs": [
+      "https://www.instagram.com/playwith_moa_kr/",
+      "https://www.facebook.com/profile.php?id=61591988492975"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "moa",
     "alternateName": "모아",
@@ -59,11 +85,7 @@
     "url": "https://www.moaplay.co.kr/",
     "downloadUrl": "https://apps.apple.com/kr/app/id6758687299",
     "installUrl": "https://play.google.com/store/apps/details?id=com.moasoccer.lineup",
-    "publisher": {
-      "@type": "Organization",
-      "name": "moa",
-      "url": "https://www.moaplay.co.kr/"
-    }
+    "publisher": { "@id": "https://www.moaplay.co.kr/#organization" }
   }
   </script>
 
@@ -358,7 +380,7 @@
     .btn-store-text .sub { font-size: 0.65rem; font-weight: 400; opacity: 0.7; display: block; line-height: 1.2; }
     .btn-store-text .main { font-size: 0.95rem; font-weight: 700; display: block; }
 
-    .nav-logo, .nav-links a, .footer-logo, .footer-store-btn, .footer-bottom a, #mobileMenu a, #mobileMenu button {
+    .nav-logo, .nav-links a, .footer-logo, .footer-store-btn, .footer-links a, .footer-bottom a, #mobileMenu a, #mobileMenu button {
       display: inline-flex;
       min-width: 44px;
       min-height: 44px;
@@ -945,7 +967,7 @@
     }
 
     .footer-logo {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
       text-decoration: none;
@@ -967,14 +989,15 @@
 
     .footer-links {
       display: flex;
-      gap: 24px;
+      flex-wrap: wrap;
+      gap: 0 24px;
       list-style: none;
     }
 
     .footer-links a {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      text-decoration: none;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      text-underline-offset: 4px;
       transition: color 0.2s;
     }
     .footer-links a:hover { color: var(--text-primary); }
@@ -1366,8 +1389,12 @@
             <span class="footer-brand">moa</span>
           </a>
           <p style="font-size:0.8rem;color:#94a3b8;margin-top:8px;max-width:260px;line-height:1.6;">
-            아마추어 축구/풋살 팀 운영진을 위한<br>스마트 스쿼드 매니저
+            공식 채널에서 선발표와 교대 예시를 보세요.
           </p>
+          <ul class="footer-links" aria-label="moa 공식 채널">
+            <li><a href="https://www.instagram.com/playwith_moa_kr/" rel="me noreferrer">인스타그램</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61591988492975" rel="me noreferrer">페이스북</a></li>
+          </ul>
         </div>
 
         <div class="footer-store-btns">

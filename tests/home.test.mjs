@@ -26,3 +26,37 @@ test('설치 경로 두 개와 웹 시작 버튼을 초기 HTML에 제공한다'
   assert.equal(links[1].searchParams.get('id'), 'com.moasoccer.lineup')
   assert.equal(links[1].searchParams.get('referrer'), 'utm_source=moa_home&utm_medium=referral&utm_campaign=landing')
 })
+
+const home = 'https://www.moaplay.co.kr/'
+const graph = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]))
+const site = graph.find(node => node['@type'] === 'WebSite')
+const brand = graph.find(node => node['@type'] === 'Organization')
+const app = graph.find(node => node['@type'] === 'SoftwareApplication')
+
+test('사이트 이름과 앱 발행자가 www 대표 주소 하나와 moa 이름을 쓴다', () => {
+  const canonical = html.match(/<link rel="canonical"\s+href="([^"]+)"/)?.[1]
+  assert.equal(canonical, home)
+  for (const node of [site, brand, app]) {
+    assert.equal(node?.['@context'], 'https://schema.org')
+    assert.equal(node.url, canonical)
+    assert.equal(node.name, 'moa')
+    assert.equal(node.alternateName, '모아')
+  }
+  assert.equal(brand['@id'], home + '#organization')
+  assert.equal(app.publisher['@id'], brand['@id'])
+  assert.equal(site.publisher['@id'], brand['@id'])
+  assert.equal(app.downloadUrl, 'https://apps.apple.com/kr/app/id6758687299')
+  assert.equal(app.installUrl, 'https://play.google.com/store/apps/details?id=com.moasoccer.lineup')
+})
+
+test('검색용 공식 채널은 홈페이지에 보이는 운영 계정 두 곳과 같다', () => {
+  const contacts = [
+    'https://www.instagram.com/playwith_moa_kr/',
+    'https://www.facebook.com/profile.php?id=61591988492975',
+  ]
+  const list = html.match(/<ul class="footer-links" aria-label="moa 공식 채널">([\s\S]*?)<\/ul>/)?.[1] ?? ''
+  const urls = [...list.matchAll(/<a href="([^"]+)"/g)].map(m => m[1])
+  assert.deepEqual(urls, contacts)
+  assert.deepEqual(brand.sameAs, contacts)
+  assert.doesNotMatch(list, /<iframe|<script|onclick=/)
+})
