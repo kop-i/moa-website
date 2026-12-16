@@ -1,4 +1,4 @@
-import { parseNames, presetSettings, readSettings, rotation, rotationSummary, settingsLink, sizes } from './rotation.mjs'
+import { parseNames, presetSettings, readSettings, rotation, rotationSteps, rotationSummary, settingsLink, sizes } from './rotation.mjs'
 
 const byId = id => document.getElementById(id)
 const label = (id, message) => { byId(id).textContent = message }
@@ -43,15 +43,17 @@ let selectedMinutes
 function applySettings(settings) {
   byId('size').value = String(settings.size)
   updateTotal(settings.total)
-  for (const key of ['periods', 'minutes', 'keepers']) byId(key).value = String(settings[key])
+  for (const key of ['periods', 'minutes']) byId(key).value = String(settings[key])
+  byId('keepers').value = settings.keeperField ? 'pair' : String(settings.keepers)
   offset = settings.offset
   show()
 }
 
 function matchSettings() {
+  const keeperField = byId('keepers').value === 'pair'
   return {
     size: number('size'), total: number('total'), periods: number('periods'),
-    minutes: number('minutes'), keepers: number('keepers'), offset,
+    minutes: number('minutes'), keepers: keeperField ? 2 : number('keepers'), keeperField, offset,
   }
 }
 
@@ -62,7 +64,7 @@ function show() {
   byId('fallback').hidden = true
   byId('plain').value = ''
   const settings = matchSettings()
-  const { size, total, periods, minutes, keepers } = settings
+  const { size, total, periods, minutes, keepers, keeperField } = settings
   const names = parseNames(byId('names').value)
   const validNames = names.length === 0 || names.length === total
   const canMatch = names.length >= size && names.length <= 30 && !validNames
@@ -78,14 +80,15 @@ function show() {
   for (const button of presets) {
     const choice = presetSettings(button.dataset.preset, selectedMinutes)
     const active = size === choice.size && total === choice.total && periods === choice.periods &&
-      keepers === choice.keepers && minutes === choice.minutes && !offset
+      !keeperField && keepers === choice.keepers && minutes === choice.minutes && !offset
     button.setAttribute('aria-pressed', String(active))
   }
-  label('format', periods + '쿼터 · ' + minutes + '분 · ' + ['골키퍼 교대', '1번 골키퍼', '1·2번 골키퍼'][keepers])
-  label('rules', [
+  const mode = keeperField ? '1·2번 필드 겸임' : ['골키퍼 교대', '1번 골키퍼', '1·2번 골키퍼'][keepers]
+  label('format', periods + '쿼터 · ' + minutes + '분 · ' + mode)
+  label('rules', keeperField ? '1·2번이 골문을 번갈아 맡아요. 출전 시간을 맞추기 위해 필요할 때 두 선수도 필드에 배정해요.' : [
     '출전 선수 중 골키퍼를 맡은 횟수가 적은 사람부터 골라요.',
     '1번은 매 쿼터 골키퍼로 뛰어요. 나머지 선수가 필드 자리를 나눠요.',
-    '두 골키퍼는 서로 교대하고, 골문을 맡지 않는 쿼터에는 쉬어요.',
+    '두 골키퍼는 골문을 맡지 않을 때 쉬어요. 필드에도 나가려면 ‘1·2번 교대, 필드도 뛰기’를 고르세요.',
   ][keepers])
 
   const result = rotation(settings)
@@ -105,29 +108,35 @@ function show() {
   if (absent) warnings.push(absent + '명이 한 번도 뛰지 못해요. 쿼터를 늘리거나 경기 중에 교체해 주세요.')
   label('warning', warnings.join(' '))
 
+  const onlyGoal = keeperField && counts[0] + counts[1] === periods
   const lines = [config + ' · 쿼터당 ' + minutes + '분', ...warnings]
-  byId('rounds').replaceChildren(...rounds.map(({ keeper, rest }, i) => {
+  if (keeperField) lines.push(onlyGoal ? '1·2번은 골키퍼로만 뛰어요.' : '1·2번이 번갈아 골키퍼를 맡고, 필드에 나가는 쿼터도 표시했어요.')
+  byId('rounds').replaceChildren(...rounds.map(({ keeper, field, rest }, i) => {
     const row = el('li')
     const q = el('strong', i + 1 + 'Q')
     const group = el('div', undefined, 'bench')
     for (const id of rest) group.append(el('span', participant(id)))
     if (!rest.length) group.append(el('span', '전원 출전'))
-    const gk = el('span', '골키퍼 ' + participant(keeper), 'keeper')
+    const goal = '골키퍼 ' + participant(keeper)
+    const gk = el('span', goal, 'keeper')
+    const partner = keeperField && field.find(id => id <= 2)
+    const also = partner ? participant(partner) + ' 필드 출전' : ''
+    if (also) gk.append(el('br'), also)
     row.append(q, group, gk)
-    lines.push((i + 1) + 'Q　' + gk.textContent + ' / ' +
+    lines.push((i + 1) + 'Q　' + goal + (also ? ' / ' + also : '') + ' / ' +
       (rest.length ? '휴식 ' + rest.map(participant).join(', ') : '전원 출전'))
     return row
   }))
   copyText = lines.join('\n')
   label('copy-hint', validNames ?
-    (names.length ? '입력한 이름이 함께 복사돼요. 공유할 대화방을 확인해 주세요.' : '골키퍼와 쉬는 선수 번호만 복사돼요.') :
+    (names.length ? '입력한 이름이 함께 복사돼요. 공유할 대화방을 확인해 주세요.' : keeperField ? '두 골키퍼의 역할과 쉬는 선수 번호를 복사해요.' : '골키퍼와 쉬는 선수 번호만 복사돼요.') :
     '명단 인원을 맞추면 복사하거나 인쇄할 수 있어요.')
 
-  const pool = counts.slice(keepers)
+  const pool = keeperField ? counts : counts.slice(keepers)
   const low = Math.min(...pool)
   const high = Math.max(...pool)
   const span = low === high ? low + '쿼터씩' : low + '~' + high + '쿼터씩'
-  label('range', (keepers ? '필드 선수 ' : '선수 ') + pool.length + '명이 ' + span + ' 뛰어요.' +
+  label('range', (onlyGoal ? '이 순서에서 1·2번은 골키퍼로만 뛰어요. ' : '') + (keepers && !keeperField ? '필드 선수 ' : '선수 ') + pool.length + '명이 ' + span + ' 뛰어요.' +
     (consecutive || total === size ? '' : ' 연속으로 쉬는 선수는 없어요.'))
   byId('counts').replaceChildren(...counts.map((count, i) => {
     const row = el('div', undefined, 'player')
@@ -135,7 +144,7 @@ function show() {
     const dots = el('span', undefined, 'marks')
     const roles = []
     for (const [index, round] of rounds.entries()) {
-      const role = round.keeper === id ? '골키퍼' : round.rest.includes(id) ? '휴식' : '출전'
+      const role = round.keeper === id ? '골키퍼' : round.rest.includes(id) ? '휴식' : keeperField ? '필드 출전' : '출전'
       const dot = el('span', role === '골키퍼' ? 'G' : role === '휴식' ? '–' : index + 1,
         role === '골키퍼' ? 'goal' : role === '휴식' ? 'off' : 'on')
       dot.setAttribute('aria-hidden', 'true')
@@ -161,9 +170,11 @@ for (const id of ['size', 'total', 'keepers', 'periods', 'minutes']) {
   })
 }
 byId('rotate').addEventListener('click', () => {
-  offset = (offset + 1) % (number('total') - number('keepers'))
+  const settings = matchSettings()
+  offset = (offset + 1) % rotationSteps(settings)
   show()
-  label('feedback', '순서를 한 칸 바꿨어요. ' + (number('keepers') ? '전담 골키퍼는 그대로예요.' : '골키퍼도 함께 바뀌어요.'))
+  label('feedback', '순서를 한 칸 바꿨어요. ' + (settings.keeperField ? '1·2번의 골키퍼 순서는 그대로예요.' :
+    settings.keepers ? '전담 골키퍼는 그대로예요.' : '골키퍼도 함께 바뀌어요.'))
 })
 byId('names').addEventListener('input', show)
 byId('match').addEventListener('click', () => {
