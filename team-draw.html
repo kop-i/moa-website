@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-itunes-app" content="app-id=6758687299">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>축구 팀 짜기 · 풋살 랜덤 팀 나누기 | 2팀·3팀 추첨 · moa</title>
+  <meta name="description" content="축구 22명은 두 팀으로, 풋살 18명은 세 팀으로 나눠요. 참가 인원만 넣거나 등번호를 쓰세요. 골키퍼를 나눠 뽑고 두 선수를 바꾼 뒤 팀 공지를 복사할 수 있어요.">
+  <link rel="canonical" href="https://www.moaplay.co.kr/team-draw.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+  <link rel="apple-touch-icon" href="images/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="moa">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://www.moaplay.co.kr/team-draw.html">
+  <meta property="og:title" content="오늘 모인 사람, 두 팀으로 나눌까요?">
+  <meta property="og:description" content="인원만 넣고 두 팀이나 세 팀으로 추첨하세요. 골키퍼를 따로 나누고 팀 공지를 복사할 수 있어요.">
+  <meta property="og:image" content="https://www.moaplay.co.kr/images/team-draw.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="6인제 풋살 12명을 두 팀으로 나눈 예. 골키퍼 1번과 7번이 다른 팀에 있어요.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.moaplay.co.kr/images/team-draw.png">
+  <meta name="twitter:image:alt" content="6인제 풋살 12명을 두 팀으로 나눈 예. 골키퍼 1번과 7번이 다른 팀에 있어요.">
+  <link rel="stylesheet" href="rotation.css">
+  <link rel="stylesheet" href="timetable.css">
+  <link rel="stylesheet" href="team-draw.css">
+  <script type="module" src="team-draw-ui.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#builder">팀 나누기로 건너뛰기</a>
+  <header class="wrap">
+    <a class="brand" href="/" aria-label="moa 홈"><img src="images/logo.svg" alt="" width="32" height="32">moa</a>
+    <nav aria-label="바로가기"><a href="#builder">팀 나누기</a><a href="#app">앱 받기</a></nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>축구·풋살 <span>팀 짜기</span></h1>
+      <p>인원만 넣으면 번호로 추첨해요. 골키퍼는 서로 다른 팀에 둘 수 있어요.</p>
+    </div>
+    <div id="builder" tabindex="-1">
+      <section class="panel" id="example" aria-labelledby="example-title">
+        <h2 id="example-title">6인제 풋살 · 12명 예시</h2>
+        <p>참가한 순서대로 1번부터 12번까지 번호를 정해요. 골키퍼가 1번과 7번이면 각각 다른 팀에 넣고 나머지 번호를 섞어 다섯 명씩 뽑아요.</p>
+        <p>A팀 · 1번(골키퍼), 3번, 5번, 8번, 9번, 12번</p>
+        <p>B팀 · 2번, 4번, 6번, 7번(골키퍼), 10번, 11번</p>
+        <noscript><p>직접 추첨하려면 자바스크립트를 켜 주세요.</p></noscript>
+      </section>
+      <div class="planner" id="planner" hidden>
+        <section class="settings panel" id="settings" aria-labelledby="settings-title">
+          <h2 id="settings-title">오늘 참가하는 선수</h2>
+          <div class="fields">
+            <label>팀 수
+              <select id="teams" autocomplete="off">
+                <option value="2" selected>두 팀</option>
+                <option value="3">세 팀</option>
+              </select>
+            </label>
+            <label>참가 인원(명)
+              <input id="count" type="text" inputmode="numeric" autocomplete="off" value="12" aria-describedby="range">
+            </label>
+          </div>
+          <p class="hint" id="range"></p>
+          <button type="button" id="mode" class="link" aria-controls="jerseys" aria-expanded="false">등번호 직접 입력</button>
+          <div id="jerseys" hidden>
+            <label>참가 등번호
+              <textarea id="numbers" rows="3" spellcheck="false" autocomplete="off" placeholder="예) 1 7 10 11 14 21" aria-describedby="jersey-hint"></textarea>
+            </label>
+            <p class="hint" id="jersey-hint">0~99 중 서로 다른 번호를 공백이나 쉼표로 구분해요. 이름은 넣지 마세요.</p>
+          </div>
+          <label>골키퍼 번호 (선택)
+            <input id="keepers" type="text" spellcheck="false" autocomplete="off" placeholder="예) 1, 7" aria-describedby="keeper-hint">
+          </label>
+          <p id="keeper-hint" class="hint"></p>
+          <p id="warning" role="alert"></p>
+          <button type="button" id="draw" class="primary">팀 나누기</button>
+          <p class="hint">번호는 이 화면에서만 계산해요. 실력이나 다른 포지션은 고려하지 않아요.</p>
+        </section>
+        <section class="panel" id="result" aria-labelledby="headline" tabindex="-1">
+          <h2 id="headline">팀별 인원</h2>
+          <div id="preview">
+            <p id="sizes"></p>
+            <p class="hint">단체 대화방에서 각자 번호를 먼저 정하고 ‘팀 나누기’를 누르세요.</p>
+          </div>
+          <div id="drawn" hidden>
+            <p class="hint" id="instruction">다른 팀의 두 번호를 차례로 누르면 자리가 바뀌어요.</p>
+            <div id="groups"></div>
+            <p id="selection" role="status"></p>
+            <div class="actions">
+              <button type="button" id="retry">다시 뽑기</button>
+              <button type="button" id="undo" disabled>되돌리기</button>
+            </div>
+            <button type="button" class="primary" id="notice" aria-describedby="copy-hint">팀 공지 복사</button>
+            <p class="hint" id="copy-hint">팀별 인원과 번호, 골키퍼 표시만 복사해요.</p>
+            <p role="status" id="feedback"></p>
+            <div id="fallback" hidden>
+              <label for="plain">직접 복사할 공지</label>
+              <textarea rows="7" id="plain" readonly spellcheck="false"></textarea>
+            </div>
+            <a id="schedule" href="timetable.html">두 팀 경기 시간표 만들기 →</a>
+          </div>
+        </section>
+      </div>
+    </div>
+    <section class="panel" id="app" tabindex="-1" aria-labelledby="app-title">
+      <div>
+        <h2 id="app-title">팀을 나눴다면, 우리 팀 선발 정하기</h2>
+        <p>moa에서 우리 팀 선수를 등록하고 쿼터별 라인업을 만드세요. ‘배치 요약’에서 선수별 출전 횟수를 확인할 수 있어요.</p>
+        <p class="hint">여기서 뽑은 번호는 앱으로 전송되지 않아요.</p>
+        <a href="lineup-video.html">16명으로 네 쿼터 배정해 보기 →</a>
+      </div>
+      <div class="stores">
+        <a href="https://apps.apple.com/kr/app/id6758687299">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=com.moasoccer.lineup&amp;referrer=utm_source%3Dmoa_team_draw%26utm_medium%3Dreferral%26utm_campaign%3Dpregame">Google Play</a>
+        <a class="web" href="https://app.moaplay.co.kr/">웹에서 moa 열기</a>
+      </div>
+    </section>
+    <section class="examples" aria-labelledby="tips">
+      <h2 id="tips">인원에 맞춰 팀 나누기</h2>
+      <div>
+        <article>
+          <h3>축구 팀 짜기, 22명이면 어떻게 하나요?</h3>
+          <p>두 팀과 22명을 선택하세요. 골키퍼가 정해졌다면 두 번호를 넣고 추첨해요. 11명씩 나뉜 뒤 두 팀의 선수를 맞바꿀 수 있어요.</p>
+          <a href="lineup.html#s11">11인제 선발표 만들기 →</a>
+        </article>
+        <article>
+          <h3>풋살에 18명이 모이면요?</h3>
+          <p>세 팀으로 나누면 여섯 명씩 뛰어요. 구장 한 면에서 A팀과 B팀이 먼저 뛰는 동안 C팀이 쉬는 식으로 번갈아 경기를 진행하세요.</p>
+          <a href="three-teams.html">3파전 대진표 만들기 →</a>
+        </article>
+        <article>
+          <h3>인원이 딱 나누어지지 않으면요?</h3>
+          <p>13명을 두 팀으로 나누면 6명과 7명이 돼요. 어느 팀에 한 명이 더 갈지도 추첨해요. 6인제라면 일곱 명인 팀은 한 명씩 돌아가며 쉬면 돼요.</p>
+          <a href="rotation.html?src=team#r1=6-7-4-15-0-0">7명 교대표 보기 →</a>
+        </article>
+        <article>
+          <h3>다시 뽑기 전에 본 명단을 찾으려면요?</h3>
+          <p>‘되돌리기’를 누르면 직전 추첨이나 선수 교환을 한 번 취소할 수 있어요. 인원이나 번호를 바꾸거나 새로고침하면 결과가 사라져요. 팀을 정했다면 공지를 먼저 복사해 두세요.</p>
+          <a href="timetable.html">두 팀 경기 시간표 만들기 →</a>
+        </article>
+      </div>
+    </section>
+    <p class="hint" id="credit">moa 운영자가 만든 예시예요. 제작과 검증에 AI를 활용했습니다.</p>
+  </main>
+  <footer class="wrap">
+    <a href="rotation.html">풋살·축구 교대표</a>
+    <a href="timetable.html">쿼터별 시간표</a>
+    <a href="https://app.moaplay.co.kr/faq.html#feedback" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="개발자에게 의견 보내기 (새 탭)">개발자에게 의견 보내기</a>
+    <a href="privacy.html">개인정보처리방침</a>
+  </footer>
+</body>
+</html>
