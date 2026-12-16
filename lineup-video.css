@@ -48,7 +48,10 @@
 #steps li { padding-left: 4px; }
 #steps li + li { margin-top: 12px; }
 #steps li::marker { color: var(--mint); font-weight: 700; }
-#steps strong { color: var(--mint); }
+#steps strong, #edit-match strong { color: var(--mint); }
+#edit-match { margin-bottom: 32px; scroll-margin-top: 16px; }
+#edit-match h3 { margin-top: 20px; }
+#edit-match p, #edit-match a { margin-top: 8px; }
 #watch, #steps, #sample, #app { scroll-margin-top: 16px; }
 @media (max-width: 720px) {
   .lesson { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'title' 'player' 'info'; padding-block: 20px 12px; row-gap: 16px; }
@@ -62,9 +65,21 @@
 @media (max-width: 370px) and (max-height: 700px) {
   .lesson-head p:not(.kicker) { display: none; }
 }
+#print-guide { display: none; }
 @media print {
-  .lesson { display: block; }
-  .lesson-info, video, #copy, #watch { display: none; }
-  .examples, .examples > div { display: block; }
-  #sample textarea { height: 36em; overflow: visible; }
+  :root { background: white; }
+  #steps li::marker { color: #111; }
+  #print-guide { display: block; padding-top: 12px; font-size: 10pt; }
+  #print-guide a { display: inline; }
+  @page { size: A4 portrait; margin: 14mm; }
+  .lesson { display: block; padding: 0; border: 0; }
+  .lesson-head br, .lesson-info, video, #copy, #watch, #sample a, #edit-match a { display: none; }
+  .lesson-head h1::after { content: "  ·  moa"; }
+  .examples { display: block; padding: 0; }
+  .examples > div { grid-template-columns: 3fr 2fr; gap: 16px; margin-top: 12px; }
+  #steps li + li, #steps p, #steps ol, #sample label { margin-top: 8px; }
+  #sample { margin-top: 0; }
+  #sample textarea { height: 27em; font-size: 10pt; padding: 4px; margin-bottom: 0; line-height: 1.5; border: 0; background: white; overflow: visible; resize: none; }
+  #edit-match { margin-block: 16px 0; break-inside: avoid; }
+  #edit-match h3 { margin-top: 12px; font-size: 11pt; }
 }
