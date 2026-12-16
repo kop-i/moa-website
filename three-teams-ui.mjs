@@ -24,7 +24,37 @@ function resetCopy() {
   el('fallback').hidden = true
 }
 
+const rotationExamples = [
+  { total: 7, link: el('substitutes') },
+  { total: 8, link: el('substitutes-8') },
+]
+
+function showSubstitutes() {
+  const side = team || 'C'
+  const rounds = plan?.matches.filter(m => m.resting !== side)
+  write('minutes-6', plan ? '한 팀에 6명이라 교체 선수가 없어요. 6명 모두 ' + rounds.length + '경기(' + plan.teamMinutes + '분)씩 뛰어요.' : '')
+  if (plan) {
+    const order = rounds.map(m => plan.matches.indexOf(m) + 1).join('·')
+    write('personal', (team ? '' : '예를 들어 ') + side + '팀은 ' + order + '경기에 뛰어요. 교대표에서는 이 ' + rounds.length + '경기만 순서대로 한 쿼터씩 세어요.')
+  } else {
+    write('personal', '대관 정보를 확인하면 우리 팀 출전 시간을 볼 수 있어요.')
+  }
+  for (const { total, link } of rotationExamples) {
+    const result = plan && teamRotation({ minutes: plan.minutes, rounds }, 6, total)
+    link.hidden = !result
+    if (result) {
+      write('minutes-' + total, result.summary)
+      link.setAttribute('href', result.href)
+      link.textContent = total + '명 교대표 열기 · ' + plan.minutes + '분씩 ' + rounds.length + '쿼터 →'
+    } else {
+      write('minutes-' + total, plan ? '한 경기 45분 이하일 때 교대표를 열 수 있어요.' : '')
+      link.removeAttribute('href')
+    }
+  }
+}
+
 function showMatches() {
+  showSubstitutes()
   for (const button of presets) button.setAttribute('aria-pressed', String(button.dataset.team === team))
   const label = team ? team + '팀' : '팀당'
   write('headline', label + ' ' + plan.teamGames + '경기 · ' + plan.teamMinutes + '분')
@@ -53,14 +83,13 @@ function showMatches() {
 function update() {
   const settings = readFields()
   resetCopy()
-  const link = el('substitutes')
   try {
     plan = threeTeams(settings)
   } catch (error) {
     if (!(error instanceof RangeError)) throw error
     plan = null
-    el('result').hidden = el('jump').hidden = link.hidden = true
-    link.removeAttribute('href')
+    el('result').hidden = el('jump').hidden = true
+    showSubstitutes()
     write('warning', error.message)
     return
   }
@@ -78,15 +107,6 @@ function update() {
     return group
   }))
   write('duration', '세 팀 모두 ' + (settings.games - plan.teamGames) + '경기씩 쉬어요.')
-  // 한 팀이 실제로 뛰는 경기만 교대표의 쿼터로 넘긴다.
-  const rotation = teamRotation({ minutes: plan.minutes, rounds: plan.matches.filter(m => m.resting !== (team || 'A')) }, 6, 7)
-  link.hidden = !rotation
-  if (rotation) {
-    link.setAttribute('href', rotation.href)
-    link.textContent = '7명 교대표 열기 · ' + plan.minutes + '분씩 ' + plan.teamGames + '쿼터 →'
-  } else {
-    link.removeAttribute('href')
-  }
   showMatches()
 }
 

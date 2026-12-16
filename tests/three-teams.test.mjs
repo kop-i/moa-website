@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { threeTeams, teamNotice, teamLink, readTeamLink } from '../three-teams.mjs'
+import { readSettings, rotation } from '../rotation.mjs'
 import { teamRotation, timetable } from '../timetable.mjs'
 
 const example = { start: '20:00', booking: 120, games: 6, rest: 4, prep: 5, cleanup: 5 }
@@ -19,6 +20,23 @@ test('18명 세 팀은 2시간 대관 중 15분씩 네 번 뛰고 두 번 쉰다
   assert.equal(plan.finish, 5)
   const individual = teamRotation({ minutes: plan.minutes, rounds: plan.matches.filter(m => m.resting !== 'C') }, 6, 7)
   assert.equal(individual.href, '/rotation.html?src=team#r1=6-7-4-15-0-0')
+})
+
+test('세 팀 24명의 기본 예시에서 8명 교대표를 열면 모두 45분씩 뛴다', () => {
+  const html = readFileSync(new URL('../three-teams.html', import.meta.url), 'utf8')
+  const plan = threeTeams(example)
+  assert.ok(html.includes('6명 모두 ' + plan.teamGames + '경기(' + plan.teamMinutes + '분)씩 뛰어요.'))
+  const rounds = plan.matches.filter(m => m.resting !== 'C')
+  assert.deepEqual(rounds.map(m => plan.matches.indexOf(m) + 1), [2, 3, 5, 6])
+  for (const total of [7, 8]) {
+    const result = teamRotation({ minutes: plan.minutes, rounds }, 6, total)
+    assert.ok(html.includes('href="' + result.href.slice(1) + '"'), total + '명 교대표 예시')
+    assert.ok(html.includes(result.summary), total + '명 기본 출전 시간')
+  }
+  const settings = readSettings('#r1=6-8-4-15-0-0')
+  const { counts, rounds: matches } = rotation(settings)
+  assert.deepEqual(counts.map(n => n * settings.minutes), Array(8).fill(45))
+  assert.deepEqual(matches.map(m => m.rest), [[7,8], [5,6], [3,4], [1,2]])
 })
 
 test('한 면에서 두 팀씩 만난다. 어느 팀도 세 경기 연속 뛰지 않고 상대별 경기 수가 같다', () => {
