@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { starterLinks } from '../starter-links.mjs'
+import { starterLinks, boardVideo, videoPlay } from '../starter-links.mjs'
 
 const playOn = page => {
   const html = readFileSync(new URL('../' + page + '.html', import.meta.url), 'utf8')
@@ -34,5 +34,47 @@ test('출처 생략·중복·미등록 값은 각각 원래 설치 링크로 연
         source: '', practice: 'futsal-10.html#app', play: original
       })
     }
+  }
+})
+
+test('5·6·11인제의 설치 안내는 인원에 맞는 자료를 한 개씩 제공한다', () => {
+  const board = readFileSync(new URL('../lineup.html', import.meta.url), 'utf8')
+  const panel = board.split('id="app"')[1].split('</section>')[0]
+  const links = [...panel.matchAll(/<a [^>]*data-practice="(\w+)"[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)]
+  for (const [tag] of links) assert.match(tag, /referrerpolicy="no-referrer"/)
+  assert.deepEqual(links.map(([,id,href])=>[id,href]), [
+    ['s11','lineup-video.html?src=lineup'],
+    ['f5','moa-8-10-16.pdf#page=1'],
+    ['f6','futsal-10.html#app'],
+  ])
+  assert.match(links[0][3], /16명.*4쿼터.*27초/)
+  assert.match(links[1][3], /8명.*PDF/)
+  assert.match(links[2][3], /10명.*5쿼터/)
+})
+
+test('선발판을 거쳐 16명 배정 영상을 보면 기존 16명 릴스와 경로를 구분한다', () => {
+  const original = playOn('lineup-video')
+  for (const value of ['facebook','instagram','card','', '선수이름','card&src=facebook','__proto__']) {
+    const safe = ['facebook','instagram','card'].includes(value) ? value : ''
+    const href = boardVideo('?src='+value+'&player=비공개&team=비공개&referrer=other')
+    assert.equal(href, 'lineup-video.html?src=lineup' + (safe ? '-' + safe : ''))
+    const link = new URL(videoPlay(new URL(href,'https://www.moaplay.co.kr/').search,original))
+    assert.equal(link.origin + link.pathname, 'https://play.google.com/store/apps/details')
+    assert.deepEqual([...link.searchParams], [
+      ['id','com.moasoccer.lineup'],
+      ['referrer','utm_source=moa_' + (safe || 'lineup') + '&utm_medium=referral&utm_campaign=starters16']
+    ])
+  }
+})
+
+test('공식 영상 원래 주소와 기존 페이스북 릴스, 잘못 섞인 출처를 구분한다', () => {
+  const original = playOn('lineup-video')
+  const previous = '?utm_source=facebook&utm_medium=organic_social&utm_campaign=lineup16'
+  assert.equal(new URL(videoPlay(previous+'&fbclid=sample',original)).searchParams.get('referrer'),
+    'utm_source=moa_facebook&utm_medium=referral&utm_campaign=lineup16')
+  for (const search of ['', '?src=facebook','?src=lineup-unknown','?src=lineup-facebook&src=lineup',
+    '?src=lineup-%ED%8C%80','?src=lineup&utMreferrer=ignore&utm_campaign=bad',
+    previous + '&src=lineup', previous + '&utm_medium=organic_social', '?utm_source=facebook']) {
+    assert.equal(videoPlay(search,original),original)
   }
 })

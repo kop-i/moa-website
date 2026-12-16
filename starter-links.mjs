@@ -1,12 +1,54 @@
-// 선발판과 10명 예시에 공통으로 쓰는 고정 출처. 현재 주소의 다른 값은 옮기지 않는다.
-export function starterLinks(search, playHref) {
-  const entries = new URLSearchParams(search).getAll('src')
-  const source = entries.length === 1 && ['card', 'facebook', 'instagram'].includes(entries[0]) ? entries[0] : ''
-  if (!source) return { source, practice: 'futsal-10.html#app', play: playHref }
+// 허용한 출처 이름만 전달한다. 원래 주소의 나머지 값은 링크에 넣지 않는다.
+const sources = ['card', 'facebook', 'instagram']
 
+function single(query, key) {
+  const values = query.getAll(key)
+  return values.length === 1 ? values[0] : ''
+}
+
+function boardSource(search) {
+  const value = single(new URLSearchParams(search), 'src')
+  return sources.includes(value) ? value : ''
+}
+
+function playFor(playHref, source, campaign) {
   const play = new URL(playHref)
   const referral = new URLSearchParams(play.searchParams.get('referrer'))
   referral.set('utm_source', 'moa_' + source)
+  if (campaign) referral.set('utm_campaign', campaign)
   play.searchParams.set('referrer', referral.toString())
-  return { source, practice: 'futsal-10.html?src=' + source + '#app', play: play.href }
+  return play.href
+}
+
+export function starterLinks(search, playHref) {
+  const source = boardSource(search)
+  const suffix = source ? '?src=' + source : ''
+  return {
+    source,
+    practice: 'futsal-10.html' + suffix + '#app',
+    play: source ? playFor(playHref, source) : playHref,
+  }
+}
+
+export function boardVideo(search) {
+  const source = boardSource(search)
+  return 'lineup-video.html?src=lineup' + (source ? '-' + source : '')
+}
+
+export function videoPlay(search, playHref) {
+  const query = new URLSearchParams(search)
+  if (query.has('src')) {
+    if (['utm_source', 'utm_medium', 'utm_campaign'].some(key => query.has(key))) return playHref
+    const key = single(query, 'src')
+    const source = key === 'lineup' ? 'lineup' : sources.find(s => key === 'lineup-' + s)
+    return source ? playFor(playHref, source, 'starters16') : playHref
+  }
+
+  // 이미 게시된 페이스북 16명 영상의 링크는 원래 집계로 유지한다.
+  if (single(query, 'utm_source') === 'facebook' &&
+      single(query, 'utm_medium') === 'organic_social' &&
+      single(query, 'utm_campaign') === 'lineup16') {
+    return playFor(playHref, 'facebook', 'lineup16')
+  }
+  return playHref
 }
