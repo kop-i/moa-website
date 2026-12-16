@@ -1,0 +1,65 @@
+import test from 'node:test'
+import { strict as assert } from 'node:assert'
+import { readFileSync } from 'node:fs'
+
+const file = name => readFileSync(new URL('../' + name, import.meta.url))
+const page = () => file('team-guide.html').toString()
+const canonical = 'https://www.moaplay.co.kr/team-guide.html'
+
+test('팀원은 초대 링크와 6자리 코드의 차이, 설치 뒤 할 일과 선택권을 먼저 읽는다', () => {
+  const text = page().replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
+  for (const word of ['원래 초대 링크', '로그인', '웹에서 참여하기', '마이 → 코드로 참여', '영문·숫자 6자리', '참여하기', '새 링크', '내 선수', '참석 변경', '요청']) {
+    assert.ok(text.includes(word), word)
+  }
+  assert.ok(text.indexOf('원래 초대 링크') < text.indexOf('마이 → 팀원 초대'))
+  assert.doesNotMatch(text, /자동으로 참여|모두 설치해야|즉시 반영/)
+})
+
+test('초대 권한과 경기 역할을 분리하고 팀원용 안내에는 팀 정보가 없다', () => {
+  const html = page()
+  const text = html.replace(/<[^>]+>/g, '')
+  assert.match(text, /회장·부회장/)
+  assert.match(text, /마이 → 팀원 초대 → 공유하기/)
+  assert.match(text, /멤버 · 보기 전용/)
+  assert.match(text, /부회장 지정은 회장만/)
+  assert.match(text, /감독.*라인업/)
+  assert.match(text, /총무.*회비/)
+  assert.match(text, /임원.*기록/)
+  const body = html.match(/<[^>]*id="notice"[^>]*>([\s\S]*?)<\//)?.[1]
+  assert.ok(body?.includes('https://www.moaplay.co.kr/<wbr>team-guide.html'))
+  assert.ok(body.replace('<wbr>', '').includes(canonical))
+  assert.doesNotMatch(body.replace('<wbr>', ''), /[가-힣]+FC|[?&#]|<|자동 가입|\b[A-Z0-9]{6}\b/)
+  assert.doesNotMatch(html, /<(?:input|textarea|form|iframe)\b|\?code=|\/join\b|moa_invite\b/i)
+  assert.match(html, /connect-src 'none'/)
+  assert.match(html, /name="referrer" content="no-referrer"/)
+  const script = file('team-guide.mjs').toString()
+  assert.doesNotMatch(script, /localStorage|sessionStorage|document\.cookie|location\b|fetch\(|readText|innerHTML|URLSearchParams|sendBeacon/)
+})
+
+test('일반 App Store 링크, 고정 캠페인 한 개와 앱 웹만 설치 경로에 둔다', () => {
+  const fragment = page().match(/<div class="stores">([\s\S]*?)<\/div>/)[1]
+  const links = [...fragment.matchAll(/href="([^"]+)"/g)].map(m => new URL(m[1].replaceAll('&amp;', '&')))
+  assert.equal(links.length, 3)
+  assert.equal(links[0].href, 'https://apps.apple.com/kr/app/id6758687299')
+  assert.equal(links[1].origin + links[1].pathname, 'https://play.google.com/store/apps/details')
+  assert.deepEqual([...links[1].searchParams], [
+    ['id', 'com.moasoccer.lineup'],
+    ['referrer', 'utm_source=moa_guide&utm_medium=referral&utm_campaign=team_entry']
+  ])
+  assert.equal(links[2].href, 'https://app.moaplay.co.kr/')
+})
+
+test('홈과 경기 시간표에서 같은 공개 안내로 연결하고 검색·공유 주소를 일치시킨다', () => {
+  for (const name of ['index.html', 'timetable.html']) assert.match(file(name).toString(), /href="team-guide\.html(?:#send)?"/)
+  assert.equal(file('sitemap.xml').toString().split('<loc>' + canonical + '</loc>').length, 2)
+  const html = page()
+  assert.ok(html.includes('rel="canonical" href="' + canonical + '"'))
+  assert.ok(html.includes('property="og:url" content="' + canonical + '"'))
+  assert.ok(html.includes('property="og:image" content="https://www.moaplay.co.kr/images/team-guide.png"'))
+  for (const [name, width, height] of [['team-guide.png', 1200, 630], ['team-steps.png', 1080, 1350]]) {
+    const img = file('images/' + name)
+    assert.equal(img.toString('ascii', 1, 4), 'PNG')
+    assert.deepEqual([img.readUInt32BE(16), img.readUInt32BE(20)], [width, height])
+  }
+  assert.match(html, /href="images\/team-steps.png" download/)
+})
