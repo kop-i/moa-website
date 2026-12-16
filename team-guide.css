@@ -27,6 +27,7 @@ strong { color: var(--text); }
 #roles dl > div { border-top: 1px solid var(--line); display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding-block: 12px; }
 #roles dt { font-weight: 700; }
 #roles dd { margin: 0; }
+#club-role { scroll-margin-top: 16px; padding-top: 8px; }
 @media (max-width: 720px) {
   #ways, #send { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .intro { padding-block: 24px 16px; }
@@ -50,6 +51,8 @@ strong { color: var(--text); }
   li + li { margin-top: 8px; }
   .intro, .after, #roles { padding-block: 12px; }
   #roles dl > div { padding-block: 4px; }
+  #club-role { break-inside: avoid; padding-top: 4px; }
+  #club-role li + li, #club-role p { margin-top: 4px; }
   #notice, li::before { background: none; }
   li::before { color: #111; }
 }
