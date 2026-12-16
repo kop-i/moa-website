@@ -60,3 +60,17 @@ test('검색용 공식 채널은 홈페이지에 보이는 운영 계정 두 곳
   assert.deepEqual(brand.sameAs, contacts)
   assert.doesNotMatch(list, /<iframe|<script|onclick=/)
 })
+
+test('공개 안내와 도구에서 명단이나 설정을 넘기지 않고 의견 보내기를 새 탭으로 연다', () => {
+  for (const page of ['index', 'rotation', 'lineup-video', 'lineup', 'formation', 'team-guide', 'timetable', 'futsal-10']) {
+    const source = readFileSync(new URL('../' + page + '.html', import.meta.url), 'utf8')
+    const footer = source.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1] ?? ''
+    const links = [...footer.matchAll(/<a\b([^>]*)>개발자에게 의견 보내기<\/a>/g)]
+    assert.equal(links.length, 1, page)
+    const attrs = links[0][1]
+    assert.match(attrs, /href="https:\/\/app\.moaplay\.co\.kr\/faq\.html#feedback"/, page)
+    assert.match(attrs, /target="_blank"/, page)
+    assert.match(attrs, /rel="noopener noreferrer"/, page)
+    assert.match(attrs, /referrerpolicy="no-referrer"/, page)
+  }
+})
