@@ -24,7 +24,7 @@ function resetCopy() {
   el('fallback').hidden = true
 }
 
-const examples = [
+const rotationExamples = [
   { total: 7, link: el('substitutes') },
   { total: 8, link: el('substitutes-8') },
 ]
@@ -39,7 +39,7 @@ function showSubstitutes() {
   } else {
     write('personal', '대관 정보를 확인하면 우리 팀 출전 시간을 볼 수 있어요.')
   }
-  for (const { total, link } of examples) {
+  for (const { total, link } of rotationExamples) {
     const result = plan && teamRotation({ minutes: plan.minutes, rounds }, 6, total)
     link.hidden = !result
     if (result) {
