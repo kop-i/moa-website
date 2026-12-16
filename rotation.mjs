@@ -34,6 +34,17 @@ export function rotationSteps(options) {
   return options.total - fixedCount(options)
 }
 
+// 직전 순번만 기억한다. 명단과 경기 설정은 비교 상태에 복사하지 않는다.
+export function nextOrder(settings) {
+  const offset = (settings.offset + 1) % rotationSteps(settings)
+  return { offset, alternate: settings.offset, restored: false }
+}
+
+export function toggleOrder({ offset, alternate, restored }) {
+  if (alternate === undefined) return { offset }
+  return { offset: alternate, alternate: offset, restored: !restored }
+}
+
 function validRotation(options) {
   const { size, total, keepers, periods, offset, keeperField = false } = options
   return [size, total, keepers, periods, offset].every(Number.isInteger) &&

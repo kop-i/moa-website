@@ -1,4 +1,4 @@
-import { parseNames, presetSettings, readSettings, rotation, rotationSteps, rotationSummary, settingsLink, sizes } from './rotation.mjs'
+import { parseNames, presetSettings, readSettings, rotation, nextOrder, toggleOrder, rotationSummary, settingsLink, sizes } from './rotation.mjs'
 
 const byId = id => document.getElementById(id)
 const label = (id, message) => { byId(id).textContent = message }
@@ -22,7 +22,7 @@ if (['facebook', 'instagram', 'threads', 'home', 'community', 'directory', 'soci
   byId('play').href = play.href
 }
 
-let offset = 0
+let order = { offset: 0 }
 let copyText = ''
 let revision = 0
 choices('size', sizes, '인제', 5)
@@ -45,19 +45,23 @@ function applySettings(settings) {
   updateTotal(settings.total)
   for (const key of ['periods', 'minutes']) byId(key).value = String(settings[key])
   byId('keepers').value = settings.keeperField ? 'pair' : String(settings.keepers)
-  offset = settings.offset
-  show()
+  show({ offset: settings.offset })
 }
 
 function matchSettings() {
   const keeperField = byId('keepers').value === 'pair'
   return {
     size: number('size'), total: number('total'), periods: number('periods'),
-    minutes: number('minutes'), keepers: keeperField ? 2 : number('keepers'), keeperField, offset,
+    minutes: number('minutes'), keepers: keeperField ? 2 : number('keepers'), keeperField, offset: order.offset,
   }
 }
 
-function show() {
+// 설정이나 명단을 바꾸면 비교를 끝내고 현재 순번만 유지한다.
+function show(next = { offset: order.offset }) {
+  order = next
+  const comparing = order.alternate !== undefined
+  byId('compare').hidden = !comparing
+  label('compare', order.restored ? '바꾼 표 다시 보기' : '직전 표로 되돌리기')
   revision++
   byId('received').hidden = true
   label('feedback', '')
@@ -80,7 +84,7 @@ function show() {
   for (const button of presets) {
     const choice = presetSettings(button.dataset.preset, selectedMinutes)
     const active = size === choice.size && total === choice.total && periods === choice.periods &&
-      !keeperField && keepers === choice.keepers && minutes === choice.minutes && !offset
+      !keeperField && keepers === choice.keepers && minutes === choice.minutes && !order.offset
     button.setAttribute('aria-pressed', String(active))
   }
   const mode = keeperField ? '1·2번 필드 겸임' : ['골키퍼 교대', '1번 골키퍼', '1·2번 골키퍼'][keepers]
@@ -93,6 +97,9 @@ function show() {
 
   const result = rotation(settings)
   const { rounds, counts, consecutive } = result
+  byId('pair-time').hidden = !comparing || !keeperField
+  label('pair-time', keeperField && comparing
+    ? '현재 표 · 1번 ' + counts[0] * minutes + '분 · 2번 ' + counts[1] * minutes + '분' : '')
   const overview = rotationSummary(settings, result)
   label('first-rest', overview.first)
   label('first-keeper', overview.keeper)
@@ -165,22 +172,24 @@ for (const id of ['size', 'total', 'keepers', 'periods', 'minutes']) {
   byId(id).addEventListener('change', () => {
     if (id === 'size' || id === 'total') updateTotal(number('total'))
     if (id === 'minutes') selectedMinutes = number('minutes')
-    else offset = 0
-    show()
+    show({ offset: id === 'minutes' ? order.offset : 0 })
   })
 }
 byId('rotate').addEventListener('click', () => {
   const settings = matchSettings()
-  offset = (offset + 1) % rotationSteps(settings)
-  show()
+  show(nextOrder(settings))
   label('feedback', '순서를 한 칸 바꿨어요. ' + (settings.keeperField ? '1·2번의 골키퍼 순서는 그대로예요.' :
     settings.keepers ? '전담 골키퍼는 그대로예요.' : '골키퍼도 함께 바뀌어요.'))
 })
-byId('names').addEventListener('input', show)
+byId('compare').addEventListener('click', () => {
+  if (order.alternate === undefined) return
+  show(toggleOrder(order))
+  label('feedback', order.restored ? '직전 표로 되돌렸어요.' : '바꾼 표를 다시 보여 드려요.')
+})
+byId('names').addEventListener('input', () => show())
 byId('match').addEventListener('click', () => {
   updateTotal(parseNames(byId('names').value).length)
-  offset = 0
-  show()
+  show({ offset: 0 })
   byId('result').focus()
 })
 byId('clear').addEventListener('click', () => {

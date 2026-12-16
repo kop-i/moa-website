@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { rotation, parseNames, sizes } from '../rotation.mjs'
+import { rotation, parseNames, sizes, nextOrder, toggleOrder, settingsLink, readSettings } from '../rotation.mjs'
 
 test('인쇄용 예시와 같은 휴식 순서', () => {
   const rests = (size, total, keepers) => rotation({ size, total, keepers, periods: 4 }).rounds.map(r => r.rest)
@@ -53,4 +53,35 @@ test('선택 불가한 인원과 명단 처리', () => {
   assert.deepEqual(parseNames('  민수, 지훈\r\nAlex Kim\n\n 수빈 '), ['민수', '지훈', 'Alex Kim', '수빈'])
   assert.deepEqual(parseNames('민수 지훈  수빈'), ['민수', '지훈', '수빈'])
   assert.deepEqual(parseNames('  '), [])
+})
+
+test('5쿼터에서 두 골키퍼의 출전 시간이 다른 두 표를 번갈아 보고 현재 표만 공유한다', () => {
+  const settings = { size: 5, total: 8, periods: 5, minutes: 15, keepers: 2, keeperField: true, offset: 0 }
+  const first = rotation(settings)
+  const changed = nextOrder({ ...settings, names: '명단' })
+  const second = rotation({ ...settings, ...changed })
+  assert.deepEqual(changed, { offset: 1, alternate: 0, restored: false })
+  assert.deepEqual(first.rounds.map(r => r.keeper), second.rounds.map(r => r.keeper))
+  assert.deepEqual(first.counts.slice(0, 2).map(n => n * 15), [60, 45])
+  assert.deepEqual(second.counts.slice(0, 2).map(n => n * 15), [45, 60])
+  let order = changed
+  for (const expected of [first, second, first, second]) {
+    order = toggleOrder(order)
+    const current = { ...settings, ...order }
+    assert.deepEqual(rotation(current), expected)
+    const shared = readSettings(new URL(settingsLink(current)).hash)
+    assert.deepEqual(shared, { ...settings, offset: order.offset })
+    assert.deepEqual(rotation(shared), expected)
+  }
+})
+
+test('마지막에서 처음으로 넘어간 뒤에도 직전 표를 복원하고 새 변경은 현재 표에서 시작한다', () => {
+  const settings = { size: 5, total: 8, periods: 4, keepers: 1, offset: 6 }
+  const wrapped = nextOrder(settings)
+  assert.equal(wrapped.offset, 0)
+  const previous = toggleOrder(wrapped)
+  assert.deepEqual(previous, { offset: 6, alternate: 0, restored: true })
+  assert.deepEqual(nextOrder({ ...settings, ...previous }), wrapped)
+  assert.deepEqual(nextOrder({ ...settings, ...wrapped }), { offset: 1, alternate: 0, restored: false })
+  assert.deepEqual(toggleOrder({ offset: 0 }), { offset: 0 })
 })
