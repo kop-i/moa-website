@@ -7,7 +7,7 @@
   <meta name="apple-itunes-app" content="app-id=6758687299">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>풋살·축구 교대표 만들기 | 쿼터별 출전 시간 계산기 · moa</title>
-  <meta name="description" content="5인제 풋살부터 11인제 축구까지 쿼터별 휴식과 출전 시간을 계산해 보세요. 골키퍼 두 명이 필드도 뛸지 정하고, 로그인 없이 교대표를 복사하거나 인쇄할 수 있어요.">
+  <meta name="description" content="5인제 풋살부터 11인제 축구까지 쿼터별 휴식과 출전 시간을 계산해 보세요. 골키퍼 두 명이 필드도 뛸지 정하고, 로그인 없이 교대표를 복사하거나 번호로 출전표 그림을 만들 수 있어요.">
   <link rel="canonical" href="https://www.moaplay.co.kr/rotation.html">
   <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
   <link rel="apple-touch-icon" href="images/icon-192.png">
@@ -118,6 +118,20 @@
         <div id="fallback" hidden>
           <label for="plain">아래 내용을 선택해 직접 복사하세요.</label>
           <textarea name="plain" id="plain" readonly rows="7"></textarea>
+        </div>
+        <button type="button" class="link" id="make-card" aria-controls="card-panel" aria-expanded="false" aria-describedby="card-hint">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <span id="card-label">번호로 출전표 그림 만들기</span>
+        </button>
+        <p class="hint" id="card-hint">명단 순서대로 1번부터 표시해요. 그림과 QR에 이름은 들어가지 않아요.</p>
+        <p role="status" id="card-status"></p>
+        <div id="card-panel" hidden>
+          <div class="actions">
+            <a id="card-save" class="primary">PNG 저장</a>
+            <button type="button" id="card-share" hidden>그림 공유</button>
+          </div>
+          <p class="hint">QR을 찍으면 같은 교대표가 열려요. 저장이 안 되면 그림을 길게 눌러 보세요.</p>
+          <img id="card-image" alt="명단 순번별 골키퍼·필드·휴식과 출전 시간. 아래 선수별 출전 시간과 같은 내용이에요.">
         </div>
       </section>
       <section class="panel totals" aria-labelledby="counts-title">
