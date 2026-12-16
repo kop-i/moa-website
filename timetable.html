@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-itunes-app" content="app-id=6758687299">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>풋살·축구 경기 시간표 만들기 | 대관 시간과 쿼터별 휴식 계산 · moa</title>
+  <meta name="description" content="대관 시작 시각과 쿼터 수를 고르면 준비와 휴식 시간을 뺀 경기 시간표가 나와요. 단톡방 공지를 복사하고 참석 인원에 맞춰 교대표를 열어 보세요.">
+  <link rel="canonical" href="https://www.moaplay.co.kr/timetable.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+  <link rel="apple-touch-icon" href="images/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="moa">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://www.moaplay.co.kr/timetable.html">
+  <meta property="og:title" content="풋살장 60분 대관, 몇 분씩 뛰면 될까요?">
+  <meta property="og:description" content="쿼터 중간에 쉴 시간도 챙기세요. 경기 시간표와 단톡방 공지를 바로 만들 수 있어요.">
+  <meta property="og:image" content="https://www.moaplay.co.kr/images/timetable.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="저녁 8시부터 9시까지 10분씩 5쿼터를 뛰고 중간에 2분씩 쉬는 시간표">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="rotation.css">
+  <link rel="stylesheet" href="timetable.css">
+  <script type="module" src="timetable-ui.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#schedule">시간표로 건너뛰기</a>
+  <header class="wrap">
+    <a class="brand" href="/" aria-label="moa 홈"><img src="images/logo.svg" alt="" width="32" height="32">moa</a>
+    <nav aria-label="바로가기"><a id="jump" href="rotation.html">교대표</a><a href="#app">앱 받기</a></nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>풋살·축구 <span>경기 시간표</span> 만들기</h1>
+      <p>쉬는 시간을 빼면 몇 분씩 뛸 수 있을까요?</p>
+    </div>
+    <section id="schedule" tabindex="-1" aria-label="경기 준비">
+      <div id="example" class="panel">
+        <h2>60분 대관 예시</h2>
+        <p>20시에 시작해 10분씩 다섯 쿼터를 뛰고 중간에 2분씩 네 번 쉬면 20시 58분에 끝나요. 2분은 정리에 쓸 수 있어요.</p>
+        <a href="futsal-10.html">풋살 10명 교체표 보기 →</a>
+        <noscript><p>직접 시간을 바꾸고 복사하려면 자바스크립트를 켜 주세요.</p></noscript>
+      </div>
+      <div id="builder" hidden>
+        <div class="planner">
+          <section class="settings panel" id="settings" aria-labelledby="settings-title">
+            <h2 id="settings-title">대관 정보</h2>
+            <p class="hint" id="sample">저녁 8시 예시예요. 시간을 바꿔 보세요.</p>
+            <div class="fields">
+              <label>대관 시작<input id="start" type="time" value="20:00" autocomplete="off" required></label>
+              <label>대관 시간(분)<input id="booking" type="text" inputmode="numeric" value="60" autocomplete="off" required></label>
+              <label>쿼터 수<select id="periods" autocomplete="off"></select></label>
+              <label>중간 휴식(분)<input id="rest" type="text" inputmode="numeric" value="2" autocomplete="off" required></label>
+            </div>
+            <details id="buffer">
+              <summary>준비·정리 시간 빼기 <span id="reserved"></span></summary>
+              <div class="fields">
+                <label>시작 전(분)<input id="prep" type="text" inputmode="numeric" value="0" autocomplete="off" required></label>
+                <label>끝난 뒤(분)<input id="cleanup" type="text" inputmode="numeric" value="0" autocomplete="off" required></label>
+              </div>
+              <p class="hint">남는 시간은 마지막 정리에 더해요.</p>
+            </details>
+            <p id="warning" role="status"></p>
+          </section>
+          <section class="panel" id="result" tabindex="-1" aria-labelledby="headline">
+            <div class="section-title" role="status" aria-atomic="true">
+              <h2 id="headline"></h2>
+              <span id="interval"></span>
+            </div>
+            <p id="summary"></p>
+            <div id="strip" aria-hidden="true"></div>
+            <ol id="times" aria-label="쿼터별 경기 시각"></ol>
+            <p class="hint" id="question"></p>
+            <button type="button" id="copy" class="primary" aria-describedby="copy-hint">단톡방 공지 복사</button>
+            <p class="hint" id="copy-hint">시간표와 참석 안내만 복사해요. 날짜와 장소는 대화방에서 덧붙이세요.</p>
+            <p id="feedback" role="status"></p>
+            <div id="fallback" hidden>
+              <label for="plain">직접 복사할 공지</label>
+              <textarea id="plain" readonly rows="9" spellcheck="false"></textarea>
+            </div>
+          </section>
+        </div>
+        <section id="crew" class="panel" aria-labelledby="crew-title">
+          <div>
+            <h2 id="crew-title">참석 인원이 정해졌나요?</h2>
+            <div class="fields" id="crew-settings">
+              <label>경기 방식<select id="size" autocomplete="off"></select></label>
+              <label>우리 팀 인원<select id="total" autocomplete="off"></select></label>
+            </div>
+          </div>
+          <div>
+            <p id="share" role="status"></p>
+            <a id="open-rotation" hidden>이 조건으로 교대표 열기 →</a>
+            <p class="hint">전원이 처음부터 뛸 수 있고 골키퍼도 교대하는 예시예요. 대관 시각은 전달하지 않아요.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="panel" id="app" tabindex="-1" aria-labelledby="app-title">
+      <div>
+        <h2 id="app-title">선발과 교체는 moa에서</h2>
+        <p>운영자 한 명이 참석 명단으로 라인업을 짜고 팀 대화방에 이미지로 보낼 수 있어요. 팀원은 앱을 설치하지 않아도 그림을 볼 수 있어요.</p>
+        <p class="hint">여기서 만든 시간표는 앱에 자동 등록되지 않아요.</p>
+      </div>
+      <div class="stores">
+        <a href="https://apps.apple.com/kr/app/id6758687299">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=com.moasoccer.lineup&amp;referrer=utm_source%3Dmoa_timetable%26utm_medium%3Dreferral%26utm_campaign%3Dpregame">Google Play</a>
+        <a class="web" href="https://app.moaplay.co.kr/">웹에서 moa 열기</a>
+      </div>
+    </section>
+    <section class="examples" aria-labelledby="tips">
+      <h2 id="tips">경기 전에 확인할 것</h2>
+      <div>
+        <article>
+          <h3>60분에 12분씩 5쿼터가 될까요?</h3>
+          <p>교체와 휴식에 쓸 시간이 없어요. 10분씩 5쿼터로 줄이면 네 번의 휴식에 2분씩 쓰고 2분이 남아요. 대관 60분 중 실제 경기는 50분이에요.</p>
+          <a href="futsal-10.html">6인제 10명 교체표 보기 →</a>
+        </article>
+        <article>
+          <h3>늦게 오는 선수가 있다면?</h3>
+          <p>시간표를 보내고 몇 쿼터부터 가능한지 먼저 물어보세요. 첫 쿼터 선발은 그때 뛸 수 있는 선수로 정하고, 뒤늦게 합류할 선수는 실제 출전할 쿼터에 맞춰 조정하세요.</p>
+          <a href="lineup.html">첫 쿼터 선발표 만들기 →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="rotation.html">풋살·축구 교대표</a>
+    <a href="lineup-video.html">16명 배정 영상</a>
+    <a href="privacy.html">개인정보처리방침</a>
+  </footer>
+</body>
+</html>
