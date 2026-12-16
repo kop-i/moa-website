@@ -16,11 +16,86 @@ function choices(id, values, suffix, selected) {
 const range = (first, last) => Array.from({ length: last - first + 1 }, (_, i) => first + i)
 const query = new URLSearchParams(location.search)
 const source = query.get('src')
-if (['facebook', 'instagram', 'threads', 'home', 'community', 'directory', 'social', 'team', 'video', 'formation', 'lineup'].includes(source)) {
+const fromCard = source === 'card' && query.getAll('src').length === 1
+if (['facebook', 'instagram', 'threads', 'home', 'community', 'directory', 'social', 'team', 'video', 'formation', 'lineup'].includes(source) ||
+    (fromCard && readSettings(location.hash))) {
   const play = new URL(byId('play').href)
   play.searchParams.set('referrer', 'utm_source=moa_' + source + '&utm_medium=referral&utm_campaign=rotation')
   byId('play').href = play.href
 }
+
+let cardVersion = 0
+let cardUrl
+let cardFile
+function closeCard() {
+  cardVersion++
+  if (cardUrl) URL.revokeObjectURL(cardUrl)
+  cardUrl = undefined
+  cardFile = undefined
+  byId('card-image').removeAttribute('src')
+  byId('card-save').removeAttribute('href')
+  byId('card-save').removeAttribute('download')
+  byId('card-panel').hidden = true
+  byId('card-share').hidden = true
+  byId('make-card').setAttribute('aria-expanded', 'false')
+  label('card-label', '번호로 출전표 그림 만들기')
+  label('card-status', '')
+}
+
+byId('make-card').addEventListener('click', async () => {
+  if (cardUrl) return closeCard()
+  const current = ++cardVersion
+  const game = matchSettings()
+  byId('make-card').disabled = true
+  label('card-status', '그림을 만들고 있어요.')
+  try {
+    const { makeCard } = await import('./rotation-card.mjs')
+    if (current !== cardVersion) return
+    const blob = await makeCard(game, document.querySelector('.brand img'))
+    if (current !== cardVersion) return
+    const name = 'moa-' + game.size + '-' + game.total + '-' + game.periods + 'Q.png'
+    cardUrl = URL.createObjectURL(blob)
+    byId('card-image').src = cardUrl
+    byId('card-save').href = cardUrl
+    byId('card-save').download = name
+    if (navigator.share && navigator.canShare && window.File) {
+      try {
+        const file = new File([blob], name, { type: 'image/png' })
+        if (navigator.canShare({ files: [file] })) {
+          cardFile = file
+          byId('card-share').hidden = false
+        }
+      } catch {
+        // 파일 공유를 지원하지 않는 기기에서도 저장은 유지한다.
+      }
+    }
+    byId('card-panel').hidden = false
+    byId('make-card').setAttribute('aria-expanded', 'true')
+    label('card-label', '그림 닫기')
+    label('card-status', '')
+    byId('card-save').focus()
+  } catch {
+    if (current === cardVersion) {
+      closeCard()
+      byId('make-card').disabled = false
+      label('card-status', '그림을 만들지 못했어요. 위에서 이름 없는 교대표 링크를 복사해 주세요.')
+    }
+  } finally {
+    if (current === cardVersion) byId('make-card').disabled = false
+  }
+})
+byId('card-share').addEventListener('click', async () => {
+  if (!cardFile) return
+  const current = cardVersion
+  label('card-status', '')
+  try {
+    await navigator.share({ files: [cardFile] })
+  } catch (error) {
+    if (current === cardVersion && error?.name !== 'AbortError') {
+      label('card-status', '공유 창을 열지 못했어요. PNG를 저장해 직접 보내 주세요.')
+    }
+  }
+})
 
 let order = { offset: 0 }
 let copyText = ''
@@ -77,6 +152,8 @@ function show(next = { offset: order.offset }) {
   label('name-status', validNames ? '' : '명단은 ' + names.length + '명, 설정은 ' + total + '명이에요. ' +
     (canMatch ? '명단에 맞추기를 누르거나 이름 수를 바꿔 주세요.' : '우리 팀 명단을 ' + size + '명부터 30명까지 입력해 주세요.') +
     ' 지금은 번호로만 보여요.')
+  closeCard()
+  byId('make-card').disabled = !validNames
   byId('copy').disabled = !validNames
   byId('share-settings').disabled = !validNames
   byId('print').disabled = !validNames
@@ -226,12 +303,12 @@ function loadShared(initial) {
   let notice
   if (!settings) {
     if (initial) applySettings(presetSettings(query.get('team')))
-    if (!location.hash.startsWith('#r1=') && !(initial && source === 'team')) return
+    if (!location.hash.startsWith('#r1=') && !(initial && (source === 'team' || source === 'card'))) return
     notice = initial
       ? '받은 설정을 읽지 못해 예시를 보여 드려요. 공유하기 전에 경기 설정을 다시 선택해 주세요.'
       : '받은 설정을 읽지 못해 지금 보던 교대표를 유지했어요.'
     if (initial) {
-      for (const id of ['copy', 'share-settings', 'print']) byId(id).disabled = true
+      for (const id of ['copy', 'share-settings', 'make-card', 'print']) byId(id).disabled = true
       label('copy-hint', '받은 교대표가 아닌 예시예요. 경기 설정부터 선택해 주세요.')
     }
   } else if (byId('names').value) {
