@@ -76,3 +76,27 @@ test('팀원용 초대와 별도로 기본 역할 6개와 팀 직책을 만드�
   assert.match(section, /팀 설정.*멤버 관리.*없어요/)
   assert.match(section, /맡은 팀원.*함께/)
 })
+
+test('팀 대화방용 PDF는 모바일 4쪽으로 열리고 사용법과 공식 스토어로만 연결된다', () => {
+  const path = 'moa-mobile-guide.pdf'
+  const send = page().split('id="send"')[1].split('</section>')[0]
+  assert.ok(send.includes('href="' + path + '" download'))
+  assert.match(send, /팀 사용법 받기 \(PDF 4쪽\)/)
+
+  const bytes = file(path)
+  assert.ok(bytes.length < 1024 * 1024)
+  const pdf = bytes.toString('latin1')
+  assert.ok(pdf.startsWith('%PDF-'))
+  assert.equal(pdf.match(/\/Type \/Page\b/g)?.length, 4)
+  assert.match(pdf, /\/Lang \(ko\)/)
+  const urls = [...pdf.matchAll(/\/URI \((https:[^)]+)\)/g)].map(m => m[1])
+  assert.deepEqual(urls.sort(), [
+    'https://apps.apple.com/kr/app/id6758687299',
+    'https://play.google.com/store/apps/details?id=com.moasoccer.lineup&referrer=utm_source%3Dmoa_field_kit%26utm_medium%3Dreferral%26utm_campaign%3Dmobile_entry',
+    canonical,
+    canonical + '#club-role',
+    'https://www.moaplay.co.kr/timetable.html#six',
+    'https://www.moaplay.co.kr/rotation.html?src=team#r1=5-8-4-15-2-0-1',
+    'https://www.moaplay.co.kr/lineup-video.html#edit-match',
+  ].sort())
+})
