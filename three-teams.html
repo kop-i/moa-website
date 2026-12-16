@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-itunes-app" content="app-id=6758687299">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>풋살 3파전 대진표 만들기 | 세 팀 경기 순서와 휴식 시간표 · moa</title>
+  <meta name="description" content="풋살장 한 면에서 세 팀이 번갈아 뛸 때 경기 순서와 쉬는 팀을 정리해요. 18명 2시간 예시에서 시작 시각을 바꾸고 전체 또는 우리 팀 시간표를 복사해 보세요.">
+  <link rel="canonical" href="https://www.moaplay.co.kr/three-teams.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+  <link rel="apple-touch-icon" href="images/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="moa">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://www.moaplay.co.kr/three-teams.html">
+  <meta property="og:title" content="풋살 3파전, 이번엔 어느 팀이 쉬나요?">
+  <meta property="og:description" content="세 팀의 경기 순서와 쉬는 시간을 확인하고 우리 팀 시간표만 따로 보낼 수 있어요.">
+  <meta property="og:image" content="https://www.moaplay.co.kr/images/three-teams.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="풋살 3파전 대진표 예시. 2시간 대관에 15분씩 6경기, 팀마다 4경기 60분">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.moaplay.co.kr/images/three-teams.png">
+  <meta name="twitter:image:alt" content="풋살 3파전 대진표 예시. 2시간 대관에 15분씩 6경기, 팀마다 4경기 60분">
+  <link rel="stylesheet" href="rotation.css">
+  <link rel="stylesheet" href="timetable.css">
+  <link rel="stylesheet" href="three-teams.css">
+  <script type="module" src="three-teams-ui.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#schedule">시간표로 건너뛰기</a>
+  <header class="wrap">
+    <a class="brand" href="/" aria-label="moa 홈"><img src="images/logo.svg" alt="" width="32" height="32">moa</a>
+    <nav aria-label="바로가기"><a id="jump" href="#example">대진표</a><a href="#app">앱 받기</a></nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>풋살 <span>3파전 대진표</span> 만들기</h1>
+      <p>한 구장에서 세 팀이 같은 시간만큼 뛰어요.</p>
+    </div>
+    <div id="schedule" tabindex="-1">
+      <section id="example" class="panel" tabindex="-1" aria-labelledby="example-title">
+        <h2 id="example-title">18명 · 두 시간 대관 예시</h2>
+        <p>6명씩 세 팀으로 나눠요. 20시부터 5분간 준비하고 경기 사이에 4분씩 쉬어요. 각 팀이 15분씩 네 번, 총 60분을 뛰어요.</p>
+        <ol>
+          <li>20:05~20:20 · A팀 vs B팀 · C팀 휴식</li>
+          <li>20:24~20:39 · B팀 vs C팀 · A팀 휴식</li>
+          <li>20:43~20:58 · A팀 vs C팀 · B팀 휴식</li>
+          <li>21:02~21:17 · A팀 vs B팀 · C팀 휴식</li>
+          <li>21:21~21:36 · B팀 vs C팀 · A팀 휴식</li>
+          <li>21:40~21:55 · A팀 vs C팀 · B팀 휴식</li>
+        </ol>
+        <p>마지막 5분 동안 정리하면 22시에 끝나요.</p>
+        <noscript><p>이 표는 예시예요. 받은 설정을 열거나 시간을 바꾸려면 자바스크립트를 켜 주세요.</p></noscript>
+      </section>
+      <div id="builder" hidden>
+        <p id="received" role="status"></p>
+        <div class="planner">
+          <section class="settings panel" id="settings" aria-labelledby="settings-title">
+            <h2 id="settings-title">대관 정보</h2>
+            <div class="fields">
+              <label>대관 시작<input id="start" type="time" value="20:00" autocomplete="off" required></label>
+              <label>대관 시간(분)<input id="booking" type="text" inputmode="numeric" value="120" autocomplete="off" required></label>
+              <label>전체 경기 수<select id="games" autocomplete="off">
+                <option value="3">3경기</option>
+                <option value="6" selected>6경기</option>
+                <option value="9">9경기</option>
+                <option value="12">12경기</option>
+              </select></label>
+              <label>경기 사이(분)<input id="rest" type="text" inputmode="numeric" value="4" autocomplete="off" required></label>
+              <label>시작 전 준비(분)<input id="prep" type="text" inputmode="numeric" value="5" autocomplete="off" required></label>
+              <label>끝난 뒤 정리(분)<input id="cleanup" type="text" inputmode="numeric" value="5" autocomplete="off" required></label>
+            </div>
+            <p class="hint">경기 시간을 똑같이 나누고 남은 분은 정리에 더해요.</p>
+            <p id="warning" role="status"></p>
+          </section>
+          <section class="panel" id="result" tabindex="-1" aria-labelledby="headline">
+            <div role="status" aria-atomic="true">
+              <div class="section-title"><h2 id="headline"></h2><span id="interval"></span></div>
+              <p id="summary"></p>
+              <p id="duration"></p>
+            </div>
+            <div class="presets" id="teams" role="group" aria-label="시간표에 표시할 팀">
+              <button type="button" data-team="" aria-pressed="true">전체</button>
+              <button type="button" data-team="A" aria-pressed="false">A팀</button>
+              <button type="button" data-team="B" aria-pressed="false">B팀</button>
+              <button type="button" data-team="C" aria-pressed="false">C팀</button>
+            </div>
+            <ol id="fixtures" aria-label="경기 순서와 휴식"></ol>
+            <div class="actions">
+              <button type="button" id="notice" class="primary" aria-describedby="copy-hint">공지 복사</button>
+              <button type="button" id="address" aria-describedby="copy-hint">링크 복사</button>
+            </div>
+            <p class="hint" id="copy-hint">공지는 글만 복사해요. 링크에는 입력한 시간과 경기 수, 선택한 팀이 담겨요.</p>
+            <p id="feedback" role="status"></p>
+            <div id="fallback" hidden>
+              <label for="plain">직접 복사할 내용</label>
+              <textarea id="plain" readonly rows="8" spellcheck="false"></textarea>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <section class="panel" id="app" tabindex="-1" aria-labelledby="app-title">
+      <div>
+        <h2 id="app-title">우리 팀 선발은 moa에서</h2>
+        <p>팀원들이 어디서 뛰는지 한눈에 볼 수 있게 경기장에 선수를 놓고 라인업을 이미지로 보내세요. 받는 사람은 앱 없이도 볼 수 있어요.</p>
+        <p class="hint">이 대진표는 앱에 자동으로 등록되지 않아요.</p>
+        <a href="team-guide.html#send">팀원을 초대하고 함께 보는 방법 →</a>
+      </div>
+      <div class="stores">
+        <a href="https://apps.apple.com/kr/app/id6758687299">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=com.moasoccer.lineup&amp;referrer=utm_source%3Dmoa_three_teams%26utm_medium%3Dreferral%26utm_campaign%3Dpregame">Google Play</a>
+        <a class="web" href="https://app.moaplay.co.kr/">웹에서 moa 열기</a>
+      </div>
+    </section>
+    <section class="examples" aria-labelledby="tips">
+      <h2 id="tips">세 팀으로 나눌 때</h2>
+      <div>
+        <article>
+          <h3>18명이 2시간을 빌리면 얼마나 뛰나요?</h3>
+          <p>6명씩 세 팀이 15분씩 총 6경기를 하면 각 상대를 두 번씩 만나요. 한 팀은 4경기 60분을 뛰고 2경기를 쉬어요. 준비와 정리 각 5분, 경기 사이 4분씩 다섯 번을 더하면 딱 120분이에요.</p>
+          <a href="formation.html#f6">6인제 포메이션 비교하기 →</a>
+        </article>
+        <article>
+          <h3>21명이면 교체는 어떻게 하나요?</h3>
+          <p>한 팀에 7명이라면 6명이 뛰고 1명은 교체로 기다려요. 위에서 우리 팀이 뛰는 경기만 순서대로 세어 교대표를 만드세요. 전체 6경기라면 우리 팀은 4쿼터예요.</p>
+          <a id="substitutes" href="rotation.html?src=team#r1=6-7-4-15-0-0">7명 교대표 예시 보기 →</a>
+        </article>
+        <article>
+          <h3>우리 팀 경기만 알려 주고 싶다면?</h3>
+          <p>대진표에서 A팀, B팀, C팀 중 하나를 고르고 공지를 복사하세요. 쉬는 경기도 표시돼요. 날짜와 장소, 팀별 조끼 색은 대화방에 덧붙이세요.</p>
+        </article>
+        <article>
+          <h3>한 팀의 쿼터 시간만 필요하다면?</h3>
+          <p>상대가 정해져 있다면 몇 쿼터를 뛸지 정하고 중간 휴식을 넣어 보세요. 늦게 오는 선수도 몇 쿼터부터 참여할지 답할 수 있어요.</p>
+          <a href="timetable.html">쿼터별 시간표 만들기 →</a>
+        </article>
+      </div>
+    </section>
+    <p class="hint" id="credit">moa 운영자가 만든 예시예요. 제작과 검증에 AI를 활용했습니다.</p>
+  </main>
+  <footer class="wrap">
+    <a href="rotation.html">풋살·축구 교대표</a>
+    <a href="timetable.html">쿼터별 시간표</a>
+    <a href="https://app.moaplay.co.kr/faq.html#feedback" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="개발자에게 의견 보내기 (새 탭)">개발자에게 의견 보내기</a>
+    <a href="privacy.html">개인정보처리방침</a>
+  </footer>
+</body>
+</html>
