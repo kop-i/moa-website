@@ -8,7 +8,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>풋살 3파전 대진표 만들기 | 세 팀 경기 순서와 휴식 시간표 · moa</title>
-  <meta name="description" content="풋살장 한 면에서 세 팀이 번갈아 뛸 때 경기 순서와 쉬는 팀을 정리해요. 18명 2시간 예시에서 시작 시각을 바꾸고 전체 또는 우리 팀 시간표를 복사해 보세요.">
+  <meta name="description" content="풋살장 한 면에서 세 팀이 번갈아 뛸 때 경기 순서와 쉬는 팀을 정리해요. 18명, 21명, 24명이 모이면 한 사람당 몇 분 뛸 수 있는지 확인하고 우리 팀 시간표를 복사해 보세요.">
   <link rel="canonical" href="https://www.moaplay.co.kr/three-teams.html">
   <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
   <link rel="apple-touch-icon" href="images/icon-192.png">
@@ -119,26 +119,28 @@
     </section>
     <section class="examples" aria-labelledby="tips">
       <h2 id="tips">세 팀으로 나눌 때</h2>
+      <p class="hint" id="personal">우리 팀이 뛰는 경기만 한 쿼터씩 세어요. 예를 들어 C팀은 2·3·5·6경기가 1~4쿼터예요.</p>
       <div>
         <article>
-          <h3>18명이 2시간을 빌리면 얼마나 뛰나요?</h3>
-          <p>6명씩 세 팀이 15분씩 총 6경기를 하면 각 상대를 두 번씩 만나요. 한 팀은 4경기 60분을 뛰고 2경기를 쉬어요. 준비와 정리 각 5분, 경기 사이 4분씩 다섯 번을 더하면 딱 120분이에요.</p>
+          <h3>18명이 6인제로 뛰면?</h3>
+          <p id="minutes-6">한 팀에 6명이라 교체 선수가 없어요. 6명 모두 4경기(60분)씩 뛰어요.</p>
           <a href="team-draw.html#three">번호로 세 팀 나누기 →</a>
           <div><a href="formation.html#f6">6인제 포메이션 비교하기 →</a></div>
         </article>
         <article>
-          <h3>21명이면 교체는 어떻게 하나요?</h3>
-          <p>한 팀에 7명이라면 6명이 뛰고 1명은 교체로 기다려요. 위에서 우리 팀이 뛰는 경기만 순서대로 세어 교대표를 만드세요. 전체 6경기라면 우리 팀은 4쿼터예요.</p>
+          <h3>21명이 6인제로 뛰면?</h3>
+          <p id="minutes-7">매 쿼터 1명이 쉬어요. 출전 선수끼리 골키퍼를 맡아요. 7명 중 3명은 4쿼터(60분), 4명은 3쿼터(45분) 뛰어요.</p>
           <a id="substitutes" href="rotation.html?src=team#r1=6-7-4-15-0-0">7명 교대표 예시 보기 →</a>
+        </article>
+        <article>
+          <h3 id="eight">24명이 6인제로 뛰면?</h3>
+          <p id="minutes-8">매 쿼터 2명이 쉬어요. 출전 선수끼리 골키퍼를 맡아요. 8명 모두 3쿼터(45분)씩 뛰어요.</p>
+          <a id="substitutes-8" href="rotation.html?src=team#r1=6-8-4-15-0-0">8명 교대표 예시 보기 →</a>
         </article>
         <article>
           <h3>우리 팀 경기만 알려 주고 싶다면?</h3>
           <p>대진표에서 A팀, B팀, C팀 중 하나를 고르고 공지를 복사하세요. 쉬는 경기도 표시돼요. 날짜와 장소, 팀별 조끼 색은 대화방에 덧붙이세요.</p>
-        </article>
-        <article>
-          <h3>한 팀의 쿼터 시간만 필요하다면?</h3>
-          <p>상대가 정해져 있다면 몇 쿼터를 뛸지 정하고 중간 휴식을 넣어 보세요. 늦게 오는 선수도 몇 쿼터부터 참여할지 답할 수 있어요.</p>
-          <a href="timetable.html">쿼터별 시간표 만들기 →</a>
+          <a href="timetable.html">두 팀 경기라면 쿼터별 시간표 만들기 →</a>
         </article>
       </div>
     </section>
