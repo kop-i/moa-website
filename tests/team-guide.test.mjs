@@ -12,6 +12,7 @@ test('팀원은 초대 링크와 6자리 코드의 차이, 설치 뒤 할 일과
     assert.ok(text.includes(word), word)
   }
   assert.ok(text.indexOf('원래 초대 링크') < text.indexOf('마이 → 팀원 초대'))
+  assert.match(text, /‘감독 확인 대기’.*경기 관리.*승인하면 반영돼요/)
   assert.doesNotMatch(text, /자동으로 참여|모두 설치해야|즉시 반영/)
 })
 
@@ -62,4 +63,16 @@ test('홈과 경기 시간표에서 같은 공개 안내로 연결하고 검색�
     assert.deepEqual([img.readUInt32BE(16), img.readUInt32BE(20)], [width, height])
   }
   assert.match(html, /href="images\/team-steps.png" download/)
+})
+
+test('팀원용 초대와 별도로 기본 역할 6개와 팀 직책을 만드는 실제 메뉴를 설명한다', () => {
+  const roles = page().split('id="roles"')[1].split('</section>')[0]
+  assert.deepEqual([...roles.matchAll(/<dt>([^<]+)<\/dt>/g)].map(m => m[1]), ['멤버', '임원', '감독', '총무', '부회장', '회장'])
+  const section = roles.split('id="club-role"')[1]?.replace(/<[^>]+>/g, '') ?? ''
+  for (const label of ['회장만', '마이 → 내 팀', '방패', '팀 직책 관리', '직책 추가', '선수 관리', '경기 관리', '결과 기록', '회비 관리', '직책 저장', '팀 멤버 목록', '보기 전용']) {
+    assert.ok(section.includes(label), label)
+  }
+  assert.match(section, /회장·부회장.*지정/)
+  assert.match(section, /팀 설정.*멤버 관리.*없어요/)
+  assert.match(section, /맡은 팀원.*함께/)
 })
