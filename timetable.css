@@ -1,0 +1,66 @@
+input {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text);
+  background: #0f172acc;
+  border: 1px solid #64748b;
+  border-radius: 12px;
+}
+input::-webkit-date-and-time-value { text-align: left; }
+#example p { margin-block: 12px; }
+#settings .fields { margin-bottom: 8px; }
+#buffer .fields { margin-top: 0; }
+#interval { font-size: 1.125rem; font-weight: 600; }
+#strip {
+  display: flex; height: 8px; width: 100%; overflow: hidden;
+  border-radius: 4px; margin-top: 12px;
+}
+#strip span { flex-basis: 0; }
+#strip .play { background: var(--mint); }
+#strip .pause { background: #475569; }
+#strip .buffer { background: #cbd5e1; }
+#times {
+  list-style: none; padding: 0; margin: 16px 0;
+  border-top: 1px solid var(--line);
+}
+#times li {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line);
+}
+#times strong { color: var(--mint); flex-shrink: 0; }
+#times span { text-align: right; }
+#copy { width: 100%; margin-top: 12px; }
+#question { color: var(--text); font-size: 1rem; }
+#crew {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 32px; align-items: center; margin-top: 16px;
+}
+#crew .fields { margin-bottom: 0; }
+#share { color: var(--text); }
+#open-rotation { font-weight: 600; }
+@media (max-width: 880px) {
+  input { padding-inline: 12px; }
+}
+@media (max-width: 720px) {
+  #crew { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 12px; }
+  .section-title { gap: 4px 12px; }
+  #interval { font-size: 1rem; }
+  #summary { font-size: .9375rem; }
+  #settings .hint { margin-top: 0; }
+  #times { margin: 12px 0; }
+  #times li { padding-block: 4px; }
+  #copy { margin-top: 8px; }
+  #settings .fields { margin-block: 8px; }
+  #buffer { margin-top: 8px; }
+}
+@media print {
+  #settings, #crew, #copy, #example, #fallback, #feedback, #strip { display: none; }
+  #result { break-inside: avoid; }
+}
