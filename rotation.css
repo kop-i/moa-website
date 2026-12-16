@@ -104,6 +104,9 @@ summary span { font-size: .8125rem; color: var(--muted); font-weight: 400; }
 .keeper { font-size: .9375rem; color: var(--muted); text-align: right; }
 .actions { margin-top: 16px; }
 .actions button, .presets button { padding-inline: 8px; height: 100%; }
+#pair-time, #compare { grid-column: 1 / -1; }
+#pair-time { color: var(--muted); text-align: center; font-size: .9375rem; }
+#compare { color: var(--mint); }
 .presets button { font-size: .9375rem; padding-inline: 4px; }
 @media (max-width: 390px), (min-width: 721px) and (max-width: 900px) {
   .presets button { font-size: .8125rem; padding-inline: 2px; }
