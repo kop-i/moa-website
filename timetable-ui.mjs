@@ -1,4 +1,5 @@
 import { sizes } from './rotation.mjs'
+import { timetablePlay } from './starter-links.mjs'
 import { timetable, teamRotation } from './timetable.mjs'
 
 const el = id => document.getElementById(id)
@@ -138,3 +139,6 @@ text('jump', '공지 보기')
 update()
 el('builder').hidden = false
 el('example').hidden = true
+
+const play = el('play')
+if (play) play.href = timetablePlay(location.search, play.href)
