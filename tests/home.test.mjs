@@ -79,15 +79,17 @@ test('사이트 이름과 앱 발행자가 www 대표 주소 하나와 moa 이�
   assert.equal(app.installUrl, 'https://play.google.com/store/apps/details?id=com.moasoccer.lineup')
 })
 
-test('검색용 공식 채널은 홈페이지에 보이는 운영 계정 두 곳과 같다', () => {
+test('검색용 공식 채널은 홈페이지에 보이는 운영 계정과 같다', () => {
   const contacts = [
     'https://www.instagram.com/playwith_moa_kr/',
     'https://www.facebook.com/profile.php?id=61591988492975',
+    'https://www.youtube.com/@playwith_moa_kr',
   ]
   const list = html.match(/<ul class="footer-links" aria-label="moa 공식 채널">([\s\S]*?)<\/ul>/)?.[1] ?? ''
   const urls = [...list.matchAll(/<a href="([^"]+)"/g)].map(m => m[1])
   assert.deepEqual(urls, contacts)
   assert.deepEqual(brand.sameAs, contacts)
+  assert.equal([...list.matchAll(/rel="me noreferrer"/g)].length, contacts.length)
   assert.doesNotMatch(list, /<iframe|<script|onclick=/)
 })
 
