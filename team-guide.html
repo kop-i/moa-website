@@ -39,7 +39,7 @@
       <h1>팀에 <span>초대받았나요?</span></h1>
       <p>선수 명단에 이름이 있어도 내 계정으로 팀에 참여해야 해요. 운영진에게 받은 링크나 코드 중 하나를 쓰세요.</p>
     </div>
-    <section class="panel" id="app" aria-labelledby="app-title">
+    <section class="panel" id="app" tabindex="-1" aria-labelledby="app-title">
       <div>
         <h2 id="app-title">moa 설치하기</h2>
         <p>설치한 뒤에는 팀 대화방의 <strong>원래 초대 링크</strong>를 다시 열어 주세요.</p>
@@ -71,6 +71,38 @@
       <h2 id="after-title">참여한 뒤에는 내 선수를 골라요</h2>
       <p>처음에는 <strong>멤버 · 보기 전용</strong>으로 라인업과 기록을 볼 수 있어요. <strong>선수 → 내 선수</strong>에서 본인을 선택하면 경기 화면에서 참석 변경을 요청할 수 있어요. ‘감독 확인 대기’로 표시된 요청은 회장·부회장·감독이나 경기 관리를 맡은 팀원이 승인하면 반영돼요.</p>
       <p>같은 이름이 있다면 등번호를 확인하세요. 내 이름이 없으면 운영진에게 선수 등록을 부탁하세요.</p>
+    </section>
+    <section id="attendance" class="panel" tabindex="-1" aria-labelledby="attendance-title">
+      <div>
+        <h2 id="attendance-title">늦게 오거나 먼저 가는 선수가 있다면</h2>
+        <p>6인제 풋살에 한 팀 8명이 모여요. 8번은 2쿼터부터, 7번은 3쿼터까지만 뛰어요. 나머지 6명이 한 번씩 쉬면 모두 3쿼터씩 뛰어요.</p>
+        <table>
+          <caption>6인제 4쿼터 출전표 예시</caption>
+          <thead>
+            <tr><th scope="col">쿼터</th><th scope="col">골키퍼</th><th scope="col">휴식</th><th scope="col">지각·조퇴</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1Q</th><td>1번</td><td>6번</td><td>8번 지각</td></tr>
+            <tr><th scope="row">2Q</th><td>2번</td><td>3·5번</td><td>없음</td></tr>
+            <tr><th scope="row">3Q</th><td>8번</td><td>2·4번</td><td>없음</td></tr>
+            <tr><th scope="row">4Q</th><td>2번</td><td>1번</td><td>7번 조퇴</td></tr>
+          </tbody>
+        </table>
+        <p class="hint">각 줄에 없는 5명은 필드에서 뛰어요. 골키퍼도 출전에 포함해요.</p>
+        <div class="tools">
+          <a href="images/late-8.png" download>8명 출전표 받기 (PNG)</a>
+          <a href="#app">앱 설치 또는 웹에서 열기</a>
+        </div>
+      </div>
+      <div>
+        <h3>앱에서 참석 변경 반영하기</h3>
+        <ol>
+          <li><span><strong>팀원</strong>은 로그인 후 팀에 참여하고 <strong>선수 → 내 선수</strong>에서 본인을 골라요. 경기의 <strong>참석 변경</strong>에서 8번은 ‘지각’, 7번은 ‘조퇴’를 고르고 <strong>참석 변경 요청</strong>을 눌러요.</span></li>
+          <li><span><strong>감독이나 경기 관리 담당자</strong>는 <strong>전체 배정</strong>에서 선수별 요청을 열고 빠지는 쿼터를 확인한 뒤 각각 <strong>요청 반영</strong>을 눌러요.</span></li>
+          <li><span>두 요청을 반영한 뒤 <strong>전체 배정 → 출전 균형</strong>에서 변경안을 확인하고 적용해요. <strong>배치 요약</strong>에서 지각·조퇴와 출전 횟수를 확인하세요.</span></li>
+        </ol>
+        <p class="hint">빈 라인업으로 시작한 가상 경기예요. 명단이나 고정한 자리에 따라 결과가 달라져요. <span translate="no">moa</span> 운영자가 AI의 도움을 받아 만들었어요.</p>
+      </div>
     </section>
     <section class="panel" id="send" tabindex="-1" aria-labelledby="send-title">
       <div>

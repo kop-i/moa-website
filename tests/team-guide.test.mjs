@@ -100,3 +100,31 @@ test('팀 대화방용 PDF는 모바일 4쪽으로 열리고 사용법과 공식
     'https://www.moaplay.co.kr/lineup-video.html#edit-match',
   ].sort())
 })
+
+test('지각과 조퇴가 있는 6인제 예시는 골키퍼를 포함해 여덟 명이 세 쿼터씩 뛴다', () => {
+  const section = page().split('id="attendance"')[1].split('</section>')[0]
+  const rows = [...section.matchAll(/<tr><th scope="row">(\d)Q<\/th><td>(\d)번<\/td><td>([\d·]+)번<\/td><td>([^<]+)<\/td><\/tr>/g)]
+  assert.deepEqual(rows.map(r => r[1]), ['1', '2', '3', '4'])
+  assert.deepEqual(rows.map(r => r[4]), ['8번 지각', '없음', '없음', '7번 조퇴'])
+  const roster = [1, 2, 3, 4, 5, 6, 7, 8]
+  const missing = []
+  for (const [, , keeper, rest, unavailable] of rows) {
+    const off = rest.split('·').map(Number)
+    if (unavailable !== '없음') off.push(Number(unavailable[0]))
+    assert.equal(new Set(off).size, 2)
+    assert.ok(roster.includes(Number(keeper)) && !off.includes(Number(keeper)))
+    missing.push(...off)
+  }
+  assert.deepEqual(missing.sort(), roster)
+})
+
+test('교대표를 유지한 채 팀원의 요청과 감독의 반영 방법을 보고 번호 표를 받을 수 있다', () => {
+  assert.match(file('rotation.html').toString(), /href="team-guide\.html#attendance" target="_blank" rel="noopener noreferrer"/)
+  const section = page().split('id="attendance"')[1].split('</section>')[0]
+  assert.match(section, /내 선수[\s\S]*참석 변경 요청[\s\S]*경기 관리[\s\S]*요청 반영[\s\S]*출전 균형[\s\S]*배치 요약/)
+  assert.match(section, /<caption>6인제 4쿼터 출전표 예시<\/caption>/)
+  assert.match(section, /href="#app"/)
+  assert.match(section, /href="images\/late-8.png" download/)
+  const png = file('images/late-8.png')
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1080, 1350])
+})
