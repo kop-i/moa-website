@@ -6,14 +6,32 @@ const read = file => readFileSync(new URL('../' + file, import.meta.url))
 const home = read('index.html').toString().split('</head>')[0]
 const card = read('og-image.html').toString()
 
-function meta(name) {
-  const tags = [...home.matchAll(/<meta\b[^>]+>/gi)].map(([tag]) => tag)
+function meta(name, head = home) {
+  const tags = [...head.matchAll(/<meta\b[^>]+>/gi)].map(([tag]) => tag)
     .filter(tag => tag.match(/\b(?:name|property)="([^"]+)"/)?.[1] === name)
   assert.equal(tags.length, 1, name)
   const value = tags[0].match(/\bcontent="([^"]+)"/)?.[1]
   assert.ok(value, name)
   return value
 }
+
+test('사이트맵의 페이지마다 고유한 설명을 쓰고 네이버가 권장하는 80자 이내로 유지한다', () => {
+  const urls = [...read('sitemap.xml').toString().matchAll(/<loc>([^<]+)<\/loc>/g)]
+  assert.ok(urls.length)
+  const descriptions = new Set()
+  for (const [, url] of urls) {
+    const file = new URL(url).pathname.slice(1) || 'index.html'
+    const head = read(file).toString().split('</head>')[0]
+    for (const name of ['description', 'og:description']) {
+      const value = meta(name, head).trim()
+      assert.ok(value && [...value].length <= 80, `${file} ${name} ${[...value].length}자`)
+      if (name === 'description') {
+        assert.ok(!descriptions.has(value), file)
+        descriptions.add(value)
+      }
+    }
+  }
+})
 
 test('홈 검색 설명과 공유 미리보기에서 웹 체험과 앱 기능을 구분한다', () => {
   const title = home.match(/<title>([^<]+)<\/title>/)?.[1]
