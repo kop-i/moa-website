@@ -16,6 +16,16 @@ li, dd { color: var(--muted); }
 strong { color: var(--text); }
 .after, #roles { padding-block: 32px; max-width: 800px; }
 .after p, #send p, #roles p, .hint { margin-top: 8px; }
+#attendance {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px;
+  scroll-margin-top: 16px; margin-bottom: 16px;
+}
+#attendance p, #attendance ol { margin-top: 12px; }
+#attendance table { width: 100%; border-collapse: collapse; text-align: center; }
+#attendance caption { padding-block: 16px 8px; text-align: left; font-weight: 700; }
+#attendance th, #attendance td { border-bottom: 1px solid var(--line); padding: 8px 0; }
+#attendance thead { color: var(--mint); font-size: .875rem; }
+#attendance .tools { margin-top: 4px; }
 #notice {
   line-height: 1.65; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px;
   background: #0f172acc; white-space: pre-line; user-select: text; -webkit-user-select: text;
@@ -29,9 +39,9 @@ strong { color: var(--text); }
 #roles dd { margin: 0; }
 #club-role { scroll-margin-top: 16px; padding-top: 8px; }
 @media (max-width: 720px) {
-  #ways, #send { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #ways, #send, #attendance { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .intro { padding-block: 24px 16px; }
-  #send { gap: 24px; }
+  #send, #attendance { gap: 24px; }
   .after, #roles { padding-block: 24px; }
   #roles dl > div { grid-template-columns: 56px 1fr; }
 }
@@ -45,6 +55,8 @@ strong { color: var(--text); }
   #ways, #send { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   #ways, #send, #roles dl > div { break-inside: avoid; }
   .intro h1::after { content: "  ·  스토어에서 ‘모아 축구’ 검색"; font-size: 10pt; }
+  #attendance { break-inside: avoid; gap: 16px; margin-bottom: 8px; }
+  #attendance th, #attendance td { padding: 4px 0; border-color: #ddd; }
   #notice { padding: 4px 0; }
   #roles dl, ol { margin-block: 8px; }
   #roles dl > div { border-color: #ddd; }
