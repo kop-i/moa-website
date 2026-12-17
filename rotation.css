@@ -79,6 +79,7 @@ nav a:first-child { color: var(--muted); }
 #result { scroll-margin-top: 12px; }
 #distribution { margin-top: 12px; }
 #standard-examples { margin-top: 16px; }
+#two-teams { margin-top: 24px; }
 #standard-examples .formats { display: grid; gap: 20px; margin-block: 12px; }
 .planner { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; align-items: start; }
 .panel { background: #ffffff0b; border: 1px solid var(--line); border-radius: 16px; padding: 24px; min-width: 0; }
