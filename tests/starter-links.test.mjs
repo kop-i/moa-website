@@ -79,6 +79,27 @@ test('공식 영상 원래 주소와 기존 페이스북 릴스, 잘못 섞인 �
   }
 })
 
+test('유튜브 프로필에서 16명 영상을 거쳐 앱을 받으면 고정 출처만 전달한다', () => {
+  const original = playOn('lineup-video')
+  const profile = '?utm_source=youtube&utm_medium=organic_social&utm_campaign=lineup16'
+  for (const extra of ['', '&team=private&name=sample&referrer=other&si=abc']) {
+    const play = new URL(videoPlay(profile + extra, original))
+    assert.equal(play.origin + play.pathname, 'https://play.google.com/store/apps/details')
+    assert.deepEqual([...play.searchParams], [
+      ['id', 'com.moasoccer.lineup'],
+      ['referrer', 'utm_source=moa_youtube&utm_medium=referral&utm_campaign=lineup16']
+    ])
+  }
+  for (const query of ['?utm_source=youtube', profile + '&src=lineup',
+    profile + '&utm_source=facebook', profile + '&utm_source=youtube',
+    profile + '&utm_campaign=lineup16', profile + '&utm_medium=organic_social',
+    profile.replace('youtube', 'youtube%26name%3Dplayer'),
+    profile.replace('organic_social', 'paid'), profile.replace('lineup16', 'other'),
+    '?src=lineup-youtube']) {
+    assert.equal(videoPlay(query, original), original, query)
+  }
+})
+
 test('시간표의 5쿼터 스토리에서 온 경우에만 채널을 구분하고 다른 값은 버린다', () => {
   const direct = playOn('timetable')
   for (const source of ['instagram','facebook']) {

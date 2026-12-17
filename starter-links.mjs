@@ -56,11 +56,12 @@ export function videoPlay(search, playHref) {
     return source ? playFor(playHref, source, 'starters16') : playHref
   }
 
-  // 이미 게시된 페이스북 16명 영상의 링크는 원래 집계로 유지한다.
-  if (single(query, 'utm_source') === 'facebook' &&
+  // 16명 영상과 연결한 공식 채널의 정해진 조합만 전달한다.
+  const channel = single(query, 'utm_source')
+  if (['facebook', 'youtube'].includes(channel) &&
       single(query, 'utm_medium') === 'organic_social' &&
       single(query, 'utm_campaign') === 'lineup16') {
-    return playFor(playHref, 'facebook', 'lineup16')
+    return playFor(playHref, channel, 'lineup16')
   }
   return playHref
 }
