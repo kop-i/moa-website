@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-itunes-app" content="app-id=6758687299">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>moa 모아 회비 입금 확인 | 축구·풋살 팀 회비 장부</title>
+  <meta name="description" content="은행 입금내역을 붙여넣으면 moa가 선수 이름과 금액을 맞춰 누가 냈는지 보여 줘요. 계좌 연동 없이 팀 회비 장부를 정리하세요.">
+  <link rel="canonical" href="https://www.moaplay.co.kr/fees.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+  <link rel="apple-touch-icon" href="images/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="moa">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://www.moaplay.co.kr/fees.html">
+  <meta property="og:title" content="새해 회비, 누가 냈는지 입금내역으로 확인해요">
+  <meta property="og:description" content="입금내역을 붙여넣으면 이름과 금액으로 납부를 추천해요. 확정한 입금은 다시 붙여넣어도 두 번 반영되지 않아요.">
+  <meta property="og:image" content="https://www.moaplay.co.kr/images/fees.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="moa 회비 입금 확인. 입금내역을 붙여넣으면 추천, 확인, 이미 납부로 나눠 보여 줘요.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="rotation.css">
+  <link rel="stylesheet" href="fees.css">
+  <script type="module" src="fees.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#steps">입금 확인 방법으로 건너뛰기</a>
+  <header class="wrap">
+    <a class="brand" href="/" aria-label="moa 홈"><img src="images/logo.svg" alt="" width="32" height="32">moa</a>
+    <nav aria-label="바로가기"><a href="#status">결과 읽기</a><a href="#send">팀원 안내</a></nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <p class="byline">moa 운영팀 · 회비 담당자용</p>
+      <h1>새해 회비, <span>누가 냈는지</span> 입금내역으로 확인해요</h1>
+      <p>은행 입금내역을 moa에 붙여넣으면 선수 이름과 금액을 맞춰 보고 납부를 추천해요. 장부에 넣는 건 직접 확정한 입금뿐이에요.</p>
+    </div>
+    <section class="panel" id="steps" tabindex="-1" aria-labelledby="steps-title">
+      <div>
+        <h2 id="steps-title">입금내역으로 확인하기</h2>
+        <ol>
+          <li><span><strong>선수 → 회비</strong>에서 회비 정책을 정해요. 월별·분기·반기·연간 중 고르고 기본 금액을 적어요.</span></li>
+          <li><span>새 회차가 되면 회비 담당자가 회비 탭을 열 때 그 회차 장부가 생겨요. 그때의 정규 선수가 대상이에요.</span></li>
+          <li><span>은행 앱이나 인터넷뱅킹에서 입금내역을 복사해요. 엑셀로 받았다면 표를 복사하고, CSV 파일은 그대로 골라도 돼요.</span></li>
+          <li><span>회비 장부의 <strong>입금</strong>을 누르고 내역을 붙여넣거나 <strong>파일</strong>을 골라요.</span></li>
+          <li><span>추천된 선수를 확인하고 <strong>확정</strong>을 누르면 납부로 반영돼요.</span></li>
+        </ol>
+      </div>
+      <div>
+        <h3>이렇게 적어도 읽어요</h3>
+        <pre class="sample">김민수,20000,2027-01-05
+이서준 20,000원 1/5</pre>
+        <p class="hint">쉼표·탭·띄어쓰기로 나눈 내역을 읽어요. 직접 적어도 돼요. 은행에서 받은 내역이라면 출금 줄은 빼고 읽어요.</p>
+        <p class="hint">입금일이 고른 회차 기간 밖이면 ‘확인’으로 보여요. 1월 입금은 1월 장부에서 붙여넣으세요.</p>
+      </div>
+    </section>
+    <section id="status" tabindex="-1" aria-labelledby="status-title">
+      <h2 id="status-title">결과는 이렇게 나눠 보여요</h2>
+      <dl>
+        <div><dt><span class="tag ok">추천</span></dt><dd>이름이 같고 아직 다 내지 않은 선수가 한 명이에요. 확인하고 <strong>확정</strong>을 눌러요.</dd></div>
+        <div><dt><span class="tag check">확인</span></dt><dd>동명이인, 비슷한 이름, 금액만 같은 후보가 있어요. 남은 금액보다 많이 들어온 입금도 여기에 보여요. 후보를 보고 맞는 선수를 골라요.</dd></div>
+        <div><dt><span class="tag miss">미매칭</span></dt><dd>맞는 선수를 찾지 못했어요. 장부에서 직접 처리해요.</dd></div>
+        <div><dt><span class="tag">반영함</span></dt><dd>이미 확정한 입금이에요. 같은 내역을 다시 붙여넣어도 두 번 반영되지 않아요.</dd></div>
+        <div><dt><span class="tag">이미 납부</span></dt><dd>이름이 같은 선수가 이미 냈어요. 면제인 선수면 ‘면제’로 보여요. 다른 선수에게 넣지 않아요.</dd></div>
+      </dl>
+      <h3>알아 두세요</h3>
+      <ul>
+        <li>계좌를 연결하지 않아요. 입금자명·금액·입금일만 읽고, 붙여넣은 내역은 저장하지 않아요. 확정한 입금은 납부 메모에 입금자명·금액·날짜가 남아요.</li>
+        <li><strong>입금</strong> 버튼은 회장·부회장·총무처럼 회비 관리를 맡은 사람에게만 보여요.</li>
+        <li>다른 사람이 대신 보냈거나 이름을 줄여 보낸 입금은 ‘확인’이나 ‘미매칭’으로 보여요. 장부에서 직접 처리하세요.</li>
+      </ul>
+    </section>
+    <section class="panel" id="send" tabindex="-1" aria-labelledby="send-title">
+      <div>
+        <p class="byline">팀 대화방용</p>
+        <h2 id="send-title">팀원에게 보낼 안내</h2>
+        <p>입금자명이 선수 이름과 같으면 바로 추천돼요. 회비 공지에 이 안내를 함께 보내세요.</p>
+        <p>입금 계좌와 금액은 팀에서 쓰던 공지에 그대로 적으세요.</p>
+      </div>
+      <div>
+        <p id="notice">입금할 때 입금자명(받는 분 통장 표시)을 moa 선수 명단의 이름과 똑같이 적어 주세요. 그래야 누가 냈는지 바로 확인할 수 있어요. 팀에 참여했다면 moa의 ‘선수 → 회비’에서 납부 상태를 볼 수 있어요.</p>
+        <div class="tools">
+          <button id="copy" class="primary" type="button" hidden>안내문 복사</button>
+        </div>
+        <p id="feedback" role="status"></p>
+      </div>
+    </section>
+    <section class="panel" id="app" tabindex="-1" aria-labelledby="app-title">
+      <div>
+        <h2 id="app-title">moa에서 회비 장부 열기</h2>
+        <p>설치 없이 웹에서도 쓸 수 있어요. 로그인하면 팀 운영진이 같은 장부를 함께 봐요.</p>
+      </div>
+      <div class="stores">
+        <a href="https://apps.apple.com/kr/app/id6758687299">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=com.moasoccer.lineup&amp;referrer=utm_source%3Dmoa_guide%26utm_medium%3Dreferral%26utm_campaign%3Dfee_check">Google Play</a>
+        <a class="web" href="https://app.moaplay.co.kr/">웹에서 moa 열기</a>
+      </div>
+    </section>
+    <p class="hint credit">화면 이름은 2026년 12월 앱 기준이에요. <span translate="no">moa</span> 운영자가 AI의 도움을 받아 만들었어요.</p>
+  </main>
+  <footer class="wrap">
+    <a href="team-guide.html">팀원 초대와 역할</a>
+    <a href="https://app.moaplay.co.kr/faq.html">자주 묻는 질문</a>
+    <a href="https://app.moaplay.co.kr/faq.html#feedback" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="개발자에게 의견 보내기 (새 탭)">개발자에게 의견 보내기</a>
+    <a href="privacy.html">개인정보처리방침</a>
+  </footer>
+</body>
+</html>
