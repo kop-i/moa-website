@@ -94,7 +94,7 @@ test('검색용 공식 채널은 홈페이지에 보이는 운영 계정과 같�
 })
 
 test('공개 안내와 도구에서 명단이나 설정을 넘기지 않고 의견 보내기를 새 탭으로 연다', () => {
-  for (const page of ['index', 'rotation', 'lineup-video', 'lineup', 'formation', 'team-guide', 'timetable', 'futsal-10', 'three-teams', 'team-draw']) {
+  for (const page of ['index', 'rotation', 'lineup-video', 'lineup', 'formation', 'team-guide', 'timetable', 'futsal-10', 'three-teams', 'team-draw', 'season']) {
     const source = readFileSync(new URL('../' + page + '.html', import.meta.url), 'utf8')
     const footer = source.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1] ?? ''
     const links = [...footer.matchAll(/<a\b([^>]*)>개발자에게 의견 보내기<\/a>/g)]
