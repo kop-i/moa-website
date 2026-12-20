@@ -1,0 +1,24 @@
+{
+  "redirects": [
+    {
+      "source": "/privacy.html",
+      "destination": "https://app.moaplay.co.kr/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "https://app.moaplay.co.kr/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/terms.html",
+      "destination": "https://app.moaplay.co.kr/terms.html",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "https://app.moaplay.co.kr/terms.html",
+      "permanent": true
+    }
+  ]
+}
