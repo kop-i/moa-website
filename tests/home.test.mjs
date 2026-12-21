@@ -84,6 +84,7 @@ test('검색용 공식 채널은 홈페이지에 보이는 운영 계정과 같�
     'https://www.instagram.com/playwith_moa_kr/',
     'https://www.facebook.com/profile.php?id=61591988492975',
     'https://www.youtube.com/@playwith_moa_kr',
+    'https://blog.naver.com/playwith_moa_kr',
   ]
   const list = html.match(/<ul class="footer-links" aria-label="moa 공식 채널">([\s\S]*?)<\/ul>/)?.[1] ?? ''
   const urls = [...list.matchAll(/<a href="([^"]+)"/g)].map(m => m[1])
