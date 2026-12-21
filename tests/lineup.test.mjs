@@ -105,3 +105,34 @@ test('설치 안내와 검색용 대표 주소를 제공하고 명단은 서버 
   for (const src of ['lineup.mjs','lineup-ui.mjs','lineup-card.mjs'])
     assert.doesNotMatch(read(src), /localStorage|sessionStorage|XMLHttpRequest|sendBeacon|fetch\(|innerHTML|indexedDB|document.cookie/)
 })
+
+test('인원별 4쿼터 표는 교대표 계산과 같고, 누르면 같은 인원의 교대표가 열린다', async () => {
+  const { rotation, readSettings } = await import('../rotation.mjs')
+  const section = read('lineup.html').split('<section id="quarters"')[1].split('</section>')[0]
+  const rows = [...section.matchAll(/<tr><th scope="row"><a href="([^"]+)" aria-label="(\d+)명 교대표 보기">(\d+)명<\/a><\/th><td>(.*?)<\/td><td>(.*?)<\/td><\/tr>/g)]
+  assert.deepEqual(rows.map(row => Number(row[3])), Array.from({ length: 11 }, (_, i) => i + 12))
+  const written = cell => [...cell.matchAll(/<span>(\d+)명 (\d)쿼터<\/span>/g)].map(m => [Number(m[1]), Number(m[2])])
+  const counted = counts => [...new Set(counts)].sort((a, b) => b - a).map(q => [counts.filter(n => n === q).length, q])
+  for (const [, href, name, label, shared, fixed] of rows) {
+    const total = Number(label)
+    assert.equal(name, label)
+    const url = new URL(href, site)
+    assert.equal(url.pathname + url.search, '/rotation.html?src=lineup')
+    assert.deepEqual(readSettings(url.hash), { size: 11, total, periods: 4, minutes: 25, keepers: 0, offset: 0 })
+    assert.deepEqual(written(shared), counted(rotation({ size: 11, total, periods: 4, keepers: 0 }).counts))
+    const { counts } = rotation({ size: 11, total, periods: 4, keepers: 1 })
+    assert.equal(counts[0], 4)
+    assert.deepEqual(written(fixed), counted(counts.slice(1)))
+  }
+  assert.match(section, /href="team-draw\.html"/)
+  assert.match(section, /href="team-guide\.html#attendance"/)
+  assert.match(read('team-guide.html'), /<section id="attendance"/)
+})
+
+test('11인제 표는 풋살을 고르면 숨기고, 다른 화면에서 온 링크는 표 자리에서 열린다', () => {
+  assert.match(read('lineup.html'), /<section id="quarters"[^>]*data-practice="s11"/)
+  assert.match(read('lineup-ui.mjs'), /querySelectorAll\('\[data-practice\]'\)/)
+  assert.match(read('lineup-ui.mjs'), /initial === 'quarters'\) byId\('quarters'\)\.scrollIntoView\(\)/)
+  assert.match(read('rotation.html'), /href="lineup\.html#quarters"/)
+  assert.match(read('rotation-ui.mjs'), /source === 'lineup'\s*\? '고른 인원으로 열었어요\./)
+})
