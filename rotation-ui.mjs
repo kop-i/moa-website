@@ -17,7 +17,7 @@ const range = (first, last) => Array.from({ length: last - first + 1 }, (_, i) =
 const query = new URLSearchParams(location.search)
 const source = query.get('src')
 const fromCard = source === 'card' && query.getAll('src').length === 1
-if (['facebook', 'instagram', 'threads', 'home', 'community', 'directory', 'social', 'team', 'video', 'formation', 'lineup'].includes(source) ||
+if (['facebook', 'instagram', 'threads', 'home', 'community', 'directory', 'social', 'team', 'video', 'formation', 'lineup', 'blog'].includes(source) ||
     (fromCard && readSettings(location.hash))) {
   const play = new URL(byId('play').href)
   play.searchParams.set('referrer', 'utm_source=moa_' + source + '&utm_medium=referral&utm_campaign=rotation')
@@ -318,7 +318,9 @@ function loadShared(initial) {
     applySettings(settings)
     notice = source === 'lineup'
       ? '고른 인원으로 열었어요. 쿼터당 시간과 골키퍼는 아래에서 바꿀 수 있어요.'
-      : '공유받은 교대표예요. 선수 이름은 빼고 번호만 가져왔어요.'
+      : source === 'blog'
+        ? '블로그 글의 예시로 열었어요. 인원과 쿼터 수를 바꿔 보세요.'
+        : '공유받은 교대표예요. 선수 이름은 빼고 번호만 가져왔어요.'
   }
   byId('received').classList.toggle('missing', !settings)
   label('received', notice)

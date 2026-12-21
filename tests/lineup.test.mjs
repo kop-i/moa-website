@@ -136,3 +136,9 @@ test('11인제 표는 풋살을 고르면 숨기고, 다른 화면에서 온 링
   assert.match(read('rotation.html'), /href="lineup\.html#quarters"/)
   assert.match(read('rotation-ui.mjs'), /source === 'lineup'\s*\? '고른 인원으로 열었어요\./)
 })
+
+test('블로그 글에서 연 교대표는 글의 예시라고 알리고, 설치 출처를 블로그로 남긴다', () => {
+  const ui = read('rotation-ui.mjs')
+  assert.match(ui, /'lineup', 'blog'\]\.includes\(source\)/)
+  assert.match(ui, /source === 'blog'\s*\? '블로그 글의 예시로 열었어요\./)
+})
