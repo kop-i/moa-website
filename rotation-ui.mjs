@@ -316,7 +316,9 @@ function loadShared(initial) {
   } else {
     selectedMinutes = settings.minutes
     applySettings(settings)
-    notice = '공유받은 교대표예요. 선수 이름은 빼고 번호만 가져왔어요.'
+    notice = source === 'lineup'
+      ? '고른 인원으로 열었어요. 쿼터당 시간과 골키퍼는 아래에서 바꿀 수 있어요.'
+      : '공유받은 교대표예요. 선수 이름은 빼고 번호만 가져왔어요.'
   }
   byId('received').classList.toggle('missing', !settings)
   label('received', notice)

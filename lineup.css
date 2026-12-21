@@ -129,6 +129,15 @@
 #card .actions { gap: 8px; margin-top: 12px; }
 #card .primary { border-radius: 12px; min-height: 48px; font-weight: 700; text-decoration: none; }
 #card #share:not([hidden]) + #go-app { grid-column: 1/-1; }
+#quarters { margin-block: 24px; scroll-margin-top: 16px; }
+#quarters > p { margin-top: 8px; }
+#quarters table { width: 100%; border-collapse: collapse; margin-top: 12px; text-align: center; }
+#quarters th, #quarters td { border-bottom: 1px solid var(--line); padding-inline: 4px; }
+#quarters thead th { padding-block: 8px; color: var(--muted); font-size: .875rem; }
+#quarters td { padding-block: 6px; font-weight: 600; }
+#quarters td span { display: inline-block; white-space: nowrap; margin-inline: 6px; }
+#quarters ul { list-style: none; margin: 8px 0 0; padding: 0; }
+#quarters li a { font-weight: 600; }
 #app { scroll-margin-top: 16px; }
 @media (max-width: 900px) {
   #editor { column-gap: 16px; }
@@ -177,7 +186,7 @@
 }
 @media print {
   #editor { display: block; }
-  .board .section-title, #roster, #image-status, #card { display: none; }
+  .board .section-title, #roster, #image-status, #card, #quarters { display: none; }
   .pitch { border: 1px solid; width: 165mm; margin: 8mm auto; }
   .pitch::after, .box, .box::before { border-color: #697278; }
   .spot, .shirt, .caption { background: white !important; box-shadow: none; }

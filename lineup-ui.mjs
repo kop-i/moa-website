@@ -255,3 +255,5 @@ const initial = location.hash.slice(1)
 changeFormat(Object.hasOwn(formats, initial) ? initial : 's11')
 byId('available').hidden = true
 byId('editor').hidden = false
+// 편집판이 펼쳐지며 밀려난 자리를 다시 맞춘다.
+if (initial === 'quarters') byId('quarters').scrollIntoView()
