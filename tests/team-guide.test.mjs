@@ -91,6 +91,9 @@ test('팀 대화방용 PDF는 모바일 4쪽으로 열리고 사용법과 공식
   assert.ok(pdf.startsWith('%PDF-'))
   assert.equal(pdf.match(/\/Type \/Page\b/g)?.length, 4)
   assert.match(pdf, /\/Lang \(ko\)/)
+  const title = text => Buffer.from(text, 'utf16le').swap16().toString('hex').toUpperCase()
+  assert.ok(pdf.includes(title('회장이 새 역할을 만들어요')))
+  assert.ok(!pdf.includes(title('직책')))
   const urls = [...pdf.matchAll(/\/URI \((https:[^)]+)\)/g)].map(m => m[1])
   assert.deepEqual(urls.sort(), [
     'https://apps.apple.com/kr/app/id6758687299',
