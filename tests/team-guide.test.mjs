@@ -65,16 +65,18 @@ test('홈과 경기 시간표에서 같은 공개 안내로 연결하고 검색�
   assert.match(html, /href="images\/team-steps.png" download/)
 })
 
-test('팀원용 초대와 별도로 기본 역할 6개와 팀 직책을 만드는 실제 메뉴를 설명한다', () => {
+test('팀원용 초대와 별도로 기본 역할 6개와 새 역할을 만들고 이름을 바꾸는 실제 메뉴를 설명한다', () => {
   const roles = page().split('id="roles"')[1].split('</section>')[0]
   assert.deepEqual([...roles.matchAll(/<dt>([^<]+)<\/dt>/g)].map(m => m[1]), ['멤버', '임원', '감독', '총무', '부회장', '회장'])
   const section = roles.split('id="club-role"')[1]?.replace(/<[^>]+>/g, '') ?? ''
-  for (const label of ['회장만', '마이 → 내 팀', '방패', '팀 직책 관리', '직책 추가', '선수 관리', '경기 관리', '결과 기록', '회비 관리', '직책 저장', '팀 멤버 목록', '보기 전용']) {
+  for (const label of ['회장만', '마이 → 내 팀', '방패', '팀 역할 관리 → 역할 추가', '선수 관리', '경기 관리', '결과 기록', '회비 관리', '저장을 눌러요', '팀 멤버 목록', '보기 전용']) {
     assert.ok(section.includes(label), label)
   }
   assert.match(section, /회장·부회장.*지정/)
   assert.match(section, /팀 설정.*멤버 관리.*없어요/)
   assert.match(section, /맡은 팀원.*함께/)
+  assert.match(section, /회장과 부회장은 팀 역할 관리에서.*기본 역할 여섯 가지.*바꿀 수 있어요.*할 수 있는 일은 그대로/)
+  assert.ok(!page().includes('직책'))
 })
 
 test('팀 대화방용 PDF는 모바일 4쪽으로 열리고 사용법과 공식 스토어로만 연결된다', () => {
