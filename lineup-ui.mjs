@@ -135,7 +135,7 @@ byId('undo').addEventListener('click', () => {
 names.addEventListener('input', () => {
   board = { ...board, picked: null }
   updateRoster()
-  draw(roster.error ? '명단을 맞추면 이름이 보여요.' : '')
+  draw(roster.error ? '명단을 고치면 이름이 보여요.' : '')
 })
 byId('name-jump').addEventListener('click', () => {
   names.focus({ preventScroll: true })

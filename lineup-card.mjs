@@ -60,17 +60,21 @@ export async function createCard(board, rows) {
   ctx.restore()
 
   const shirt = new Path2D('M-70 -34 L-24 -56 L-14 -46 L14 -46 L24 -56 L70 -34 L56 -1 L42 -8 L42 56 L-42 56 L-42 -8 L-56 -1 Z')
+  // 다섯 줄 배치는 앞뒤 선수의 이름과 유니폼이 겹치지 않게 조금 줄인다.
+  const scale = rows.length > 4 ? .9 : 1
   rows.forEach((row, r) => {
+    const room = Math.min(218, 936 / row.length / scale - 10)
     const y = top + height - 32 - (height - 64) * (r + 0.5) / rows.length
     row.forEach(({number,label}, i) => {
       const x = 72 + 936 * (i + 0.5) / row.length
       ctx.save()
       ctx.translate(x, y - 32)
+      ctx.scale(scale, scale)
       ctx.fillStyle = r === 0 ? '#fcd34d' : '#f8fafc'
       ctx.fill(shirt)
       text(String(number), 0, 5, 52, '#0f172a')
       ctx.font = '700 38px system-ui, -apple-system, sans-serif'
-      const width = Math.min(218, Math.max(128, Math.ceil(ctx.measureText(label).width) + 36))
+      const width = Math.min(room, Math.max(128, Math.ceil(ctx.measureText(label).width) + 36))
       rounded(-width/2, 68, width, 62, 16, '#0f172af2')
       text(label, 0, 99, 38, 'white', 'center', 700, width - 20)
       ctx.restore()

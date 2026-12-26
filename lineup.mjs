@@ -1,25 +1,37 @@
 // 1번 슬롯은 골키퍼. 나머지는 formation.html의 번호를 수비부터 왼쪽 순서로 읽는다.
+// 인원마다 앞의 두 배치는 formation.html의 그림과 같고, 고를 수 있는 배치는 moa 앱과 같다.
 // 선수 번호는 자리를 바꿀 때도 선수를 따라다닌다.
 export const formats = {
   s11: {
     title: '11인제 축구', size: 11, example: 'soccer16', total: 16,
     shapes: {
       '4-4-2': [[2,3,4,5], [6,7,8,9], [10,11]],
-      '4-3-3': [[2,3,4,5], [6,7,8], [10,11,9]]
+      '4-3-3': [[2,3,4,5], [6,7,8], [10,11,9]],
+      '4-2-3-1': [[2,3,4,5], [7,8], [6,10,9], [11]],
+      '3-5-2': [[2,3,4], [6,7,8,9,5], [10,11]],
+      '3-4-3': [[2,3,4], [6,7,8,5], [10,11,9]],
+      '5-3-2': [[6,2,3,4,5], [7,8,9], [10,11]]
     }
   },
   f5: {
     title: '5인제 풋살', size: 5, example: 'futsal8', total: 8,
     shapes: {
       '2-2': [[2,3], [4,5]],
-      '1-2-1': [[2], [4,3], [5]]
+      '1-2-1': [[2], [4,3], [5]],
+      '3-1': [[4,2,3], [5]],
+      '1-3': [[2], [4,5,3]],
+      '1-1-2': [[2], [3], [4,5]],
+      '2-1-1': [[2,3], [4], [5]]
     }
   },
   f6: {
     title: '6인제 풋살', size: 6, example: 'futsal10', total: 10,
     shapes: {
       '2-2-1': [[2,3], [4,5], [6]],
-      '2-1-2': [[2,3], [4], [6,5]]
+      '2-1-2': [[2,3], [4], [6,5]],
+      '1-2-2': [[2], [4,3], [6,5]],
+      '1-3-1': [[2], [4,5,3], [6]],
+      '3-2': [[4,2,3], [6,5]]
     }
   }
 }
@@ -51,7 +63,8 @@ export function undo(board) {
 
 export function lineupRows({id, shape, order}, names = []) {
   const rows = pitch(id, shape)
-  const titles = rows.length === 4 ? ['골키퍼','수비','중앙','공격'] : ['골키퍼','수비','공격']
+  const last = rows.length - 1
+  const titles = rows.map((_, row) => ['골키퍼','수비'][row] ?? (row === last ? '공격' : '중앙'))
   return rows.map((slots, row) => slots.map(slot => {
     const number = order[slot - 1]
     return { slot, number, role: titles[row], label: names[number - 1] ?? titles[row] }
@@ -68,8 +81,9 @@ export function parseRoster(text, size) {
   const duplicate = new Set(names).size < names.length
   const invalid = names.findIndex(name => name.length > 72 || lengthOf(name) > 6)
   let error = ''
-  if (names.length && names.length !== size) {
-    error = names.length + '명이에요. ' + size + '명에 맞추거나 명단을 비워 번호만 사용하세요.'
+  // 다 넣지 않아도 넣은 이름부터 보여 주고 나머지는 번호로 둔다.
+  if (names.length > size) {
+    error = names.length + '명이에요. 선발 ' + size + '명만 남겨 주세요.'
   } else if (invalid !== -1) {
     error = (invalid + 1) + '번 이름을 6자 이내로 줄여 주세요.'
   }
