@@ -24,7 +24,7 @@ test('파비콘의 기본 경로는 원본 192px 앱 아이콘을 담고, 설치
   }
 })
 
-test('첫 선발 배치는 기존 포메이션 그림의 세 가지 인원과 여섯 배치를 그대로 따른다', async () => {
+test('인원마다 앞의 두 배치는 포메이션 비교 그림을 그대로 따른다', async () => {
   const { formats, pitch } = await import('../lineup.mjs')
   assert.deepEqual(Object.keys(formats).sort(), ['f5','f6','s11'])
   for (const [id, n] of [['s11', 11], ['f6', 6], ['f5', 5]]) {
@@ -32,12 +32,39 @@ test('첫 선발 배치는 기존 포메이션 그림의 세 가지 인원과 �
     const pairs = Array.from(article.matchAll(/<dt>([\d-]+)<\/dt>\s*<dd>(.*?)<\/dd>/g))
     assert.equal(pairs.length, 2)
     assert.equal(formats[id].size, n)
+    assert.deepEqual(Object.keys(formats[id].shapes).slice(0, 2), pairs.map(([, shape]) => shape))
     for (const [,shape,desc] of pairs) {
       const rows = pitch(id, shape)
       assert.deepEqual(rows, [[1], ...desc.split(' / ').map(row => row.match(/\d+/g).map(Number))])
       assert.deepEqual(rows.flat().sort((a,b) => a-b), Array.from({length:n},(_,i) => i+1))
     }
   }
+})
+
+test('고를 수 있는 배치는 moa 앱과 같고, 줄마다 이름에 적힌 수만큼 한 번씩 선다', async () => {
+  const { formats, pitch, newBoard, lineupRows, parseRoster, importList } = await import('../lineup.mjs')
+  // 앱 utils.ts의 FORMATIONS, FUTSAL_FORMATIONS, FUTSAL_6P_FORMATIONS
+  const app = {
+    s11: ['4-3-3','4-4-2','4-2-3-1','3-5-2','3-4-3','5-3-2'],
+    f5: ['1-2-1','2-2','3-1','1-3','1-1-2','2-1-1'],
+    f6: ['2-2-1','1-2-2','1-3-1','2-1-2','3-2']
+  }
+  const roster = size => parseRoster(Array.from({length:size}, (_,i) => '선수' + '가나다라마바사아자차카'[i]).join(','), size)
+  for (const [id, { size, shapes }] of Object.entries(formats)) {
+    assert.deepEqual(Object.keys(shapes).sort(), [...app[id]].sort())
+    for (const shape of Object.keys(shapes)) {
+      assert.deepEqual(pitch(id, shape).map(row => row.length), [1, ...shape.split('-').map(Number)])
+      assert.deepEqual(pitch(id, shape).flat().sort((a,b) => a-b), Array.from({length:size},(_,i) => i+1))
+      const board = { ...newBoard(id), shape }
+      const roles = lineupRows(board).map(row => new Set(row.map(p => p.role)))
+      assert.deepEqual([...roles[0]], ['골키퍼'])
+      assert.deepEqual([...roles[1]], ['수비'])
+      assert.deepEqual([...roles.at(-1)], ['공격'])
+      for (const middle of roles.slice(2, -1)) assert.deepEqual([...middle], ['중앙'])
+      assert.equal(importList(board, roster(size)).text.split('\n').length, size)
+    }
+  }
+  for (const shape of app.s11) assert.ok(read('lineup.html').split('class="examples"')[1].includes(shape))
 })
 
 test('포지션과 선수를 구분하고 두 자리의 선택을 바꾸거나 한 단계씩 되돌린다', async () => {
@@ -68,13 +95,17 @@ test('포지션과 선수를 구분하고 두 자리의 선택을 바꾸거나 �
 })
 
 test('명단을 기기에만 두고 이름 수나 길이가 맞지 않을 때는 내보내기 전에 알린다', async () => {
-  const { parseRoster, newBoard, lineupRows, selectSlot } = await import('../lineup.mjs')
+  const { parseRoster, newBoard, lineupRows, selectSlot, importList } = await import('../lineup.mjs')
   const input = '  하나,\n두리\r\n셋\t넷,  다섯, '
   const { names, error } = parseRoster(input,5)
   assert.equal(error, '')
   assert.deepEqual(names,['하나','두리','셋','넷','다섯'])
   assert.equal(parseRoster('',5).error, '')
-  assert.match(parseRoster('가,나,다,라',5).error,/4명/)
+  // 이름을 다 넣지 않아도 넣은 만큼 보이고, 남은 자리는 역할과 번호로 둔다.
+  const partial = parseRoster('가,나,다,라',5)
+  assert.equal(partial.error, '')
+  assert.deepEqual(lineupRows(newBoard('f5'), partial.names).flat().map(p => p.label), ['가','나','다','라','공격'])
+  assert.equal(importList(newBoard('f5'), partial).text, '')
   assert.match(parseRoster('가,나,다,라,마,바',5).error,/6명/)
   assert.match(parseRoster('일곱글자넘어요,나,다,라,마',5).error,/1번/)
   assert.equal(parseRoster('이름,이름,세번째,넷,다섯',5).error,'')
