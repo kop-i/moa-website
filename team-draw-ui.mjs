@@ -1,4 +1,4 @@
-import { prepare, draw, exchange, announcement, teamName } from './team-draw.mjs'
+import { prepare, draw, exchange, announcement, labelOf, teamName } from './team-draw.mjs'
 
 const el = id => document.getElementById(id)
 const write = (id, value) => { el(id).textContent = value }
@@ -7,6 +7,9 @@ let groups
 let previous
 let selected
 let revision = 0
+const listing = () => !el('list').hidden
+// ‘7번’은 그대로, 이름은 ‘민준 선수’로 읽는다.
+const called = n => labelOf(n,config.names) + (config.names ? ' 선수' : '')
 
 function resetCopy() {
   revision++
@@ -19,13 +22,14 @@ function readSettings() {
   return prepare({
     teams:el('teams').value,
     count:el('count').value.trim(),
-    numbers:el('jerseys').hidden ? undefined : el('numbers').value,
+    roster:listing() ? el('roster').value : undefined,
     keepers:el('keepers').value
   })
 }
 
 function settingsChanged() {
-  const custom = !el('jerseys').hidden
+  const custom = listing()
+  const empty = custom && !el('roster').value.trim()
   const teams = Number(el('teams').value)
   resetCopy()
   config = groups = previous = selected = null
@@ -35,11 +39,15 @@ function settingsChanged() {
   el('count').disabled = custom
   write('headline','팀별 인원')
   write('draw','팀 나누기')
-  write('keeper-hint','공백이나 쉼표로 구분해 최대 ' + teams + '명까지 입력해요.')
-  write('range',custom ? '입력한 등번호 개수로 인원을 정해요.' : '참가자 ' + teams*2 + '~36명에게 1번부터 번호를 붙여요.')
+  el('keepers').placeholder = custom ? '예) 민준, 서준' : '예) 1, 7'
+  write('keeper-hint',(custom ? '명단에 있는 이름을 쉼표로 구분해' : '번호를 공백이나 쉼표로 구분해') + ' 최대 ' + teams + '명까지 넣어요.')
+  write('range',custom ? '명단에 넣은 사람 수로 인원을 정해요.' : '참가자 ' + teams*2 + '~36명에게 1번부터 번호를 붙여요.')
+  write('next',custom ? '명단을 확인하고 ‘팀 나누기’를 누르세요.' : '단체 대화방에서 각자 번호를 먼저 정하고 ‘팀 나누기’를 누르세요.')
   write('sizes','')
   if (custom) el('count').value = ''
-  try {
+  if (empty) write('sizes','참석 명단을 넣어 주세요')
+  if (empty) write('warning','')
+  else try {
     config = readSettings()
     const count = config.players.length
     if (custom) el('count').value = String(count)
@@ -65,6 +73,7 @@ function render(message, focusNumber) {
   const three = groups.length === 3
   el('schedule').href = three ? 'three-teams.html' : 'timetable.html'
   write('schedule',three ? '3파전 대진표 만들기 →' : '두 팀 경기 시간표 만들기 →')
+  el('groups').classList.toggle('named',!!config.names)
   el('groups').replaceChildren(...groups.map((team,i) => {
     const row = document.createElement('section')
     const title = document.createElement('h3')
@@ -75,9 +84,9 @@ function render(message, focusNumber) {
       const keeper = config.keepers.includes(n)
       button.type = 'button'
       button.dataset.player = String(n)
-      button.textContent = String(n)
+      button.textContent = config.names ? config.names[n-1] : String(n)
       button.setAttribute('aria-pressed','false')
-      button.setAttribute('aria-label', teamName(i) + ' ' + n + '번' + (keeper ? ' 골키퍼' : ''))
+      button.setAttribute('aria-label', teamName(i) + ' ' + labelOf(n,config.names) + (keeper ? ' 골키퍼' : ''))
       if (keeper) {
         const mark = document.createElement('small')
         mark.textContent = '골키퍼'
@@ -98,14 +107,14 @@ function pick(n,button) {
   if (selected === null || selected === n) {
     selected = selected === null ? n : null
     button.setAttribute('aria-pressed',String(selected !== null))
-    write('selection',selected === null ? '선택을 취소했어요.' : n + '번과 바꿀 다른 팀의 선수를 골라 주세요.')
+    write('selection',selected === null ? '선택을 취소했어요.' : called(n) + ' 선택 · 바꿀 다른 팀 선수를 골라 주세요.')
     return
   }
   try {
     const next = exchange(groups,config.keepers,selected,n)
     previous = groups
     groups = next
-    render(selected + '번과 ' + n + '번을 맞바꿨어요.',selected)
+    render(called(selected) + ' ↔ ' + called(n) + ' 자리를 바꿨어요.',selected)
   } catch (error) {
     if (!(error instanceof RangeError)) throw error
     write('selection',error.message)
@@ -127,7 +136,7 @@ function runDraw() {
 
 async function copy() {
   if (!groups) return
-  const text = announcement(groups,config.keepers)
+  const text = announcement(groups,config.keepers,config.names)
   resetCopy()
   const current = revision
   try {
@@ -145,16 +154,19 @@ async function copy() {
 
 el('settings').addEventListener('input',settingsChanged)
 let defaultCount = el('count').value
-el('mode').addEventListener('click',() => {
-  const useNumbers = el('jerseys').hidden
-  if (useNumbers) defaultCount = el('count').value
+function choose(names) {
+  if (names === listing()) return
+  if (names) defaultCount = el('count').value
   else el('count').value = defaultCount
-  el('jerseys').hidden = !useNumbers
-  el('mode').setAttribute('aria-expanded',String(useNumbers))
-  write('mode',useNumbers ? '참가 인원으로 돌아가기' : '등번호 직접 입력')
+  el('list').hidden = !names
+  el('keepers').value = ''
+  el('by-count').setAttribute('aria-pressed',String(!names))
+  el('by-name').setAttribute('aria-pressed',String(names))
   settingsChanged()
-  el(useNumbers ? 'numbers' : 'count').focus()
-})
+  el(names ? 'roster' : 'count').focus()
+}
+el('by-count').addEventListener('click',() => choose(false))
+el('by-name').addEventListener('click',() => choose(true))
 el('draw').addEventListener('click',() => groups ? showResult() : runDraw())
 el('retry').addEventListener('click',runDraw)
 el('undo').addEventListener('click',() => {
