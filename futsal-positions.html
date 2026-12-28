@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-itunes-app" content="app-id=6758687299">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>풋살 포지션 이름과 역할 | 피보·아라·픽소·골레이로 자리 그림 · moa</title>
+  <meta name="description" content="풋살 포지션 피보·아라·픽소·골레이로가 서는 자리와 맡는 일을 그림으로 보세요. 5인제와 6인제 배치별 인원도 있어요.">
+  <link rel="canonical" href="https://www.moaplay.co.kr/futsal-positions.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+  <link rel="apple-touch-icon" href="images/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="moa">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://www.moaplay.co.kr/futsal-positions.html">
+  <meta property="og:title" content="풋살 포지션, 누가 어디에 설까요?">
+  <meta property="og:description" content="피보·아라·픽소·골레이로가 서는 자리와 맡는 일을 그림 한 장으로 확인하세요.">
+  <meta property="og:image" content="https://www.moaplay.co.kr/images/futsal-positions-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="5인제 풋살 1-2-1 배치. 맨 앞 피보, 양옆 아라, 맨 뒤 픽소, 골문 앞 골레이로">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="rotation.css">
+  <link rel="stylesheet" href="futsal-positions.css">
+  <script type="module" src="futsal-positions.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#roles">포지션 설명으로 건너뛰기</a>
+  <header class="wrap">
+    <a class="brand" href="/" aria-label="moa 홈"><img src="images/logo.svg" alt="" width="32" height="32">moa</a>
+    <nav aria-label="바로가기"><a href="formation.html#f5">포메이션 비교</a><a href="#app">앱 받기</a></nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>풋살 포지션 <span>이름과 역할</span></h1>
+      <p>맨 앞 피보, 양옆 아라, 맨 뒤 픽소, 골문은 골레이로예요.</p>
+    </div>
+
+    <div class="guide">
+      <section class="board" aria-labelledby="board-title">
+        <h2 class="sr" id="board-title">배치별로 서는 자리</h2>
+        <div id="shapes" role="group" aria-label="배치 고르기" hidden>
+          <button type="button" data-shape="1-2-1" aria-pressed="true"><span>5인제</span> 1-2-1</button>
+          <button type="button" data-shape="3-1" aria-pressed="false"><span>5인제</span> 3-1</button>
+          <button type="button" data-shape="2-2" aria-pressed="false"><span>5인제</span> 2-2</button>
+          <button type="button" data-shape="2-2-1" aria-pressed="false"><span>6인제</span> 2-2-1</button>
+        </div>
+        <div class="court" id="court" data-shape="1-2-1">
+          <i class="area"></i><i class="area own"></i>
+          <button type="button" class="p6" data-role="pivo" hidden>피보</button>
+          <button type="button" class="p5" data-role="pivo">피보</button>
+          <button type="button" class="p4" data-role="ala">아라</button>
+          <button type="button" class="p3" data-role="ala">아라</button>
+          <button type="button" class="p2" data-role="fixo">픽소</button>
+          <button type="button" class="p1" data-role="goleiro">골레이로</button>
+        </div>
+        <p class="hint" id="tip">위쪽이 상대 골문이에요.</p>
+        <p id="detail" role="status"><strong>1-2-1</strong> 픽소 1명, 아라 2명, 피보 1명이에요.</p>
+      </section>
+
+      <section id="roles" tabindex="-1" aria-labelledby="roles-title">
+        <h2 id="roles-title">포지션마다 맡는 일</h2>
+        <ul>
+          <li id="pivo">
+            <h3>피보 <span>피봇 · 축구의 공격수</span></h3>
+            <p>맨 앞에서 공을 지켜 동료에게 이어 주거나 골을 노려요.</p>
+            <p class="fit">상대와 붙어도 공을 잘 지키는 사람</p>
+          </li>
+          <li id="ala">
+            <h3>아라 <span>알라 · 축구의 윙어와 미드필더</span></h3>
+            <p>양옆에서 공격과 수비를 부지런히 오가요. 옆을 돌파하고 가운데로도 들어와요.</p>
+            <p class="fit">많이 뛸 수 있는 사람</p>
+          </li>
+          <li id="fixo">
+            <h3>픽소 <span>앵커 · 축구의 수비수</span></h3>
+            <p>맨 뒤에서 상대 피보를 막아요. 공을 잡으면 앞으로 패스를 이어 줘요.</p>
+            <p class="fit">침착하게 막고 패스하는 사람</p>
+          </li>
+          <li id="goleiro">
+            <h3>골레이로 <span>골키퍼</span></h3>
+            <p>골문을 지키고 뒤에서 본 상황을 팀에 알려 줘요. 공격의 첫 패스도 맡아요.</p>
+            <p class="fit">뒤에서 말을 많이 해 주는 사람</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="panel" id="layouts" aria-labelledby="layouts-title">
+      <h2 id="layouts-title">배치마다 몇 명씩 설까요?</h2>
+      <dl>
+        <div data-layout="1-2-1"><dt>1-2-1 <span>5인제</span></dt><dd><strong>픽소 1명, 아라 2명, 피보 1명이에요.</strong> 많은 팀이 쓰고, 공을 빼앗겨도 수비로 돌아가기 쉬워요.</dd></div>
+        <div data-layout="3-1"><dt>3-1 <span>5인제</span></dt><dd><strong>픽소 1명, 아라 2명, 피보 1명이에요.</strong> 아라가 픽소 옆까지 내려와요. 맨 앞 피보에게 공을 보내 골을 노려요.</dd></div>
+        <div data-layout="2-2"><dt>2-2 <span>5인제</span></dt><dd><strong>수비 2명, 공격 2명이에요.</strong> 풋살이 처음인 팀도 따라 하기 쉬워요. 앞뒤 사이가 벌어지지 않게 하세요.</dd></div>
+        <div data-layout="2-2-1"><dt>2-2-1 <span>6인제</span></dt><dd><strong>픽소 2명, 아라 2명, 피보 1명이에요.</strong> 5인제 1-2-1에서 맨 뒤를 한 명 늘린 배치예요.</dd></div>
+      </dl>
+      <p class="hint">숫자는 골키퍼를 빼고 뒤에서부터 세요. 공식 풋살은 골키퍼까지 5명이에요. 6인제에서는 팀마다 부르는 이름이 다를 수 있어요.</p>
+      <p class="hint">처음 서는 자리일 뿐이에요. 경기 중에는 서로 자리를 바꿔도 돼요.</p>
+    </section>
+
+    <section class="panel" id="next" aria-labelledby="next-title">
+      <h2 id="next-title">우리 팀은 누가 어디에 설까요?</h2>
+      <ul>
+        <li><a href="lineup.html#f5">5인제 선발에 이름 넣고 그림 만들기 →</a></li>
+        <li><a href="lineup.html#f6">6인제 선발에 이름 넣고 그림 만들기 →</a></li>
+        <li><a href="futsal-10.html">6인제에 10명이 왔을 때 쉬는 순서 보기 →</a></li>
+      </ul>
+    </section>
+
+    <section id="poster" aria-labelledby="poster-title">
+      <img src="images/futsal-positions.png" width="1080" height="1350" loading="lazy" alt="풋살 포지션 그림. 피보는 맨 앞에서 공을 지키고 골을 노리고, 아라는 양옆에서 공격과 수비를 오가고, 픽소는 맨 뒤에서 상대 피보를 막고, 골레이로는 골문을 지켜요.">
+      <div>
+        <h2 id="poster-title">팀 대화방에 한 장으로</h2>
+        <p>처음 온 팀원에게 이 그림을 보내 주세요.</p>
+        <a class="save" href="images/futsal-positions.png" download="moa-futsal-positions.png">그림 저장</a>
+      </div>
+    </section>
+
+    <section id="app" class="panel" aria-labelledby="app-title">
+      <div>
+        <h2 id="app-title">다음 쿼터에는 누가 뛸까요?</h2>
+        <p>moa 앱에서 참석 명단으로 여러 쿼터를 한 번에 배정하고 선수별 출전 횟수를 확인하세요.</p>
+        <p class="hint">앱에서는 피보를 공격, 아라를 중원, 픽소를 수비로 고르면 돼요.</p>
+      </div>
+      <div class="stores">
+        <a href="https://apps.apple.com/kr/app/id6758687299">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=com.moasoccer.lineup&amp;referrer=utm_source%3Dmoa_positions%26utm_medium%3Dreferral%26utm_campaign%3Dfutsal">Google Play</a>
+        <a class="web" href="https://app.moaplay.co.kr/">웹에서 moa 열기</a>
+      </div>
+    </section>
+    <p class="hint" id="credit">역할 설명은 <a href="https://www.kfa.or.kr/layer_popup/popup_live.php?act=news_tv_detail&amp;idx=25778&amp;div_code=news&amp;check_url=bGF5ZXI=&amp;lang=KOR" target="_blank" rel="noopener noreferrer">대한축구협회 풋살 글(2023년 10월)</a>을 참고했어요. ‘이런 사람’과 6인제 이름은 moa의 제안이에요. moa 운영자가 AI의 도움을 받아 만들었어요.</p>
+  </main>
+  <footer class="wrap">
+    <a href="formation.html">인원별 포메이션 비교</a>
+    <a href="rotation.html">교대표 만들기</a>
+    <a href="three-teams.html">풋살 3파전 대진표</a>
+    <a href="https://app.moaplay.co.kr/faq.html#feedback" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="개발자에게 의견 보내기 (새 탭)">개발자에게 의견 보내기</a>
+    <a href="https://app.moaplay.co.kr/privacy.html">개인정보처리방침</a>
+  </footer>
+</body>
+</html>
